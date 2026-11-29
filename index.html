@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>首爾冬季 6 天 5 夜 · 隨行執行儀表板 (2027.01.01–01.06)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FAF8F5;
+      color: #1F2937;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .custom-pin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      background: #C25E44;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 12px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+    .custom-pin.home-pin {
+      background: #1F2937;
+      width: auto;
+      padding: 0 9px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .leaflet-container { font-family: inherit; z-index: 10; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-white border-b border-[#E8E2D9] sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-[#C25E44]">
+            <span>SEOUL WINTER 2027</span>
+            <span>•</span>
+            <span>2027.01.01 (五) 至 01.06 (三)</span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-bold text-gray-900 mt-0.5">首爾冬季 6 天 5 夜 · 隨行執行儀表板</h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="px-2.5 py-1 rounded-full bg-[#F5EFEA] text-[#8C3F2B] font-medium">去 OZ712 11:05→14:40</span>
+          <span class="px-2.5 py-1 rounded-full bg-[#F5EFEA] text-[#8C3F2B] font-medium">回 KE2029 16:20→18:10</span>
+          <span class="px-2.5 py-1 rounded-full bg-[#EDF3F0] text-[#355245] font-medium">嚴格無牛</span>
+          <span class="px-2.5 py-1 rounded-full bg-gray-100 text-gray-700 font-medium">麻浦樂天（孔德站）</span>
+        </div>
+      </div>
+
+      <!-- Main Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 mt-3 overflow-x-auto no-scrollbar pb-0.5" aria-label="主要功能分頁">
+        <button data-tab="day-plan" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors bg-[#C25E44] text-white">
+          <i data-lucide="calendar-days" class="w-4 h-4"></i>
+          <span>每日執行</span>
+        </button>
+        <button data-tab="no-beef" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors text-gray-600 hover:bg-[#F5EFEA]">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          <span>無牛保命卡</span>
+        </button>
+        <button data-tab="food-station" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors text-gray-600 hover:bg-[#F5EFEA]">
+          <i data-lucide="utensils" class="w-4 h-4"></i>
+          <span>美食站</span>
+        </button>
+        <button data-tab="checklist" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors text-gray-600 hover:bg-[#F5EFEA]">
+          <i data-lucide="check-square" class="w-4 h-4"></i>
+          <span>行前與指南</span>
+        </button>
+        <button data-tab="budget-sos" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors text-gray-600 hover:bg-[#F5EFEA]">
+          <i data-lucide="wallet" class="w-4 h-4"></i>
+          <span>預算記帳 &amp; 急救</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5">
+
+    <!-- TAB 1: DAILY EXECUTION -->
+    <section id="tab-day-plan" class="tab-panel space-y-5">
+      <!-- Flight & Hotel Quick Strip -->
+      <div class="bg-white rounded-2xl border border-[#E8E2D9] p-3.5 sm:p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+        <div class="space-y-1">
+          <div class="font-bold text-gray-900 flex items-center gap-1.5">
+            <i data-lucide="building-2" class="w-4 h-4 text-[#C25E44]"></i>
+            <span>LOTTE CITY HOTEL MAPO（麻浦樂天城市飯店 · 孔德站 2 號出口地下連通）</span>
+          </div>
+          <div class="text-gray-600">地址: 마포구 마포대로 109｜入住 1/1 15:00 後 · 退房 1/6 11:00 前｜AREX / 5 / 6 / 京義中央線四線交會</div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+          <a href="https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EC%8B%9C%ED%8B%B0%ED%98%B8%ED%85%94%20%EB%A7%88%ED%8F%AC" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#03C75A] hover:bg-[#02B150] text-white font-medium">
+            <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+            <span>飯店 NAVER Map</span>
+          </a>
+          <button id="copy-hotel-addr" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E8E2D9] bg-[#FAF8F5] hover:bg-[#F5EFEA] text-gray-700 font-medium">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>複製飯店韓文地址</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Day Selector Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="day-selector"></div>
+
+      <!-- Day Summary Card -->
+      <div id="day-summary-card" class="bg-white rounded-2xl border border-[#E8E2D9] p-4 sm:p-5 shadow-sm"></div>
+
+      <!-- Interactive Route Map -->
+      <div class="bg-white rounded-2xl border border-[#E8E2D9] p-3.5 sm:p-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <i data-lucide="map-pin" class="w-4 h-4 text-[#C25E44]"></i>
+            <span class="text-sm font-bold text-gray-900">當日動線地圖</span>
+            <span id="map-subtitle" class="text-xs text-gray-500"></span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="map-route-mode" class="px-2.5 py-1 rounded-lg border border-[#E8E2D9] bg-[#FAF8F5] hover:bg-[#F5EFEA] text-xs font-medium text-gray-700">路線：真實道路</button>
+            <button id="map-toggle-all" class="px-2.5 py-1 rounded-lg border border-[#E8E2D9] bg-[#FAF8F5] hover:bg-[#F5EFEA] text-xs font-medium text-gray-700">顯示 6 天全覽</button>
+            <button id="map-fit-btn" class="px-2.5 py-1 rounded-lg border border-[#E8E2D9] bg-[#FAF8F5] hover:bg-[#F5EFEA] text-xs font-medium text-gray-700">重設視野</button>
+          </div>
+        </div>
+        <div id="seoul-map" class="w-full rounded-xl overflow-hidden border border-[#E8E2D9]" style="height: 340px;"></div>
+      </div>
+
+      <!-- Day Items List -->
+      <div id="day-items-list" class="space-y-3.5"></div>
+    </section>
+
+    <!-- TAB 2: NO-BEEF DINING CARD -->
+    <section id="tab-no-beef" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-[#E8E2D9] p-5 shadow-sm">
+        <div>
+          <h2 class="text-lg font-bold text-gray-900">伴侶嚴格不吃牛 · 點餐保命韓文卡</h2>
+          <p class="text-sm text-gray-600 mt-1">韓國湯底與調味料常含牛骨高湯或牛肉粉（다시다），點擊任一張卡片即可<strong>全螢幕放大</strong>出示給店員看。</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-4" id="korean-cards-grid"></div>
+      </div>
+
+      <div class="bg-[#FFF8F6] rounded-2xl border border-[#F0D5CE] p-5">
+        <h3 class="text-base font-bold text-[#8C3F2B] flex items-center gap-2">
+          <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+          <span>點餐必避地雷（含牛骨高湯、牛肉或牛肉粉）</span>
+        </h3>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <span class="px-3 py-1.5 rounded-lg bg-white border border-[#F0D5CE] text-sm text-gray-800">雪濃湯 (설렁탕)</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white border border-[#F0D5CE] text-sm text-gray-800">牛骨湯 (곰탕)</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white border border-[#F0D5CE] text-sm text-gray-800">辣牛肉湯 (육개장)</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white border border-[#F0D5CE] text-sm text-gray-800">牛肉海帶湯</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white border border-[#F0D5CE] text-sm text-gray-800">路邊魚板湯／不明湯底（可能含 다시다）</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-[#E8E2D9] p-5 shadow-sm">
+        <h3 class="text-base font-bold text-gray-900 mb-3">6 天行程安心美食總覽</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="safe-food-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: FOOD STATION -->
+    <section id="tab-food-station" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-[#E8E2D9] p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-gray-900">美食站 · 韓文點餐＆地圖搜店（37 種）</h2>
+            <p class="text-xs sm:text-sm text-gray-600 mt-0.5">先點選下方區域（或依定位），再點卡片「NAVER 搜店」即刻查看附近評分與大眾運輸路線；已依嚴格不吃牛標註風險。</p>
+          </div>
+          <div class="relative sm:w-56">
+            <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="food-search-input" type="text" placeholder="搜尋韓文或中文..." class="w-full pl-9 pr-3 py-1.5 text-sm rounded-xl border border-[#E8E2D9] bg-[#FAF8F5] focus:bg-white focus:outline-none focus:border-[#C25E44]" />
+          </div>
+        </div>
+
+        <!-- Area selector for map + NAVER search -->
+        <div class="mt-3 pt-3 border-t border-[#E8E2D9]">
+          <div class="text-xs font-semibold text-gray-600 mb-1.5">選擇覓食區域（連動地圖與 NAVER Map 搜店）：</div>
+          <div class="flex flex-wrap gap-1.5" id="food-area-bar"></div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 mt-3" id="food-filter-bar">
+          <button data-ffilter="all" class="food-filter-btn px-3 py-1 rounded-lg text-xs font-medium bg-[#1F2937] text-white">全部 (37)</button>
+          <button data-ffilter="safe" class="food-filter-btn px-3 py-1 rounded-lg text-xs font-medium bg-[#EDF3F0] text-[#355245]">無牛安心</button>
+          <button data-ffilter="check" class="food-filter-btn px-3 py-1 rounded-lg text-xs font-medium bg-[#FEF7E6] text-[#9A6700]">需確認湯底／牛肉粉</button>
+          <button data-ffilter="beef" class="food-filter-btn px-3 py-1 rounded-lg text-xs font-medium bg-[#FFF0EC] text-[#A83820]">含牛避雷</button>
+        </div>
+      </div>
+
+      <!-- Interactive Food Hub Map -->
+      <div class="bg-white rounded-2xl border border-[#E8E2D9] p-3.5 sm:p-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2">
+            <i data-lucide="map" class="w-4 h-4 text-[#C25E44]"></i>
+            <span class="text-sm font-bold text-gray-900">首爾覓食圈地圖</span>
+            <span id="food-map-subtitle" class="text-xs text-gray-500">點擊標記切換搜店區域</span>
+          </div>
+          <button id="food-map-reset" class="px-2.5 py-1 rounded-lg border border-[#E8E2D9] bg-[#FAF8F5] hover:bg-[#F5EFEA] text-xs font-medium text-gray-700">首爾全覽</button>
+        </div>
+        <div id="food-map" class="w-full rounded-xl overflow-hidden border border-[#E8E2D9]" style="height: 280px;"></div>
+      </div>
+
+      <div id="food-station-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- TAB 4: PRE-TRIP, PACKING & SURVIVAL GUIDE -->
+    <section id="tab-checklist" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-[#E8E2D9] p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-gray-900">行前準備與冬季打包清單（2027/1/1 出發）</h2>
+            <p class="text-sm text-gray-600 mt-0.5">勾選狀態會自動保存於此裝置，隨時追蹤出發前完成度。</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="checklist-progress-text" class="text-sm font-semibold text-[#C25E44]">0 / 0 完成</span>
+            <button id="reset-checklist-btn" class="text-xs px-3 py-1.5 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50">重置清單</button>
+          </div>
+        </div>
+        <div class="w-full bg-gray-100 rounded-full h-2 mt-3 overflow-hidden">
+          <div id="checklist-progress-bar" class="bg-[#C25E44] h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div id="checklist-groups" class="space-y-4"></div>
+
+      <!-- Seoul Field Survival Guide -->
+      <div class="bg-white rounded-2xl border border-[#E8E2D9] p-5 shadow-sm">
+        <div class="flex items-center gap-2">
+          <i data-lucide="compass" class="w-5 h-5 text-[#C25E44]"></i>
+          <h3 class="text-base sm:text-lg font-bold text-gray-900">首爾現場生存指南（麻浦樂天 · 全大眾運輸版）</h3>
+        </div>
+        <p class="text-xs sm:text-sm text-gray-600 mt-1">1 月零下與全程地鐵公車最實用的現場避坑筆記。</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-4 text-sm">
+          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E8E2D9] space-y-1.5">
+            <div class="font-bold text-gray-900 flex items-center gap-1.5">
+              <i data-lucide="thermometer-snowflake" class="w-4 h-4 text-[#C25E44]"></i>
+              <span>冬季防寒與拍照細節</span>
+            </div>
+            <ul class="text-xs text-gray-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li><strong>室內外溫差 25°C：</strong>外面 -6°C、室內暖氣 22°C，穿「好穿脫長羽絨＋透氣薄內搭」，靠圍巾／毛帽／可觸控手套調溫，別穿脫不掉的厚毛衣。</li>
+              <li><strong>鏡頭起霧＆日落早：</strong>進室內鏡頭會瞬間起霧（隨身帶眼鏡布）；1 月 17:31 天黑，自然光大片集中 10:00–16:00。</li>
+              <li><strong>電力與保濕：</strong>零下掉電極快，兩人各帶一顆行動電源；下午進咖啡廳暖身充電，護唇膏／護手霜防乾裂與靜電。</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E8E2D9] space-y-1.5">
+            <div class="font-bold text-gray-900 flex items-center gap-1.5">
+              <i data-lucide="train-front" class="w-4 h-4 text-[#C25E44]"></i>
+              <span>孔德站四線與大眾運輸秘技</span>
+            </div>
+            <ul class="text-xs text-gray-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li><strong>孔德站超強直達：</strong>AREX 普通車直達仁川 T2 與首爾站、5 號線直達光化門／汝矣島、6 號線直達望遠、京義中央線直達弘大與漢南站。</li>
+              <li><strong>公車轉乘規則：</strong>搭首爾公車<strong>上車、下車都要刷卡</strong>（30 分鐘內公車轉地鐵享免費轉乘優惠），上車不可攜帶未封口飲料。</li>
+              <li><strong>地鐵防走錯月台：</strong>舊地鐵站南北月台常不互通，進閘門先看 NAVER Map 顯示的「下一站名」與「快速轉乘車廂門號」。</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E8E2D9] space-y-1.5">
+            <div class="font-bold text-gray-900 flex items-center gap-1.5">
+              <i data-lucide="utensils-crossed" class="w-4 h-4 text-[#4A6B5D]"></i>
+              <span>餐廳習慣與嚴格無牛心法</span>
+            </div>
+            <ul class="text-xs text-gray-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li><strong>點餐最省心法則：</strong>優先選「純豬／純雞／純海鮮」專賣店，比在綜合食堂確認牛肉粉（다시다）省心十倍；路邊熱湯不確定就吃乾炸物與糖餅。</li>
+              <li><strong>現場小習慣：</strong>餐具藏在桌子側邊抽屜、冰水小菜多自助；人氣名店先找門口候位平板或用 CATCHTABLE 抽號。</li>
+              <li><strong>飯店大廳有 WOWPASS：</strong>麻浦樂天大廳可換錢儲值，95% 以上店家刷卡，兩人先備約 NT$ 4,000–5,000 韓元現金給 T-money 與市場小吃即可。</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E8E2D9] space-y-1.5">
+            <div class="font-bold text-gray-900 flex items-center gap-1.5">
+              <i data-lucide="luggage" class="w-4 h-4 text-[#8C3F2B]"></i>
+              <span>購物退稅、廁所與回台海關</span>
+            </div>
+            <ul class="text-xs text-gray-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li><strong>護照正本天天帶：</strong>單筆滿 ₩15,000 現場免稅只認正本（不認照片）；去程行李留 30% 空間，超過 100ml 保養品與醬料務必托運。</li>
+              <li><strong>廁所密碼＆垃圾袋：</strong>小店廁所密碼多印在收據最下方（或直接去地鐵／百貨）；街頭極少垃圾桶，口袋自備小塑膠袋。</li>
+              <li><strong>回台嚴禁肉品：</strong>嚴禁攜帶肉乾、香腸、肉鬆點心與<strong>含肉塊調理包泡麵</strong>入境台灣（初犯罰則 20 萬起）。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: BUDGET & SOS -->
+    <section id="tab-budget-sos" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-[#E8E2D9] p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-gray-900">6 天費用記帳表（每人韓元預算 vs. 實際）</h2>
+            <p class="text-xs text-gray-500 mt-0.5">不含已訂妥機票與麻浦樂天 5 晚住宿；輸入每日實際韓元即可即時換算台幣與剩餘預算。</p>
+          </div>
+          <div class="flex items-center gap-2 bg-[#FAF8F5] px-3 py-1.5 rounded-lg border border-[#E8E2D9]">
+            <label for="fx-rate" class="text-xs text-gray-600 whitespace-nowrap">參考匯率 1 TWD =</label>
+            <input id="fx-rate" type="number" step="0.5" min="1" value="42" class="w-16 text-xs font-semibold text-right bg-white border border-gray-300 rounded px-1.5 py-1" />
+            <span class="text-xs text-gray-600">KRW</span>
+          </div>
+        </div>
+
+        <!-- Summary KPIs -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+          <div class="bg-[#FAF8F5] rounded-xl p-3.5 border border-[#E8E2D9]">
+            <div class="text-xs text-gray-500">6 天預估總額（每人）</div>
+            <div id="budget-total-est" class="text-lg font-bold text-gray-900 mt-0.5">₩320,000</div>
+            <div id="budget-total-est-twd" class="text-xs text-gray-500">約 NT$ 7,619</div>
+          </div>
+          <div class="bg-[#FAF8F5] rounded-xl p-3.5 border border-[#E8E2D9]">
+            <div class="text-xs text-gray-500">實際已輸入總額（每人）</div>
+            <div id="budget-total-act" class="text-lg font-bold text-[#C25E44] mt-0.5">₩0</div>
+            <div id="budget-total-act-twd" class="text-xs text-gray-500">約 NT$ 0</div>
+          </div>
+          <div class="bg-[#FAF8F5] rounded-xl p-3.5 border border-[#E8E2D9]">
+            <div class="text-xs text-gray-500">剩餘預算（預估 − 實際）</div>
+            <div id="budget-total-diff" class="text-lg font-bold text-[#4A6B5D] mt-0.5">₩320,000</div>
+            <div id="budget-total-diff-twd" class="text-xs text-gray-500">尚餘約 NT$ 7,619</div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#E8E2D9] text-xs text-gray-500">
+                <th class="py-2.5 pr-3">天數與區域</th>
+                <th class="py-2.5 px-3 text-right">預估 (KRW/人)</th>
+                <th class="py-2.5 pl-3 text-right">實際花費 (KRW/人)</th>
+              </tr>
+            </thead>
+            <tbody id="budget-table-body" class="divide-y divide-gray-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SOS & Playlist -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl border border-[#E8E2D9] p-5 shadow-sm">
+          <h3 class="text-base font-bold text-gray-900 flex items-center gap-2">
+            <i data-lucide="phone-call" class="w-4 h-4 text-[#C25E44]"></i>
+            <span>緊急聯絡與旅遊協助</span>
+          </h3>
+          <ul class="mt-3 space-y-2.5 text-sm">
+            <li class="flex justify-between items-center border-b border-gray-100 pb-2">
+              <span class="text-gray-700">韓國報警（支援中文轉接）</span>
+              <span class="font-mono font-bold text-gray-900">112</span>
+            </li>
+            <li class="flex justify-between items-center border-b border-gray-100 pb-2">
+              <span class="text-gray-700">消防與緊急救護</span>
+              <span class="font-mono font-bold text-gray-900">119</span>
+            </li>
+            <li class="flex justify-between items-center border-b border-gray-100 pb-2">
+              <span class="text-gray-700">韓國觀光公社 24H 中文熱線</span>
+              <span class="font-mono font-bold text-gray-900">1330 / 02-1330</span>
+            </li>
+            <li class="flex justify-between items-center border-b border-gray-100 pb-2">
+              <span class="text-gray-700">駐韓國台北代表部急難救助</span>
+              <span class="font-mono font-bold text-gray-900">+82-10-9080-2761</span>
+            </li>
+            <li class="flex justify-between items-center">
+              <span class="text-gray-700">外交部 24H 急難救助專線</span>
+              <span class="font-mono font-bold text-gray-900">+886-800-085-095</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#E8E2D9] p-5 shadow-sm">
+          <h3 class="text-base font-bold text-gray-900 flex items-center gap-2">
+            <i data-lucide="music" class="w-4 h-4 text-[#4A6B5D]"></i>
+            <span>首爾冬日漫步歌單</span>
+          </h3>
+          <div class="mt-3 space-y-3 text-sm">
+            <div class="p-3 rounded-xl bg-[#FAF8F5] border border-[#E8E2D9]">
+              <div class="font-semibold text-gray-900">EXO · 冬季必備經典</div>
+              <div class="text-gray-600 text-xs mt-1">《First Snow（初雪）》《Miracles in December》《Sing For You》</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#FAF8F5] border border-[#E8E2D9]">
+              <div class="font-semibold text-gray-900">BAEKHYUN（伯賢）· 漢南洞＆潛水大橋必播</div>
+              <div class="text-gray-600 text-xs mt-1">《Amusement Park》《Bambi》《UN Village》</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#FAF8F5] border border-[#E8E2D9]">
+              <div class="font-semibold text-gray-900">10CM / AKMU · 輕快城市民謠</div>
+              <div class="text-gray-600 text-xs mt-1">適合逛延南洞、聖水洞與搭京義中央線漫步首爾</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Full-screen Korean Flashcard Modal -->
+  <div id="flashcard-modal" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 text-center relative shadow-2xl">
+      <button id="close-modal-btn" class="absolute top-4 right-4 p-2 rounded-full hover:bg-gray-100 text-gray-500" aria-label="關閉">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="text-xs font-semibold uppercase tracking-wider text-[#C25E44] mb-3">請直接出示給店員看</div>
+      <div id="modal-korean" class="text-2xl sm:text-3xl font-bold text-gray-900 leading-snug break-keep"></div>
+      <div id="modal-chinese" class="text-base text-gray-600 mt-4 pt-4 border-t border-gray-100"></div>
+      <button id="modal-copy-btn" class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C25E44] text-white text-sm font-medium hover:bg-[#A84D35]">
+        <i data-lucide="copy" class="w-4 h-4"></i>
+        <span>複製韓文</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
+
+  <script>
+    const HOTEL_HOME = {
+      name: "麻浦樂天城市飯店（孔德站）",
+      koAddr: "서울 마포구 마포대로 109 롯데시티호텔 마포",
+      coords: [37.5432, 126.9516]
+    };
+
+    const DAYS_DATA = [
+      {
+        day: 1,
+        date: "1/1 (五·元旦)",
+        title: "仁川 T2 (14:40) → 麻浦樂天放行李 → 明洞",
+        transit: "AREX 普通車 → 6/4 號線地鐵",
+        temp: "首爾 -5°C ~ 2°C",
+        budgetKrw: 45000,
+        highlight: "韓亞 OZ712 14:40 抵仁川 T2！搭 AREX 普通車免轉車直達孔德站 Check-in（約 16:45），輕裝搭地鐵去明洞換錢、喝 MEGA coffee、爽吃荒謬的生肉！",
+        alerts: [
+          "仁川 T2 搭 AREX 普通車直達「孔德站」（約 63 分、約 ₩5,050–5,250，刷 T-money，不可用氣候同行卡），由 2 號出口地下連通道直接進麻浦樂天城市飯店。",
+          "1/1 為韓國元旦，伯賢豆漿麵今日公休（已改排 Day 4 週一）；明洞荒謬的生肉出發前 1 週建議用 NAVER Map 複查元旦營業時間。"
+        ],
+        items: [
+          {
+            id: "d1-0",
+            name: "仁川 T2 (14:40 落地) → 麻浦樂天城市飯店 Check-in",
+            koCopy: "롯데시티호텔 마포",
+            address: "서울 마포구 마포대로 109（孔德站 2 號出口地下連通）",
+            transitNote: "仁川 T2 交通中心搭 AREX 普通車直達「孔德站」（約 63 分，免轉車）",
+            tags: ["必停"],
+            hours: "14:40 落地，預計 16:45 抵飯店入住",
+            cost: "AREX 普通車約 ₩5,050–5,250（刷 T-money）",
+            desc: "OZ712 落地後先在機場超商買／儲值 T-money，搭 AREX 普通車直達孔德站進入飯店放行李、換保暖裝備（大廳有 WOWPASS 機台可換錢）。",
+            photoTip: ""
+          },
+          {
+            id: "d1-1",
+            name: "明洞商圈 & MEGA coffee 首杯儀式",
+            koCopy: "명동역",
+            address: "地鐵 4 號線明洞站 5、6 號出口",
+            transitNote: "孔德站搭 6 號線至「三角地站」轉 4 號線至「明洞站」（約 22 分）",
+            tags: ["必停", "Notion 願望"],
+            hours: "建議 17:30–18:30",
+            cost: "MEGA coffee 約 ₩2,000–4,500",
+            desc: "先至明洞大使館前換錢所補現金，街角買杯 MEGA coffee 熱美式或冬季草莓飲，旁邊 Olive Young 旗艦店可補保濕乳液與護唇膏。",
+            photoTip: "明洞聖堂紅磚哥德式建築在傍晚點燈極美，站在下方階梯仰拍可避開人潮。"
+          },
+          {
+            id: "d1-2",
+            name: "晚餐：荒謬的生肉 明洞店（엉터리생고기）",
+            koCopy: "서울 중구 명동4길 23",
+            address: "서울 중구 명동4길 23 2층",
+            transitNote: "明洞站 6 號出口步行約 4 分鐘",
+            tags: ["無牛美食", "Notion 願望"],
+            hours: "建議 18:30–20:00",
+            cost: "人均約 ₩16,800–18,800（以現場為主）",
+            desc: "主打厚切豬五花與梅花肉無限續盤，鐵盤中央附滾燙大醬湯與無限生菜、泡菜、烤蒜頭。純豬肉料理，嚴格不吃牛可確認大醬湯底後安心享肉。",
+            photoTip: ""
+          },
+          {
+            id: "d1-3",
+            name: "南山首爾塔冬日夜景（N Seoul Tower）",
+            koCopy: "남산서울타워",
+            address: "南山首爾塔愛情鎖平台",
+            transitNote: "明洞站 3 號出口附近搭 01A / 01B 循環公車直上南山（約 15 分；回程搭 01A 至忠武路／明洞轉地鐵回孔德）",
+            tags: ["可選", "拍照機位"],
+            hours: "建議 20:15–21:30",
+            cost: "公車約 ₩1,400（刷卡）／若改搭纜車來回 ₩15,000",
+            desc: "若首日體力充沛，飯後搭南山循環公車上山看一月高清夜景，免去纜車排隊人潮。",
+            photoTip: "不必一定要買觀景台門票，在愛情鎖平台就能拍出塔身與城市夜景同框的經典情侶照。"
+          }
+        ]
+      },
+      {
+        day: 2,
+        date: "1/2 (六)",
+        title: "一日五宮全制霸（景福宮→歷史博物館→北村→昌德宮→德壽宮）",
+        transit: "5 號線直達光化門 (11分)＋步行",
+        temp: "首爾 -6°C ~ 1°C",
+        budgetKrw: 60000,
+        highlight: "孔德站 5 號線 11 分鐘直達光化門！週六五處全開，由北往南不走回頭路，晚上走完德壽宮從光化門 11 分鐘直達回飯店！",
+        alerts: [
+          "北村管制區（紅區）僅開放 10:00–17:00，逾時違規最高罰款 ₩100,000，務必 14:30 前拍完往東走去昌德宮。",
+          "昌德宮冬季 17:30 閉館（16:30 停止入場），務必 15:00 前入園；若零下太冷太累，可隨時切至上方「從容版」略過昌德宮。"
+        ],
+        items: [
+          {
+            id: "d2p-1",
+            name: "景福宮（경복궁）",
+            koCopy: "서울 종로구 사직로 161",
+            address: "서울 종로구 사직로 161",
+            transitNote: "孔德站搭 5 號線直達「光化門站」2 號出口（11 分），步行 8 分進光化門",
+            tags: ["必停", "Notion 願望", "拍照機位"],
+            hours: "09:00–10:30（週二公休，週六正常開）",
+            cost: "穿韓服免費（一般 ₩3,000；韓服租借約 ₩20,000–30,000）",
+            desc: "趁一早 09:00 人最少先逛正宮與看 10:00 守門將換崗；穿韓服建議拍完景福宮即歸還，換回保暖羽絨衣走後續景點。",
+            photoTip: "慶會樓池畔倒影、勤政殿朱紅廊柱對稱構圖、香遠亭木橋冬景。"
+          },
+          {
+            id: "d2p-2",
+            name: "大韓民國歷史博物館（대한민국역사박물관）",
+            koCopy: "서울 종로구 세종대로 198",
+            address: "서울 종로구 세종대로 198",
+            transitNote: "出光化門往南步行約 5 分鐘",
+            tags: ["必停", "拍照機位"],
+            hours: "10:40–11:40（週六 10:00–21:00）",
+            cost: "免費入場",
+            desc: "10:00 開館後直接進館吹暖氣休息、逛展，接著步行去西村吃「土俗村蔘雞湯」（純雞肉無牛，₩20,000）或安國站無牛午餐。",
+            photoTip: "頂樓觀景台免費俯拍景福宮全景＋北岳山經典機位！"
+          },
+          {
+            id: "d2p-3",
+            name: "北村韓屋村（북촌한옥마을）",
+            koCopy: "북촌한옥마을",
+            address: "鐘路區嘉會洞韓屋區（安國站周邊）",
+            transitNote: "西村／光化門搭公車 171 / 272 / 601 至「安國站」或步行約 15 分進入",
+            tags: ["必停", "拍照機位"],
+            hours: "13:00–14:30（紅區 17:00 管制）",
+            cost: "免費參觀",
+            desc: "餐後漫步傳統韓屋坡道，順路可躲進三清洞或北村咖啡廳暖手 20 分鐘（居民區請輕聲細語）。",
+            photoTip: "北村嘉會洞坡道高處向下望，拍整排黑瓦屋簷與遠方南山首爾塔。"
+          },
+          {
+            id: "d2p-4",
+            name: "昌德宮（창덕궁）",
+            koCopy: "서울 종로구 율곡로 99",
+            address: "서울 종로구 율곡로 99",
+            transitNote: "從北村東側步行約 10–15 分鐘直達敦化門",
+            tags: ["必停"],
+            hours: "14:45–16:45（冬季 17:30 閉館，16:30 止入）",
+            cost: "₩3,000（穿韓服免費）",
+            desc: "世界文化遺產，務必 15:00 前入園；建議專攻主殿與庭園（略過秘苑省體力），走完剛好接傍晚德壽宮點燈。",
+            photoTip: ""
+          },
+          {
+            id: "d2p-5",
+            name: "德壽宮 & 石牆路夜遊（덕수궁）",
+            koCopy: "서울 중구 세종대로 99",
+            address: "서울 중구 세종대로 99（市廳站 2 號出口）",
+            transitNote: "昌德宮外「安國站／昌德宮站」搭公車 151 / 162 / 172 直達市廳，或鐘路三街站搭 1 號線至市廳站（約 15 分）；回程從光化門站搭 5 號線 11 分直達孔德站",
+            tags: ["必停", "拍照機位"],
+            hours: "17:15–19:00（開至 21:00，20:00 止入）",
+            cost: "₩1,000",
+            desc: "傍晚進場看夕陽與夜間點燈下的石造殿，漫步浪漫德壽宮石牆路後，在市廳／光化門或孔德站周邊吃純豬／純雞無牛晚餐！",
+            photoTip: "夜間打燈的歐式石造殿與傳統韓屋宮牆同框極具電影感。"
+          }
+        ]
+      },
+      {
+        day: 3,
+        date: "1/3 (日)",
+        title: "汝矣島現代百貨 → 望遠市場 → 延南洞＆弘大",
+        transit: "5 號線 (4分) → 6 號線 → 公車／地鐵",
+        temp: "首爾 -5°C ~ 2°C",
+        budgetKrw: 65000,
+        highlight: "孔德站主場優勢全開！5 號線 4 分鐘到汝矣島、6 號線直達望遠市場、京義中央線 3 分鐘從弘大回飯店，週日全開超順路。",
+        alerts: [
+          "1/3 為週日，伯賢豆漿麵今日公休（已排明天 1/4 週一）；汝矣島現代百貨與弘大延南洞今日最熱鬧。",
+          "單筆滿 ₩15,000 現場免稅只認「護照正本」，記得隨身攜帶；望遠市場湯類小吃務必確認無牛肉粉 다시다。"
+        ],
+        items: [
+          {
+            id: "d3-1",
+            name: "汝矣島 The Hyundai Seoul（現代百貨）",
+            koCopy: "더현대 서울",
+            address: "汝矣島站 3 號出口地下連通道直達",
+            transitNote: "孔德站搭 5 號線 2 站（約 4 分鐘！）直達「汝矣島站」3 號出口地下通道（全程免吹風）",
+            tags: ["必停", "拍照機位"],
+            hours: "10:30–13:30（週日 10:30–20:30）",
+            cost: "B1 美食街午餐人均約 ₩15,000–20,000",
+            desc: "逛 Matin Kim、Depound、emis 與 B2 潮流區，午餐於 B1 Tasty Seoul 挑選純豬／純雞／海鮮品項（避開牛骨湯底）。",
+            photoTip: "6 樓俯拍 5 樓 Sounds Forest 室內空中花園與純白流線屋頂，以及 B1 室內瀑布牆。"
+          },
+          {
+            id: "d3-2",
+            name: "望遠市場（망원시장）",
+            koCopy: "서울 마포구 포은로6길 27",
+            address: "서울 마포구 포은로6길 27（6 號線望遠站 2 號出口）",
+            transitNote: "汝矣島站搭 5 號線回孔德站轉 6 號線至「望遠站」2 號出口（約 22 分，步行 5 分入市場）",
+            tags: ["必停", "Notion 願望", "無牛美食"],
+            hours: "14:00–16:00（市場 10:00–20:00）",
+            cost: "小吃每樣約 ₩2,000–6,000",
+            desc: "有遮雨棚不怕冷風！推薦無牛點心：現炸辣椒鑲豬肉（우이락）、QS 甜辣炸雞丁、手工可樂餅、黑糖糖餅（湯品請先問有無牛肉粉）。",
+            photoTip: "站在市場拱廊中央拍暖黃燈泡與蒸氣騰騰的攤位，極具首爾生活感。"
+          },
+          {
+            id: "d3-3",
+            name: "延南洞 & 京義線林蔭道 & 弘大商圈",
+            koCopy: "연남동",
+            address: "弘大入口站 3 號／9 號出口",
+            transitNote: "望遠站搭 6 號線至合井站轉 2 號線至「弘大入口站」（約 12 分），或搭社區公車 마포09 / 마포16 約 10 分直達弘大",
+            tags: ["必停", "拍照機位", "Notion 願望"],
+            hours: "16:15–19:30",
+            cost: "拍貼機、MEGA coffee、伴手禮依個人",
+            desc: "3 號出口逛延南洞選物、香氛與人生四格拍貼機，順手來杯 MEGA coffee；傍晚走去 9 號出口弘大主街看街頭表演與逛 Olive Young。",
+            photoTip: "延南洞紅磚洋房咖啡廳外觀、京義線林蔭道黃昏燈串，必拍一組韓式人生四格！"
+          },
+          {
+            id: "d3-4",
+            name: "晚餐／宵夜：弘大 豬腳小姐 & 橋村炸雞",
+            koCopy: "미쓰족발 홍대본점",
+            address: "弘大入口站 9 號出口周邊",
+            transitNote: "弘大商圈步行可達；吃完從弘大入口站搭 AREX 普通車或京義中央線 1 站（約 3 分鐘！）直達孔德站回飯店",
+            tags: ["無牛美食", "Notion 願望"],
+            hours: "19:30 起",
+            cost: "豬腳中份約 ₩38,000–42,000；橋村炸雞約 ₩20,000–23,000",
+            desc: "晚餐吃「蒜味豬腳（마늘족발）」純豬肉無牛；宵夜外帶弘大「橋村炸雞（교촌치킨）」蜂蜜＋辣味半半搭 1 站回麻浦樂天配啤酒！",
+            photoTip: ""
+          }
+        ]
+      },
+      {
+        day: 4,
+        date: "1/4 (一)",
+        title: "伯賢朝聖日：漢南洞 → 解放村 → 潛水大橋 → 24H 土豆湯",
+        transit: "京義中央線直達漢南站 (18分)＋公車",
+        temp: "首爾 -5°C ~ 2°C",
+        budgetKrw: 55000,
+        highlight: "週一完美配合伯賢豆漿麵營業！孔德站搭京義中央線直達漢南站免轉車，全程公車串聯解放村、潛水大橋 17:31 日落藍調與 24H 漢南洞土豆湯。",
+        alerts: [
+          "伯賢豆漿麵 16:00–17:00 午休，排在週一 11:10 開門就入座最穩妥。",
+          "潛水大橋 1 月上旬日落約 17:31，16:30 抵達拍至 17:45 藍調時刻；河邊風口體感極冷，手套毛帽暖暖包全副武裝。"
+        ],
+        items: [
+          {
+            id: "d4-1",
+            name: "漢南站 1 號出口 & 漢南洞讀書堂兒童公園",
+            koCopy: "서울 용산구 독서당로6길 12-13",
+            address: "서울 용산구 독서당로6길 12-13（京義中央線漢南站 1 號出口）",
+            transitNote: "孔德站搭京義中央線直達「漢南站」1 號出口（約 18 分，免轉車；出站步行 3–5 分即達公園）",
+            tags: ["伯賢打卡", "Notion 願望"],
+            hours: "全天開放，建議 10:15–11:05",
+            cost: "免費",
+            desc: "兩處距離極近，上午光線斜射柔和、幾乎沒有人潮，能從容還原伯賢同款打卡視角。",
+            photoTip: "漢南站 1 號出口外街角與讀書堂公園長椅／遊具區，搭冬季大衣拍出自然膠片感。"
+          },
+          {
+            id: "d4-2",
+            name: "午餐：伯賢豆漿麵（한남콩콩）",
+            koCopy: "서울 용산구 독서당로 22",
+            address: "서울 용산구 독서당로 22 동원베네스트 1층",
+            transitNote: "從讀書堂兒童公園步行約 3 分鐘",
+            tags: ["伯賢打卡", "無牛美食", "Notion 願望"],
+            hours: "週一 11:00–16:00、17:00–20:00（週日／假日休）",
+            cost: "人均約 ₩10,000–13,000",
+            desc: "主打手工現磨濃郁豆漿麵與溫熱刀削麵，完全無牛！11:10 入座剛好避開上班族午休排隊潮。",
+            photoTip: ""
+          },
+          {
+            id: "d4-3",
+            name: "漢南洞選物街 & 解放村新興市場",
+            koCopy: "신흥시장",
+            address: "漢南洞選物街 → 龍山區解放村新興市場",
+            transitNote: "漢南洞搭 6 號線（漢江鎮→綠莎坪）或 405 公車至綠莎坪站，轉社區公車「용산02」直上解放村新興市場（免爬陡坡）",
+            tags: ["必停", "拍照機位"],
+            hours: "12:30–16:00",
+            cost: "公車刷卡轉乘優惠；咖啡購物依個人",
+            desc: "飯後先逛漢南洞人氣品牌（Mardi Mercredi、emis、Rockfish）與 MEGA coffee，下午搭龍山 02 號公車上解放村新興市場喝咖啡暖身。",
+            photoTip: "解放村坡道咖啡廳露台是「近距離拍南山首爾塔＋夕陽前光影」私房機位。"
+          },
+          {
+            id: "d4-4",
+            name: "潛水大橋（잠수교）日落藍調",
+            koCopy: "서울 서초구 반포동 647",
+            address: "서울 서초구 반포동 647",
+            transitNote: "解放村搭「용산02」下山至綠莎坪／梨泰院周邊，轉搭 405 或 740 號公車直達「盤浦漢江公園·潛水大橋（반포한강공원）」站（約 20 分）",
+            tags: ["伯賢打卡", "Notion 願望", "拍照機位"],
+            hours: "建議 16:30–17:45（1 月日落 17:31；噴泉 4/1–10/31 開放）",
+            cost: "免費",
+            desc: "緊貼漢江水面的橋身線條配對岸南山首爾塔剪影超有電影感，拍完 17:45 藍調時刻立刻搭公車過橋吃熱湯！",
+            photoTip: "16:45–17:45 站在人行道抓橋墩對稱延伸線＋橘紫色漢江天空。"
+          },
+          {
+            id: "d4-5",
+            name: "晚餐：漢南洞土豆湯總店（한남동 감자탕 본점）",
+            koCopy: "서울 용산구 대사관로 73",
+            address: "서울 용산구 대사관로 73",
+            transitNote: "潛水大橋搭 405 / 421 / 140 號公車過漢江至漢南洞（約 15 分）；吃完步行至漢南站搭京義中央線 18 分直達孔德站回飯店",
+            tags: ["伯賢打卡", "無牛美食", "Notion 願望"],
+            hours: "24 小時營業（春節／中秋休）",
+            cost: "小鍋兩人分食約 ₩30,000–35,000",
+            desc: "大塊軟嫩豬脊骨配馬鈴薯、蘇子葉與紫蘇粉，點餐出示無牛卡確認不含牛肉粉 다시다，最後加點海苔炒飯收尾超驅寒！",
+            photoTip: ""
+          }
+        ]
+      },
+      {
+        day: 5,
+        date: "1/5 (二)",
+        title: "聖水洞 → 首爾林 KWANGYA → 三成洞手印牆＆COEX",
+        transit: "5 號線轉 2 號線 → 水仁盆唐線",
+        temp: "首爾 -5°C ~ 2°C",
+        budgetKrw: 55000,
+        highlight: "避開週二景福宮公休！全天走首爾東側潮流＋SM 追星線：聖水洞 Dior 順光大片、首爾林 KWANGYA、三成洞手印牆與 COEX 星空圖書館。",
+        alerts: [
+          "聖水洞許多設計師小店 11:00–12:00 才開門，10:00 先拍 Dior 外觀與吃咖啡／鹽麵包早餐最剛好。",
+          "原 SMTOWN@coexartium 已撤出搬遷至首爾林 KWANGYA@SEOUL，今天兩處一次排齊最完整！"
+        ],
+        items: [
+          {
+            id: "d5-1",
+            name: "聖水洞紅磚街區 & Dior 概念店外觀",
+            koCopy: "성수역",
+            address: "地鐵 2 號線聖水站 3、4 號出口",
+            transitNote: "孔德站搭 5 號線至「往十里站」轉 2 號線至「聖水站」3、4 號出口（約 30 分）",
+            tags: ["必停", "拍照機位"],
+            hours: "10:00–13:30",
+            cost: "依個人消費",
+            desc: "首爾最紅香氛、選物與烘焙聚落（Tamburins、大林倉庫、Onion 聖水、自然島鹽麵包）。",
+            photoTip: "10:00–11:00 在 Dior 聖水概念店對街斑馬線，上午順光打在法式玻璃宮殿立面上，人少超好拍。"
+          },
+          {
+            id: "d5-2",
+            name: "午餐：聖水洞祖傳馬鈴薯排骨湯 / 自然島鹽麵包",
+            koCopy: "소문난 성수 감자탕",
+            address: "聖水站 4 號出口周邊",
+            transitNote: "聖水站周邊步行約 5 分鐘",
+            tags: ["無牛美食"],
+            hours: "12:00–13:30",
+            cost: "人均約 ₩12,000–18,000",
+            desc: "「祖傳馬鈴薯排骨湯」為純豬骨名店（點餐確認不含牛肉粉）；想換口味可排剛出爐的「自然島鹽麵包」配義大利麵／炸豬排。",
+            photoTip: ""
+          },
+          {
+            id: "d5-3",
+            name: "首爾林 & KWANGYA@SEOUL（SM 官方旗艦店）",
+            koCopy: "서울숲역",
+            address: "水仁盆唐線首爾林站 4、5 號出口連通地下 B1",
+            transitNote: "從聖水站沿咖啡街步行約 15 分，或搭 2 號線 1 站至「纛島站」步行 8 分",
+            tags: ["伯賢打卡"],
+            hours: "14:00–16:00",
+            cost: "免費入場（周邊商品另計）",
+            desc: "SM 娛樂現任官方旗艦店，有完整 EXO 專輯、周邊與打卡牆；逛完可走上地面首爾林拍冬日枯木大道。",
+            photoTip: ""
+          },
+          {
+            id: "d5-4",
+            name: "三成洞手印牆 & COEX 星空圖書館 & 無牛晚餐",
+            koCopy: "코엑스 별마당 도서관",
+            address: "地鐵 2 號線三成站 6 號出口",
+            transitNote: "首爾林站搭水仁盆唐線至「宣陵站」轉 2 號線 1 站至「三成站」6 號出口（約 18 分）；回程搭 2 號線至往十里轉 5 號線（或合井轉 6 號線）回孔德站（約 40 分）",
+            tags: ["伯賢打卡", "Notion 願望", "拍照機位"],
+            hours: "16:30–20:00（星空圖書館 10:30–22:00）",
+            cost: "圖書館免費；COEX B1 晚餐約 ₩15,000–20,000",
+            desc: "於 COEX 周邊尋找星光手印並進室內暖氣拍星空圖書館，晚餐直接在 COEX Mall B1 挑選純雞肉春川辣炒雞排或純豬五花烤肉。",
+            photoTip: "搭上星空圖書館 2 樓手扶梯上方平台俯拍 13 公尺巨型書牆，廣角鏡頭氣勢滿分。"
+          }
+        ]
+      },
+      {
+        day: 6,
+        date: "1/6 (三)",
+        title: "最後採買 → 仁川 T2 (16:20 KE2029) → 桃園 T1",
+        transit: "AREX 普通車直達 T2（或首爾站預辦登機）",
+        temp: "首爾 / 18:10 抵桃機",
+        budgetKrw: 40000,
+        highlight: "11:00 前退房，大韓航空 KE2029 16:20 仁川 T2 起飛！可選「樓下超市買完孔德站 AREX 直達 T2」或「首爾站 B2 預辦登機＋樂天超市」。",
+        alerts: [
+          "16:20 起飛，建議最晚 13:20 抵達仁川 T2（若從孔德站搭 AREX 普通車，請於 12:00 前上車）。",
+          "若選大韓航空「首爾站 B2 城市機場航廈預辦登機」，須於起飛前 3 小時 20 分（約 13:00 前）完成托運與出境審查！",
+          "超過 100ml 保養品與醬料務必托運；嚴禁攜帶任何肉乾、香腸、肉鬆與含肉塊調理包泡麵入境台灣！"
+        ],
+        items: [
+          {
+            id: "d6-1",
+            name: "11:00 前退房 & 伴手禮最後採買 & MEGA coffee",
+            koCopy: "롯데슈퍼 공덕점",
+            address: "麻浦樂天城市飯店 B1 Lotte Super（或首爾站樂天超市 ZETTAPLEX）",
+            transitNote: "方案 A：直接搭電梯下樓逛 B1 Lotte Super；方案 B：孔德站搭 AREX 1 站（4 分）至首爾站逛大型樂天超市",
+            tags: ["必停", "Notion 願望"],
+            hours: "09:30–11:45",
+            cost: "依伴手禮採買",
+            desc: "把行李箱剩餘空間裝滿海苔酥、蜂蜜奶油杏仁果、餅乾與無肉塊粉包泡麵，再喝一杯告別首爾的 MEGA coffee！",
+            photoTip: ""
+          },
+          {
+            id: "d6-2",
+            name: "孔德站 / 首爾站 → 仁川機場 T2（16:20 KE2029）",
+            koCopy: "인천국제공항 제2여객터미널",
+            address: "仁川國際機場 2 號客運大樓（ICN T2）",
+            transitNote: "方案 A（最省力）：12:00 前於孔德站搭 AREX 普通車直達仁川 T2（約 63 分、₩5,250）；方案 B：10:00 至首爾站 B2 辦大韓預辦登機＋搭 AREX 直達車（約 51 分至 T2）",
+            tags: ["必停"],
+            hours: "建議 13:15 前抵仁川 T2｜16:20 起飛 → 18:10 抵桃園 T1",
+            cost: "AREX 普通車約 ₩5,250 / 直達車約 ₩11,000–13,000",
+            desc: "退稅順序：出境大廳退稅機台掃描護照與事後退稅單（市區已現場免稅的單據免掃）→ 托運報到 → 過安檢（有註冊 SMARTPASS 走快速通道）→ 管制區領退稅款並候機返台。",
+            photoTip: ""
+          }
+        ]
+      }
+    ];
+
+    const DAY2_RELAXED_DATA = {
+      title: "景福宮 → 歷史博物館 → 北村＆益善洞 → 德壽宮（從容版）",
+      transit: "5 號線直達光化門 (11分)＋步行",
+      highlight: "若 1/2 氣溫太低想少走一點路，切換此模式略過昌德宮！中午吃土俗村蔘雞湯、下午逛北村與益善洞暖氣咖啡廳，傍晚看德壽宮夜遊後 11 分鐘直達回飯店。",
+      alerts: [
+        "北村紅區 17:00 管制（罰款 ₩100,000），務必 16:00 前拍完轉往益善洞或德壽宮。",
+        "此模式約比五宮全制霸少走 6,000 步，留出更多咖啡廳暖身時間。"
+      ],
+      items: [
+        {
+          id: "d2r-1",
+          name: "景福宮（경복궁）",
+          koCopy: "서울 종로구 사직로 161",
+          address: "서울 종로구 사직로 161",
+          transitNote: "孔德站搭 5 號線直達「光化門站」2 號出口（11 分），步行 8 分",
+          tags: ["必停", "Notion 願望", "拍照機位"],
+          hours: "09:30–11:30",
+          cost: "穿韓服免費（一般 ₩3,000）",
+          desc: "悠閒拍完慶會樓、勤政殿與香遠亭後，步行去西村吃土俗村蔘雞湯（純雞肉無牛，₩20,000）。",
+          photoTip: "慶會樓池畔倒影、勤政殿朱紅廊柱、香遠亭木橋冬景。"
+        },
+        {
+          id: "d2r-2",
+          name: "大韓民國歷史博物館 ＆ 土俗村蔘雞湯",
+          koCopy: "토속촌 삼계탕",
+          address: "景福宮站 2 號出口步行 5 分鐘 / 光化門旁",
+          transitNote: "景福宮周邊全程步行 5–10 分鐘",
+          tags: ["無牛美食", "拍照機位"],
+          hours: "11:30–13:30",
+          cost: "蔘雞湯 ₩20,000；博物館免費",
+          desc: "先喝一鍋滾燙純雞肉蔘雞湯暖身，再去大韓民國歷史博物館頂樓免費拍景福宮全景。",
+          photoTip: "博物館頂樓觀景台俯拍景福宮＋北岳山！"
+        },
+        {
+          id: "d2r-3",
+          name: "北村韓屋村 ＆ 益善洞韓屋咖啡街",
+          koCopy: "익선동 한옥거리",
+          address: "安國站 2 號出口 / 鐘路三街站 4 號出口",
+          transitNote: "光化門搭公車 171 / 272 / 601 至安國站，走完北村步行 10 分至益善洞",
+          tags: ["必停", "拍照機位"],
+          hours: "14:00–16:45（北村紅區 17:00 管制）",
+          cost: "免費參觀（咖啡另計）",
+          desc: "拍完北村屋瓦與南山塔同框後，鑽進益善洞復古韓屋咖啡廳喝熱飲休息充電。",
+          photoTip: "北村嘉會洞坡道俯瞰黑瓦與南山首爾塔。"
+        },
+        {
+          id: "d2r-4",
+          name: "德壽宮 & 石牆路夜遊（덕수궁）",
+          koCopy: "서울 중구 세종대로 99",
+          address: "서울 중구 세종대로 99（市廳站 2 號出口）",
+          transitNote: "鐘路三街站搭 1 號線 2 站至「市廳站」2 號出口（約 8 分）；回程從光化門站搭 5 號線 11 分直達孔德站",
+          tags: ["必停", "拍照機位"],
+          hours: "17:15–19:00（開至 21:00）",
+          cost: "₩1,000",
+          desc: "悠閒散步夜遊德壽宮石造殿與石牆路，結束後在市廳／光化門或孔德站吃無牛晚餐。",
+          photoTip: "夜間點燈石造殿與傳統宮牆對比照。"
+        }
+      ]
+    };
+
+    const KOREAN_CARDS = [
+      {
+        id: "kc-1",
+        label: "嚴格不吃牛必備（含牛肉粉 다시다）",
+        ko: "소고기, 소고기 육수, 소고기 다시다(조미료) 모두 못 먹어요. 안 들어간 메뉴 추천해 주세요.",
+        zh: "牛肉、牛骨高湯、牛肉調味粉（Dasida）我都完全不能吃，請推薦完全不含牛成分的餐點。"
+      },
+      {
+        id: "kc-2",
+        label: "確認湯底與調味料是否含牛",
+        ko: "이 음식에 소고기 육수나 소고기 다시다가 들어가나요?",
+        zh: "這道菜裡面有加牛骨高湯或牛肉調味粉嗎？"
+      },
+      {
+        id: "kc-3",
+        label: "點餐招呼",
+        ko: "저기요! 주문할게요.",
+        zh: "不好意思！我要點餐。"
+      },
+      {
+        id: "kc-4",
+        label: "結帳 / 禮貌致謝",
+        ko: "계산해 주세요. / 감사합니다.",
+        zh: "麻煩結帳。 / 謝謝。"
+      }
+    ];
+
+    const FOOD_STATION_ITEMS = [
+      { ko: "떡볶이", zh: "炒年糕", status: "check", note: "部分高湯加牛肉粉 다시다", cat: "韓式小吃" },
+      { ko: "김밥", zh: "紫菜包飯", status: "check", note: "避開牛肉口味", cat: "韓式小吃" },
+      { ko: "튀김", zh: "炸物", status: "safe", cat: "韓式小吃" },
+      { ko: "순대국밥", zh: "血腸湯飯", status: "check", note: "確認純豬骨湯無牛骨", cat: "韓式湯飯" },
+      { ko: "돼지국밥", zh: "豬肉湯飯", status: "check", note: "部分店家湯底混牛骨", cat: "韓式湯飯" },
+      { ko: "삼계탕", zh: "蔘雞湯", status: "safe", cat: "韓式湯飯" },
+      { ko: "뼈해장국", zh: "脊骨湯", status: "check", note: "確認不含牛肉粉 다시다", cat: "韓式湯飯" },
+      { ko: "순두부찌개", zh: "嫩豆腐湯", status: "check", note: "確認海鮮／豬肉底", cat: "韓式湯飯" },
+      { ko: "한우국밥", zh: "韓牛湯飯", status: "beef", note: "含牛肉", cat: "韓式湯飯" },
+      { ko: "설렁탕", zh: "雪濃湯（牛骨湯）", status: "beef", note: "牛骨熬湯", cat: "韓式湯飯" },
+      { ko: "칼국수", zh: "刀削麵", status: "safe", cat: "麵食" },
+      { ko: "닭칼국수", zh: "雞湯刀削麵", status: "safe", cat: "麵食" },
+      { ko: "물냉면", zh: "湯冷麵", status: "check", note: "湯底常含牛骨高湯", cat: "麵食" },
+      { ko: "메밀냉면", zh: "蕎麥冷麵", status: "check", note: "湯底常含牛骨高湯", cat: "麵食" },
+      { ko: "비빔냉면", zh: "拌冷麵", status: "check", note: "部分配肉片為牛肉", cat: "麵食" },
+      { ko: "라멘", zh: "日式拉麵", status: "safe", cat: "日式麵食" },
+      { ko: "소바", zh: "蕎麥麵 SOBA", status: "safe", cat: "日式麵食" },
+      { ko: "우동", zh: "烏龍麵", status: "safe", cat: "日式麵食" },
+      { ko: "츠케멘", zh: "日式沾麵", status: "safe", cat: "日式麵食" },
+      { ko: "생연어덮밥", zh: "生鮭魚蓋飯", status: "safe", cat: "蓋飯／粥品" },
+      { ko: "간장새우덮밥", zh: "醬油蝦蓋飯", status: "safe", cat: "蓋飯／粥品" },
+      { ko: "카이센동", zh: "日式生魚海鮮丼飯", status: "safe", cat: "蓋飯／粥品" },
+      { ko: "덮밥", zh: "蓋飯", status: "check", note: "依主菜確認無牛", cat: "蓋飯／粥品" },
+      { ko: "규동", zh: "日式肥牛蓋飯", status: "beef", note: "含牛肉", cat: "蓋飯／粥品" },
+      { ko: "곱창덮밥", zh: "肥腸蓋飯", status: "beef", note: "多為牛腸", cat: "蓋飯／粥品" },
+      { ko: "전복죽", zh: "鮑魚粥", status: "safe", cat: "蓋飯／粥品" },
+      { ko: "텐동", zh: "日式天婦羅蓋飯", status: "safe", cat: "蓋飯／粥品" },
+      { ko: "돈카츠", zh: "炸豬排", status: "safe", cat: "日式／西式" },
+      { ko: "초밥", zh: "壽司", status: "safe", cat: "日式／西式" },
+      { ko: "샐러드", zh: "沙拉", status: "safe", cat: "輕食／西式" },
+      { ko: "샌드위치", zh: "三明治", status: "safe", cat: "輕食／西式" },
+      { ko: "햄버거", zh: "漢堡", status: "check", note: "確認改選雞肉／魚排", cat: "輕食／西式" },
+      { ko: "한식뷔페", zh: "韓式自助餐", status: "check", note: "夾菜時留意牛肉料理", cat: "其他料理" },
+      { ko: "만두", zh: "餃子", status: "check", note: "確認豬肉／泡菜餡", cat: "其他料理" },
+      { ko: "베트남 쌀국수", zh: "越南河粉", status: "check", note: "傳統湯底多為牛骨", cat: "異國料理" },
+      { ko: "피시볼 누들", zh: "魚丸麵", status: "safe", cat: "異國料理" },
+      { ko: "팟카파오", zh: "泰國打拋飯", status: "safe", note: "點豬／雞肉口味", cat: "異國料理" }
+    ];
+
+    const SAFE_FOODS = [
+      { day: "Day 01", name: "荒謬的生肉 明洞店", note: "純豬五花與梅花肉吃到飽" },
+      { day: "Day 02", name: "土俗村蔘雞湯", note: "純雞肉人蔘糯米湯（₩20,000）" },
+      { day: "Day 03", name: "望遠市場小吃", note: "炸辣椒鑲豬肉、甜辣炸雞丁、糖餅" },
+      { day: "Day 03", name: "弘大 豬腳小姐 & 橋村炸雞", note: "純豬蒜味豬腳 / 蜂蜜＋辣味半半炸雞" },
+      { day: "Day 04", name: "伯賢豆漿麵 (한남콩콩)", note: "現磨豆漿麵＆刀削麵，完全無牛" },
+      { day: "Day 04", name: "漢南洞土豆湯總店", note: "24H 豬脊骨馬鈴薯湯（確認無牛肉粉）" },
+      { day: "Day 05", name: "聖水洞祖傳馬鈴薯排骨湯 / 鹽麵包", note: "純豬骨湯或烘焙早午餐" },
+      { day: "Day 05", name: "COEX Mall B1 無牛餐廳", note: "春川辣炒雞排／豬五花烤肉／壽司" }
+    ];
+
+    const CHECKLIST_GROUPS = [
+      {
+        title: "證件、航班與 2027/1/1 入境關鍵事項",
+        items: [
+          { id: "c-1", text: "確認護照效期自 2027/01/01 入境日起滿 6 個月以上（去 OZ712 / 回 KE2029）" },
+          { id: "c-2", text: "【最急】2026/12 中前確認台灣免 K-ETA 是否延長至 2027（1/1 為政策切換日，未延長須立即申辦 K-ETA ₩10,000）", link: "https://www.k-eta.go.kr/", linkText: "K-ETA 官網" },
+          { id: "c-3", text: "若續延免除 K-ETA：於 2026/12/29–12/31（抵達前 72 小時內）免費填寫電子入境卡 e-Arrival Card", link: "https://www.e-arrivalcard.go.kr/", linkText: "e-Arrival Card 官網" },
+          { id: "c-4", text: "預先註冊仁川機場 SMARTPASS（1/6 搭 KE2029 於 T2 離境走快速通道超省時）", link: "https://www.airport.kr/ap_en/1416/subview.do", linkText: "SMARTPASS 指南" },
+          { id: "c-5", text: "12 月底用 NAVER Map 複查 1/1 元旦「荒謬的生肉明洞店」是否正常營業" }
+        ]
+      },
+      {
+        title: "必裝 App 與大眾運輸工具",
+        items: [
+          { id: "c-6", text: "下載 NAVER Map 並星號標記麻浦樂天飯店與 11 個 Notion 願望地點", link: "https://www.navercorp.com/en/service/map", linkText: "NAVER Map" },
+          { id: "c-7", text: "下載 Papago（韓文菜單拍照翻譯，嚴格無牛確認配料神隊友）" },
+          { id: "c-8", text: "下載 CATCHTABLE Global（漢南洞、聖水洞、弘大名店遠端候位抽號）", link: "https://www.catchtable.net/", linkText: "CATCHTABLE" },
+          { id: "c-9", text: "確認交通卡（T-money 或氣候同行卡，留意仁川機場進市區須刷 T-money）與 eSIM 網卡、旅平險", link: "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140663", linkText: "韓國交通卡指南" }
+        ]
+      },
+      {
+        title: "1 月洋蔥式穿搭與攝影抗寒裝備",
+        items: [
+          { id: "c-10", text: "外層：好穿脫的長版防風羽絨衣或厚大衣（室內外溫差 25°C）" },
+          { id: "c-11", text: "內層：透氣發熱衣 3–4 件（穿韓服備淺色圓領）、針織／開襟上衣、防風長褲／發熱褲襪、厚羊毛襪與防滑好走鞋" },
+          { id: "c-12", text: "拍照抗寒：可觸控手套、毛帽、圍巾、貼式／手握暖暖包、鏡頭眼鏡布、護唇膏與護手霜" },
+          { id: "c-13", text: "電力：韓國兩圓孔 220V 轉接頭 (Type C/F) ＋ 兩人各一顆行動電源（零下掉電極快）" }
+        ]
+      }
+    ];
+
+    // State management
+    const STORAGE_KEY = "seoul_winter_2027_mapo_v3";
+    let state = {
+      activeTab: "day-plan",
+      activeDay: 1,
+      day2Mode: "palace",
+      mapShowAll: false,
+      routeMode: "road",
+      doneSpots: {},
+      checkedItems: {},
+      actualSpend: {},
+      fxRate: 42
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) state = { ...state, ...JSON.parse(saved) };
+    } catch (e) {}
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0");
+      toast.classList.add("opacity-100");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0");
+      }, 2000);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(`已複製${label ? "「" + label + "」" : ""}：${text}`);
+        }).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(`已複製${label ? "「" + label + "」" : ""}：${text}`);
+      } catch (e) {
+        showToast("請手動長按選取文字複製");
+      }
+      document.body.removeChild(ta);
+    }
+
+    document.getElementById("copy-hotel-addr").addEventListener("click", () => {
+      copyText(HOTEL_HOME.koAddr, "麻浦樂天飯店地址");
+    });
+
+    const SPOT_COORDS = {
+      "d1-0": [37.5432, 126.9516], // 麻浦樂天城市飯店（孔德站）
+      "d1-1": [37.5633, 126.9872], // 明洞商圈/明洞聖堂
+      "d1-2": [37.5625, 126.9845], // 荒謬的生肉明洞店
+      "d1-3": [37.5511, 126.9883], // 南山首爾塔
+      "d2p-1": [37.5799, 126.9768], // 景福宮
+      "d2p-2": [37.5722, 126.9768], // 大韓民國歷史博物館
+      "d2p-3": [37.5831, 126.9836], // 北村韓屋村
+      "d2p-4": [37.5794, 126.9928], // 昌德宮
+      "d2p-5": [37.5661, 126.9750], // 德壽宮
+      "d2r-1": [37.5799, 126.9768], // 景福宮
+      "d2r-2": [37.5778, 126.9718], // 土俗村蔘雞湯
+      "d2r-3": [37.5743, 126.9896], // 益善洞韓屋街
+      "d2r-4": [37.5661, 126.9750], // 德壽宮
+      "d3-1": [37.5217, 126.9242], // 汝矣島現代百貨
+      "d3-2": [37.5561, 126.9100], // 望遠市場
+      "d3-3": [37.5595, 126.9245], // 延南洞 & 弘大
+      "d3-4": [37.5558, 126.9225], // 弘大豬腳小姐 & 橋村
+      "d4-1": [37.5291, 127.0081], // 漢南站/讀書堂兒童公園
+      "d4-2": [37.5305, 127.0075], // 伯賢豆漿麵
+      "d4-3": [37.5425, 126.9865], // 解放村新興市場
+      "d4-4": [37.5155, 126.9960], // 潛水大橋
+      "d4-5": [37.5340, 127.0035], // 漢南洞土豆湯
+      "d5-1": [37.5444, 127.0561], // 聖水洞
+      "d5-2": [37.5440, 127.0545], // 聖水洞馬鈴薯排骨湯
+      "d5-3": [37.5436, 127.0447], // 首爾林 KWANGYA
+      "d5-4": [37.5119, 127.0589], // COEX 星空圖書館
+      "d6-1": [37.5432, 126.9516], // 麻浦樂天 B1 Lotte Super
+      "d6-2": [37.4682, 126.4342]  // 仁川國際機場 T2
+    };
+
+    let mapInstance = null;
+    let mapLayerGroup = null;
+    let markersById = {};
+    const routeCache = {};
+    let routeReqSeq = 0;
+
+    function initMapIfNeeded() {
+      if (mapInstance || !window.L) return;
+      const el = document.getElementById("seoul-map");
+      if (!el) return;
+      mapInstance = L.map(el, { zoomControl: true }).setView(HOTEL_HOME.coords, 12);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap contributors",
+        maxZoom: 19
+      }).addTo(mapInstance);
+      mapLayerGroup = L.layerGroup().addTo(mapInstance);
+    }
+
+    function renderMap(currentDayObj) {
+      initMapIfNeeded();
+      if (!mapInstance || !mapLayerGroup) return;
+      mapLayerGroup.clearLayers();
+      markersById = {};
+
+      const bounds = [];
+
+      // Always show Mapo Lotte base pin
+      const homeIcon = L.divIcon({
+        className: "",
+        html: '<div class="custom-pin home-pin">🏠 麻浦樂天（孔德站）</div>',
+        iconSize: [130, 26],
+        iconAnchor: [65, 13]
+      });
+      L.marker(HOTEL_HOME.coords, { icon: homeIcon })
+        .bindPopup(`
+          <strong>麻浦樂天城市飯店（孔德站）</strong><br>
+          <span style="font-size:11px;color:#555;">마포구 마포대로 109 · 四線交會樞紐</span><br>
+          <a href="https://map.naver.com/p/search/${encodeURIComponent(HOTEL_HOME.koAddr)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:6px;padding:3px 8px;border-radius:6px;background:#03C75A;color:#fff;font-size:11px;font-weight:600;text-decoration:none;">開啟 NAVER Map ↗</a>
+        `)
+        .addTo(mapLayerGroup);
+      bounds.push(HOTEL_HOME.coords);
+
+      const itemsToPlot = state.mapShowAll
+        ? DAYS_DATA.flatMap(d => (d.day === 2 && state.day2Mode === "relaxed" ? DAY2_RELAXED_DATA.items : d.items).map(it => ({ ...it, dayNum: d.day })))
+        : currentDayObj.items.map(it => ({ ...it, dayNum: currentDayObj.day }));
+
+      const routeCoords = [];
+      // 第二天至第五天，每天起點皆從麻浦樂天（孔德站）出發（Day 1 與 Day 6 第 1 站即在飯店）
+      if (!state.mapShowAll && currentDayObj.day >= 2 && currentDayObj.day <= 5) {
+        routeCoords.push(HOTEL_HOME.coords);
+      }
+
+      itemsToPlot.forEach((item, idx) => {
+        const coords = SPOT_COORDS[item.id];
+        if (!coords) return;
+        routeCoords.push(coords);
+        bounds.push(coords);
+
+        const label = state.mapShowAll ? `D${item.dayNum}` : `${idx + 1}`;
+        const pinIcon = L.divIcon({
+          className: "",
+          html: `<div class="custom-pin">${label}</div>`,
+          iconSize: [28, 28],
+          iconAnchor: [14, 14]
+        });
+
+        const marker = L.marker(coords, { icon: pinIcon })
+          .bindPopup(`
+            <div style="min-width:180px;">
+              <div style="font-size:11px;color:#C25E44;font-weight:600;">Day 0${item.dayNum} · ${item.hours}</div>
+              <div style="font-size:13px;font-weight:700;margin-top:2px;">${item.name}</div>
+              <div style="font-size:11px;color:#555;margin-top:2px;">${item.address}</div>
+              <a href="https://map.naver.com/p/search/${encodeURIComponent(item.koCopy)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:6px;padding:3px 8px;border-radius:6px;background:#03C75A;color:#fff;font-size:11px;font-weight:600;text-decoration:none;">開啟 NAVER Map ↗</a>
+            </div>
+          `)
+          .addTo(mapLayerGroup);
+        markersById[item.id] = marker;
+      });
+
+      const sub = document.getElementById("map-subtitle");
+      const stopCount = currentDayObj.items.length;
+      const startPrefix = currentDayObj.day >= 2 ? "孔德站飯店出發 · " : "";
+      if (sub) {
+        sub.textContent = state.mapShowAll ? "顯示 6 天全部站點與麻浦樂天飯店" : `Day 0${currentDayObj.day} 依序路線（${startPrefix}共 ${stopCount} 站）`;
+      }
+
+      const modeBtn = document.getElementById("map-route-mode");
+      if (modeBtn) {
+        const isRoad = state.routeMode !== "straight";
+        modeBtn.textContent = isRoad ? "路線：真實道路" : "路線：兩點直線";
+        modeBtn.classList.toggle("hidden", state.mapShowAll);
+      }
+
+      if (!state.mapShowAll && routeCoords.length > 1) {
+        const isRoad = state.routeMode !== "straight";
+        if (!isRoad) {
+          routeReqSeq++;
+          L.polyline(routeCoords, { color: "#C25E44", weight: 3, dashArray: "6, 6", opacity: 0.85 }).addTo(mapLayerGroup);
+          if (sub) sub.textContent = `Day 0${currentDayObj.day} 直線概覽（${startPrefix}共 ${stopCount} 站）`;
+        } else {
+          // shortcut: OSRM 公共伺服器以道路路徑估算視覺軌跡（實際搭地鐵／公車請點各站 NAVER Map），限流或離線時自動保留虛線
+          const fallbackLine = L.polyline(routeCoords, { color: "#C25E44", weight: 3, dashArray: "6, 6", opacity: 0.55 }).addTo(mapLayerGroup);
+          const cacheKey = `${currentDayObj.day}-${state.day2Mode}-${routeCoords.map(c => c.join(",")).join("|")}`;
+          const seq = ++routeReqSeq;
+
+          const drawRealRoute = (data) => {
+            if (seq !== routeReqSeq || !mapLayerGroup) return;
+            if (mapLayerGroup.hasLayer(fallbackLine)) mapLayerGroup.removeLayer(fallbackLine);
+            L.polyline(data.latlngs, { color: "#C25E44", weight: 4, opacity: 0.9 }).addTo(mapLayerGroup);
+            if (sub && data.km) {
+              sub.textContent = `Day 0${currentDayObj.day} 真實道路軌跡（${startPrefix}共 ${stopCount} 站 · 約 ${data.km} km）`;
+            }
+          };
+
+          if (routeCache[cacheKey]) {
+            drawRealRoute(routeCache[cacheKey]);
+          } else {
+            const coordParam = routeCoords.map(c => `${c[1]},${c[0]}`).join(";");
+            fetch(`https://router.project-osrm.org/route/v1/driving/${coordParam}?overview=full&geometries=geojson`)
+              .then(r => r.ok ? r.json() : null)
+              .then(j => {
+                if (!j || j.code !== "Ok" || !j.routes || !j.routes[0]) return;
+                const latlngs = j.routes[0].geometry.coordinates.map(p => [p[1], p[0]]);
+                const km = (j.routes[0].distance / 1000).toFixed(1);
+                routeCache[cacheKey] = { latlngs, km };
+                drawRealRoute(routeCache[cacheKey]);
+              })
+              .catch(() => {});
+          }
+        }
+      }
+
+      const toggleBtn = document.getElementById("map-toggle-all");
+      if (toggleBtn) {
+        toggleBtn.textContent = state.mapShowAll ? "只看當日路線" : "顯示 6 天全覽";
+        toggleBtn.classList.toggle("bg-[#C25E44]", state.mapShowAll);
+        toggleBtn.classList.toggle("text-white", state.mapShowAll);
+      }
+
+      setTimeout(() => {
+        if (!mapInstance) return;
+        mapInstance.invalidateSize();
+        if (bounds.length > 0) {
+          mapInstance.fitBounds(bounds, { padding: [32, 32], maxZoom: 14 });
+        }
+      }, 60);
+    }
+
+    // Tab switching
+    function setTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+      document.querySelectorAll(".tab-panel").forEach(p => {
+        p.classList.toggle("hidden", p.id !== `tab-${tabId}`);
+      });
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.classList.toggle("bg-[#C25E44]", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("text-gray-600", !active);
+        btn.classList.toggle("hover:bg-[#F5EFEA]", !active);
+      });
+      if (tabId === "day-plan" && mapInstance) {
+        setTimeout(() => mapInstance.invalidateSize(), 80);
+      }
+      if (tabId === "food-station") {
+        setTimeout(() => renderFoodMap(), 80);
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => setTab(btn.dataset.tab));
+    });
+
+    // Render Day Plan
+    function renderDayPlan() {
+      if (state.activeDay > DAYS_DATA.length) state.activeDay = 1;
+
+      const selector = document.getElementById("day-selector");
+      selector.innerHTML = DAYS_DATA.map(d => {
+        const active = d.day === state.activeDay;
+        const itemsForCount = (d.day === 2 && state.day2Mode === "relaxed") ? DAY2_RELAXED_DATA.items : d.items;
+        const doneCount = itemsForCount.filter(i => state.doneSpots[i.id]).length;
+        return `
+          <button data-day="${d.day}" class="day-pill shrink-0 px-3.5 py-2 rounded-xl border text-left transition-all ${
+            active
+              ? "bg-[#1F2937] text-white border-[#1F2937] shadow-sm"
+              : "bg-white text-gray-700 border-[#E8E2D9] hover:bg-[#F5EFEA]"
+          }">
+            <div class="text-[11px] opacity-80">Day 0${d.day} · ${d.date}</div>
+            <div class="text-xs font-semibold mt-0.5">${doneCount}/${itemsForCount.length} 完成</div>
+          </button>
+        `;
+      }).join("");
+
+      selector.querySelectorAll(".day-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeDay = Number(btn.dataset.day);
+          saveState();
+          renderDayPlan();
+        });
+      });
+
+      const baseDay = DAYS_DATA.find(d => d.day === state.activeDay) || DAYS_DATA[0];
+      const isDay2Relaxed = baseDay.day === 2 && state.day2Mode === "relaxed";
+      const current = isDay2Relaxed ? { ...baseDay, ...DAY2_RELAXED_DATA } : baseDay;
+
+      const summary = document.getElementById("day-summary-card");
+      summary.innerHTML = `
+        ${baseDay.day === 2 ? `
+          <div class="mb-3.5 pb-3 border-b border-[#E8E2D9] flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-gray-600">Day 02 路線模式：</span>
+            <div class="inline-flex rounded-xl bg-[#FAF8F5] p-1 border border-[#E8E2D9]">
+              <button data-d2mode="palace" class="d2-mode-btn px-3 py-1 rounded-lg text-xs font-medium transition-colors ${state.day2Mode !== "relaxed" ? "bg-[#C25E44] text-white" : "text-gray-600 hover:text-gray-900"}">一日五宮全制霸（預設）</button>
+              <button data-d2mode="relaxed" class="d2-mode-btn px-3 py-1 rounded-lg text-xs font-medium transition-colors ${state.day2Mode === "relaxed" ? "bg-[#C25E44] text-white" : "text-gray-600 hover:text-gray-900"}">少走從容版（略過昌德宮）</button>
+            </div>
+          </div>
+        ` : ""}
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <span class="text-xs font-semibold text-[#C25E44]">DAY 0${current.day} · ${current.date}</span>
+            <h2 class="text-lg sm:text-xl font-bold text-gray-900 mt-0.5">${current.title}</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-[#FAF8F5] border border-[#E8E2D9] text-gray-700">${current.transit}</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#FAF8F5] border border-[#E8E2D9] text-gray-700">${current.temp}</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#F5EFEA] text-[#8C3F2B] font-semibold">預估 ₩${current.budgetKrw.toLocaleString()} / 人</span>
+          </div>
+        </div>
+        <p class="text-sm text-gray-700 mt-3 leading-relaxed">${current.highlight}</p>
+        ${current.alerts.length ? `
+          <div class="mt-3.5 bg-[#FFF8F6] border border-[#F0D5CE] rounded-xl p-3 space-y-1.5">
+            ${current.alerts.map(a => `
+              <div class="flex items-start gap-2 text-xs text-[#8C3F2B]">
+                <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                <span>${a}</span>
+              </div>
+            `).join("")}
+          </div>
+        ` : ""}
+      `;
+
+      summary.querySelectorAll(".d2-mode-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.day2Mode = btn.dataset.d2mode;
+          saveState();
+          renderDayPlan();
+        });
+      });
+
+      const list = document.getElementById("day-items-list");
+      list.innerHTML = current.items.map(item => {
+        const isDone = !!state.doneSpots[item.id];
+        return `
+          <div class="bg-white rounded-2xl border ${isDone ? "border-[#4A6B5D]/40 bg-[#F9FBF9]" : "border-[#E8E2D9]"} p-4 sm:p-5 shadow-sm transition-all">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+              <div class="space-y-1.5 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${item.tags.map(t => {
+                    let cls = "bg-gray-100 text-gray-700";
+                    if (t === "無牛美食") cls = "bg-[#EDF3F0] text-[#355245]";
+                    if (t === "伯賢打卡") cls = "bg-[#F3EDF7] text-[#5E3A73]";
+                    if (t === "Notion 願望") cls = "bg-[#FDF3EE] text-[#C25E44]";
+                    if (t === "拍照機位") cls = "bg-[#EEF4FA] text-[#2C5282]";
+                    return `<span class="text-[11px] font-medium px-2 py-0.5 rounded-md ${cls}">${t}</span>`;
+                  }).join("")}
+                </div>
+                <h3 class="text-base font-bold text-gray-900 ${isDone ? "line-through text-gray-400" : ""}">${item.name}</h3>
+                <div class="text-xs text-gray-500 flex flex-wrap gap-x-3 gap-y-1">
+                  <span>📍 ${item.address}</span>
+                  <span>🕒 ${item.hours}</span>
+                  <span>💰 ${item.cost}</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <a href="https://map.naver.com/p/search/${encodeURIComponent(item.koCopy)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#03C75A] hover:bg-[#02B150] text-white text-xs font-medium">
+                  <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                  <span>NAVER Map</span>
+                </a>
+                <button data-locate="${item.id}" class="locate-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E8E2D9] bg-white hover:bg-[#FAF8F5] text-xs font-medium text-gray-700">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#C25E44]"></i>
+                  <span>地圖</span>
+                </button>
+                <button data-copy="${item.koCopy}" data-label="${item.name}" class="copy-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E8E2D9] bg-[#FAF8F5] hover:bg-[#F5EFEA] text-xs font-medium text-gray-700">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span>複製韓文</span>
+                </button>
+                <button data-done="${item.id}" class="done-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                  isDone ? "bg-[#4A6B5D] text-white" : "border border-gray-200 text-gray-600 hover:bg-gray-50"
+                }">
+                  <i data-lucide="${isDone ? "check-circle-2" : "circle"}" class="w-3.5 h-3.5"></i>
+                  <span>${isDone ? "已打卡" : "標記完成"}</span>
+                </button>
+              </div>
+            </div>
+            ${item.transitNote ? `
+              <div class="mt-3 bg-[#EEF4FA] rounded-xl px-3 py-2 border border-[#D4E4F4] text-xs text-[#24476B] flex items-start gap-2">
+                <i data-lucide="train-front" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                <span><strong>大眾運輸：</strong>${item.transitNote}</span>
+              </div>
+            ` : ""}
+            <p class="text-sm text-gray-700 mt-3 leading-relaxed">${item.desc}</p>
+            ${item.photoTip ? `
+              <div class="mt-3 bg-[#FAF8F5] rounded-xl p-3 border border-[#E8E2D9] text-xs text-gray-700 flex items-start gap-2">
+                <i data-lucide="camera" class="w-4 h-4 text-[#C25E44] shrink-0 mt-0.5"></i>
+                <span><strong>拍照機位：</strong>${item.photoTip}</span>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+
+      list.querySelectorAll(".copy-btn").forEach(b => {
+        b.addEventListener("click", () => copyText(b.dataset.copy, b.dataset.label));
+      });
+      list.querySelectorAll(".done-btn").forEach(b => {
+        b.addEventListener("click", () => {
+          const id = b.dataset.done;
+          state.doneSpots[id] = !state.doneSpots[id];
+          saveState();
+          renderDayPlan();
+        });
+      });
+      list.querySelectorAll(".locate-btn").forEach(b => {
+        b.addEventListener("click", () => {
+          const id = b.dataset.locate;
+          const coords = SPOT_COORDS[id];
+          if (coords && mapInstance) {
+            document.getElementById("seoul-map").scrollIntoView({ behavior: "smooth", block: "center" });
+            mapInstance.setView(coords, 15, { animate: true });
+            if (markersById[id]) markersById[id].openPopup();
+          }
+        });
+      });
+
+      renderMap(current);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Render No-Beef Cards
+    function renderNoBeef() {
+      const grid = document.getElementById("korean-cards-grid");
+      grid.innerHTML = KOREAN_CARDS.map(c => `
+        <button data-card="${c.id}" class="korean-card-btn text-left p-4 rounded-xl border border-[#E8E2D9] bg-[#FAF8F5] hover:border-[#C25E44] hover:bg-[#FFF8F6] transition-all group">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-[#C25E44]">${c.label}</span>
+            <span class="text-xs text-gray-400 group-hover:text-[#C25E44] flex items-center gap-1">
+              <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i> 放大出示
+            </span>
+          </div>
+          <div class="text-lg font-bold text-gray-900 mt-2">${c.ko}</div>
+          <div class="text-xs text-gray-600 mt-1">${c.zh}</div>
+        </button>
+      `).join("");
+
+      grid.querySelectorAll(".korean-card-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const card = KOREAN_CARDS.find(x => x.id === btn.dataset.card);
+          if (!card) return;
+          document.getElementById("modal-korean").textContent = card.ko;
+          document.getElementById("modal-chinese").textContent = card.zh;
+          document.getElementById("modal-copy-btn").onclick = () => copyText(card.ko, "韓文");
+          const modal = document.getElementById("flashcard-modal");
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+        });
+      });
+
+      document.getElementById("safe-food-list").innerHTML = SAFE_FOODS.map(f => `
+        <div class="p-3 rounded-xl bg-[#FAF8F5] border border-[#E8E2D9] flex items-start gap-3">
+          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-[#EDF3F0] text-[#355245] shrink-0 mt-0.5">${f.day}</span>
+          <div>
+            <div class="text-sm font-bold text-gray-900">${f.name}</div>
+            <div class="text-xs text-gray-600 mt-0.5">${f.note}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("close-modal-btn").addEventListener("click", () => {
+      const modal = document.getElementById("flashcard-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    });
+    document.getElementById("flashcard-modal").addEventListener("click", (e) => {
+      if (e.target.id === "flashcard-modal") {
+        e.target.classList.add("hidden");
+        e.target.classList.remove("flex");
+      }
+    });
+
+    // Render Checklist
+    function renderChecklist() {
+      const container = document.getElementById("checklist-groups");
+      let total = 0;
+      let checked = 0;
+
+      container.innerHTML = CHECKLIST_GROUPS.map(g => {
+        const itemsHtml = g.items.map(it => {
+          total++;
+          const isChecked = !!state.checkedItems[it.id];
+          if (isChecked) checked++;
+          return `
+            <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-[#FAF8F5] cursor-pointer transition-colors">
+              <input type="checkbox" data-cid="${it.id}" ${isChecked ? "checked" : ""} class="chk-input mt-0.5 w-4 h-4 accent-[#C25E44] rounded" />
+              <span class="text-sm flex-1 ${isChecked ? "line-through text-gray-400" : "text-gray-800"}">
+                ${it.text}
+                ${it.link ? ` <a href="${it.link}" target="_blank" rel="noopener noreferrer" class="text-[#C25E44] underline font-medium ml-1" onclick="event.stopPropagation()">${it.linkText} ↗</a>` : ""}
+              </span>
+            </label>
+          `;
+        }).join("");
+
+        return `
+          <div class="bg-white rounded-2xl border border-[#E8E2D9] p-4 sm:p-5 shadow-sm">
+            <h3 class="text-base font-bold text-gray-900 mb-2">${g.title}</h3>
+            <div class="divide-y divide-gray-100">${itemsHtml}</div>
+          </div>
+        `;
+      }).join("");
+
+      const pct = total ? Math.round((checked / total) * 100) : 0;
+      document.getElementById("checklist-progress-text").textContent = `${checked} / ${total} 完成 (${pct}%)`;
+      document.getElementById("checklist-progress-bar").style.width = `${pct}%`;
+
+      container.querySelectorAll(".chk-input").forEach(inp => {
+        inp.addEventListener("change", () => {
+          state.checkedItems[inp.dataset.cid] = inp.checked;
+          saveState();
+          renderChecklist();
+        });
+      });
+    }
+
+    document.getElementById("reset-checklist-btn").addEventListener("click", () => {
+      state.checkedItems = {};
+      saveState();
+      renderChecklist();
+      showToast("已重置行前檢查清單");
+    });
+
+    // Render Budget Table
+    function renderBudget() {
+      const fxInput = document.getElementById("fx-rate");
+      fxInput.value = state.fxRate || 42;
+      const rate = Math.max(1, Number(state.fxRate) || 42);
+
+      const tbody = document.getElementById("budget-table-body");
+      let totalEst = 0;
+      let totalAct = 0;
+
+      tbody.innerHTML = DAYS_DATA.map(d => {
+        totalEst += d.budgetKrw;
+        const actVal = state.actualSpend[d.day] !== undefined && state.actualSpend[d.day] !== "" ? Number(state.actualSpend[d.day]) : 0;
+        totalAct += actVal;
+        return `
+          <tr>
+            <td class="py-2.5 pr-3">
+              <div class="font-medium text-gray-900">Day 0${d.day} (${d.date})</div>
+              <div class="text-xs text-gray-500">${d.title}</div>
+            </td>
+            <td class="py-2.5 px-3 text-right font-mono text-gray-700">₩${d.budgetKrw.toLocaleString()}</td>
+            <td class="py-2.5 pl-3 text-right">
+              <input type="number" min="0" step="1000" data-bday="${d.day}" value="${state.actualSpend[d.day] || ""}" placeholder="0"
+                class="budget-input w-28 text-right font-mono text-sm border border-gray-300 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#C25E44]" />
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      const diff = totalEst - totalAct;
+      document.getElementById("budget-total-est").textContent = `₩${totalEst.toLocaleString()}`;
+      document.getElementById("budget-total-est-twd").textContent = `約 NT$ ${Math.round(totalEst / rate).toLocaleString()}`;
+      document.getElementById("budget-total-act").textContent = `₩${totalAct.toLocaleString()}`;
+      document.getElementById("budget-total-act-twd").textContent = `約 NT$ ${Math.round(totalAct / rate).toLocaleString()}`;
+      document.getElementById("budget-total-diff").textContent = `₩${diff.toLocaleString()}`;
+      document.getElementById("budget-total-diff").className = `text-lg font-bold mt-0.5 ${diff >= 0 ? "text-[#4A6B5D]" : "text-red-600"}`;
+      document.getElementById("budget-total-diff-twd").textContent = `${diff >= 0 ? "尚餘" : "超出"}約 NT$ ${Math.abs(Math.round(diff / rate)).toLocaleString()}`;
+
+      tbody.querySelectorAll(".budget-input").forEach(inp => {
+        inp.addEventListener("input", () => {
+          state.actualSpend[inp.dataset.bday] = inp.value;
+          saveState();
+          let actSum = 0;
+          DAYS_DATA.forEach(d => { actSum += Number(state.actualSpend[d.day] || 0); });
+          const curDiff = totalEst - actSum;
+          document.getElementById("budget-total-act").textContent = `₩${actSum.toLocaleString()}`;
+          document.getElementById("budget-total-act-twd").textContent = `約 NT$ ${Math.round(actSum / rate).toLocaleString()}`;
+          document.getElementById("budget-total-diff").textContent = `₩${curDiff.toLocaleString()}`;
+          document.getElementById("budget-total-diff").className = `text-lg font-bold mt-0.5 ${curDiff >= 0 ? "text-[#4A6B5D]" : "text-red-600"}`;
+          document.getElementById("budget-total-diff-twd").textContent = `${curDiff >= 0 ? "尚餘" : "超出"}約 NT$ ${Math.abs(Math.round(curDiff / rate)).toLocaleString()}`;
+        });
+      });
+    }
+
+    document.getElementById("fx-rate").addEventListener("input", (e) => {
+      state.fxRate = e.target.value;
+      saveState();
+      renderBudget();
+    });
+
+    document.getElementById("map-route-mode").addEventListener("click", () => {
+      state.routeMode = state.routeMode === "straight" ? "road" : "straight";
+      saveState();
+      renderDayPlan();
+    });
+    document.getElementById("map-toggle-all").addEventListener("click", () => {
+      state.mapShowAll = !state.mapShowAll;
+      saveState();
+      renderDayPlan();
+    });
+    document.getElementById("map-fit-btn").addEventListener("click", () => {
+      renderDayPlan();
+    });
+
+    // Food Station Map & Search
+    const FOOD_AREAS = [
+      { id: "gongdeok", label: "孔德／麻浦（飯店周邊）", ko: "공덕역", coords: [37.5432, 126.9516], tip: "麻浦豬腳街、烤豬皮、飯店下樓就吃得到" },
+      { id: "myeongdong", label: "明洞", ko: "명동", coords: [37.5625, 126.9845], tip: "荒謬的生肉、刀削麵、炸豬排與小吃街" },
+      { id: "gyeongbokgung", label: "景福宮／安國", ko: "경복궁", coords: [37.5778, 126.9768], tip: "土俗村蔘雞湯、韓屋咖啡與傳統韓食" },
+      { id: "yeouido", label: "汝矣島", ko: "여의도", coords: [37.5217, 126.9242], tip: "現代百貨 B1 美食街選擇齊全" },
+      { id: "mangwon", label: "望遠市場", ko: "망원시장", coords: [37.5561, 126.9100], tip: "炸物、紫菜包飯、糖餅與市場小吃" },
+      { id: "hongdae", label: "弘大／延南", ko: "홍대", coords: [37.5567, 126.9236], tip: "豬腳小姐、橋村炸雞、拉麵／丼飯激戰區" },
+      { id: "hannam", label: "漢南洞", ko: "한남동", coords: [37.5320, 127.0060], tip: "伯賢豆漿麵、24H 土豆湯、質感早午餐" },
+      { id: "seongsu", label: "聖水洞", ko: "성수동", coords: [37.5444, 127.0561], tip: "祖傳馬鈴薯排骨湯、日式蓋飯與潮流輕食" },
+      { id: "coex", label: "三成洞 COEX", ko: "삼성역 코엑스", coords: [37.5119, 127.0589], tip: "商場室內壽司、拉麵、天婦羅、辣炒雞" },
+      { id: "nearby", label: "不限區域（依定位）", ko: "", coords: null, tip: "直接用 NAVER Map 搜尋手機目前位置附近" }
+    ];
+
+    let foodFilter = "all";
+    let foodQuery = "";
+    let selectedFoodArea = "gongdeok";
+    let foodMapInstance = null;
+    let foodMapLayer = null;
+
+    function getSelectedAreaObj() {
+      return FOOD_AREAS.find(a => a.id === selectedFoodArea) || FOOD_AREAS[0];
+    }
+
+    function renderFoodAreaBar() {
+      const bar = document.getElementById("food-area-bar");
+      if (!bar) return;
+      bar.innerHTML = FOOD_AREAS.map(a => {
+        const active = a.id === selectedFoodArea;
+        return `<button data-farea="${a.id}" class="food-area-btn px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${
+          active ? "bg-[#C25E44] text-white border-[#C25E44]" : "bg-[#FAF8F5] text-gray-700 border-[#E8E2D9] hover:bg-[#F5EFEA]"
+        }">${a.label}</button>`;
+      }).join("");
+
+      bar.querySelectorAll(".food-area-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedFoodArea = btn.dataset.farea;
+          renderFoodAreaBar();
+          renderFoodMap();
+          renderFoodStation();
+        });
+      });
+    }
+
+    function renderFoodMap() {
+      const el = document.getElementById("food-map");
+      if (!el || !window.L) return;
+      if (!foodMapInstance) {
+        foodMapInstance = L.map(el, { zoomControl: true }).setView(HOTEL_HOME.coords, 12);
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: "&copy; OpenStreetMap contributors",
+          maxZoom: 19
+        }).addTo(foodMapInstance);
+        foodMapLayer = L.layerGroup().addTo(foodMapInstance);
+      }
+
+      foodMapLayer.clearLayers();
+      const areaObj = getSelectedAreaObj();
+      const sub = document.getElementById("food-map-subtitle");
+      if (sub) sub.textContent = `目前鎖定：${areaObj.label}（${areaObj.tip}）`;
+
+      FOOD_AREAS.filter(a => a.coords).forEach(a => {
+        const isSel = a.id === selectedFoodArea;
+        const icon = L.divIcon({
+          className: "",
+          html: `<div class="custom-pin" style="width:auto;padding:0 8px;font-size:11px;white-space:nowrap;background:${isSel ? "#C25E44" : "#1F2937"};">${a.label.split("（")[0]}</div>`,
+          iconSize: [78, 26],
+          iconAnchor: [39, 13]
+        });
+        const m = L.marker(a.coords, { icon })
+          .bindPopup(`<strong>${a.label}</strong><br><span style="font-size:12px;color:#555;">${a.tip}</span>`)
+          .addTo(foodMapLayer);
+        m.on("click", () => {
+          selectedFoodArea = a.id;
+          renderFoodAreaBar();
+          renderFoodMap();
+          renderFoodStation();
+        });
+        if (isSel) m.openPopup();
+      });
+
+      setTimeout(() => {
+        if (!foodMapInstance) return;
+        foodMapInstance.invalidateSize();
+        if (areaObj.coords) {
+          foodMapInstance.setView(areaObj.coords, 14, { animate: true });
+        } else {
+          foodMapInstance.setView([37.5450, 126.9850], 11, { animate: true });
+        }
+      }, 60);
+    }
+
+    document.getElementById("food-map-reset").addEventListener("click", () => {
+      if (foodMapInstance) foodMapInstance.setView([37.5450, 126.9850], 11, { animate: true });
+    });
+
+    function renderFoodStation() {
+      const grid = document.getElementById("food-station-grid");
+      if (!grid) return;
+      const areaObj = getSelectedAreaObj();
+
+      const filtered = FOOD_STATION_ITEMS.filter(item => {
+        const matchFilter = foodFilter === "all" || item.status === foodFilter;
+        const q = foodQuery.trim().toLowerCase();
+        const matchQuery = !q || item.ko.toLowerCase().includes(q) || item.zh.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q);
+        return matchFilter && matchQuery;
+      });
+
+      const badgeMap = {
+        safe: { text: "無牛安心", cls: "bg-[#EDF3F0] text-[#355245]" },
+        check: { text: "需確認", cls: "bg-[#FEF7E6] text-[#9A6700]" },
+        beef: { text: "含牛避雷", cls: "bg-[#FFF0EC] text-[#A83820]" }
+      };
+
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="col-span-full text-center text-sm text-gray-500 py-8 bg-white rounded-2xl border border-[#E8E2D9]">找不到符合條件的料理</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const b = badgeMap[item.status];
+        const naverQuery = encodeURIComponent(areaObj.ko ? `${areaObj.ko} ${item.ko}` : item.ko);
+        const naverUrl = `https://map.naver.com/p/search/${naverQuery}`;
+        return `
+          <div class="bg-white rounded-2xl border ${item.status === "beef" ? "border-[#F0D5CE] bg-[#FFFDFC]" : "border-[#E8E2D9]"} p-4 shadow-sm flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-gray-100 text-gray-600">${item.cat}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md ${b.cls}">${b.text}</span>
+              </div>
+              <div class="text-lg font-bold text-gray-900 mt-2">${item.ko}</div>
+              <div class="text-sm text-gray-700">${item.zh}</div>
+              ${item.note ? `<div class="text-xs text-gray-500 mt-1">※ ${item.note}</div>` : ""}
+            </div>
+            <div class="flex items-center gap-1.5 pt-2 border-t border-gray-100">
+              <a href="${naverUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#03C75A] hover:bg-[#02B150] text-white text-xs font-medium">
+                <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                <span>NAVER 搜店</span>
+              </a>
+              <button data-fcopy="${item.ko}" data-flabel="${item.zh}" class="fcopy-btn inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E8E2D9] bg-[#FAF8F5] hover:bg-[#F5EFEA] text-xs font-medium text-gray-700">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>複製</span>
+              </button>
+              <button data-fshow-ko="${item.ko}" data-fshow-zh="${item.zh}${item.note ? "（" + item.note + "）" : ""}" class="fshow-btn inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg border border-[#E8E2D9] bg-white hover:bg-[#FAF8F5] text-xs font-medium text-gray-700" title="放大出示">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-[#C25E44]"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".fcopy-btn").forEach(btn => {
+        btn.addEventListener("click", () => copyText(btn.dataset.fcopy, btn.dataset.flabel));
+      });
+      grid.querySelectorAll(".fshow-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById("modal-korean").textContent = btn.dataset.fshowKo;
+          document.getElementById("modal-chinese").textContent = btn.dataset.fshowZh;
+          document.getElementById("modal-copy-btn").onclick = () => copyText(btn.dataset.fshowKo, "韓文");
+          const modal = document.getElementById("flashcard-modal");
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.querySelectorAll(".food-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        foodFilter = btn.dataset.ffilter;
+        document.querySelectorAll(".food-filter-btn").forEach(b => {
+          const active = b.dataset.ffilter === foodFilter;
+          b.classList.toggle("ring-2", active);
+          b.classList.toggle("ring-[#C25E44]", active);
+        });
+        renderFoodStation();
+      });
+    });
+
+    document.getElementById("food-search-input").addEventListener("input", (e) => {
+      foodQuery = e.target.value;
+      renderFoodStation();
+    });
+
+    // Init
+    setTab(state.activeTab || "day-plan");
+    renderDayPlan();
+    renderNoBeef();
+    renderFoodAreaBar();
+    renderFoodStation();
+    if (state.activeTab === "food-station") renderFoodMap();
+    renderChecklist();
+    renderBudget();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
