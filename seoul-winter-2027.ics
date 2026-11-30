@@ -1,0 +1,95 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Seoul Winter 2027//Pre-Trip Ops Dashboard//ZH
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:首爾冬季 6 天 5 夜 (2027.01.01–01.06)
+X-WR-TIMEZONE:Asia/Seoul
+BEGIN:VEVENT
+UID:seoul2027-t12d@yucc28.github.io
+DTSTAMP:20261130T080000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:[首爾行前 T-12d] 複查元旦營業、雙人獨立 eSIM 與航班通知信
+DESCRIPTION:1. 用 NAVER Map 複查 1/1「荒謬的生肉明洞店」與 1/4「한남콩콩」即時營業時間。\n2. 確認兩人各自購買獨立 eSIM，安裝 NAVER Map、Papago、CATCHTABLE Global 並註冊仁川 SMARTPASS。\n3. 留意韓亞 OZ712 併入大韓航空後之行前通知信（確認仁川 T2 報到資訊）。
+END:VEVENT
+BEGIN:VEVENT
+UID:seoul2027-t72h@yucc28.github.io
+DTSTAMP:20261130T080000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:[首爾行前 T-72h] 免費填寫 e-Arrival Card（台灣已免 K-ETA）& 查天氣
+DESCRIPTION:1. 韓國法務部已公告延長台灣免 K-ETA 至 2027/12/31，無須申辦 K-ETA。\n2. 抵達前 72 小時內（12/29–12/31）至 https://www.e-arrivalcard.go.kr/ 免費填寫電子入境卡並截圖保存。\n3. 複查 1/1–1/6 首爾氣溫預報調整保暖裝備。
+END:VEVENT
+BEGIN:VEVENT
+UID:seoul2027-t24h@yucc28.github.io
+DTSTAMP:20261130T080000Z
+DTSTART;TZID=Asia/Taipei:20261231T110500
+DTEND;TZID=Asia/Taipei:20261231T120000
+SUMMARY:[首爾行前 T-24h] 韓亞航空 OZ712 網路報到 & 行動電源安檢確認
+DESCRIPTION:1. 辦理韓亞航空 OZ712 網路報到（隔日 11:05 起飛）。\n2. 開啟首爾儀表板確認最新資訊，截圖機票、麻浦樂天飯店憑證與 e-Arrival Card。\n3. 2026 行動電源安檢：每人限 2 顆（建議 ≤100Wh 且標示清晰），每顆單獨裝夾鏈袋或端子貼絕緣膠帶隨身帶，禁托運、禁放頭頂置物櫃、機上全程禁用。
+END:VEVENT
+BEGIN:VEVENT
+UID:seoul2027-day1@yucc28.github.io
+DTSTAMP:20261130T080000Z
+DTSTART;TZID=Asia/Seoul:20270101T144000
+DTEND;TZID=Asia/Seoul:20270101T220000
+LOCATION:LOTTE CITY HOTEL MAPO, 서울 마포구 마포대로 109
+SUMMARY:Day 1 仁川 T2 (14:40 OZ712) → 麻浦樂天飯店 → 明洞荒謬的生肉 & 南山首爾塔
+DESCRIPTION:14:40 抵仁川 T2 → 搭 AREX 普通車直達孔德站（2 號出口連通麻浦樂天飯店 Check-in）→ 明洞換錢、荒謬的生肉明洞店（純豬無牛）、南山首爾塔夜景。
+END:VEVENT
+BEGIN:VEVENT
+UID:seoul2027-day2@yucc28.github.io
+DTSTAMP:20261130T080000Z
+DTSTART;TZID=Asia/Seoul:20270102T093000
+DTEND;TZID=Asia/Seoul:20270102T193000
+LOCATION:경복궁, 서울 종로구 사직로 161
+SUMMARY:Day 2 景福宮 → 土俗村 → 歷史博物館 → 北村(17:00管制) → 益善洞 → 德壽宮
+DESCRIPTION:少走從容版（預設，不硬排早起穿韓服、視氣溫決定）。孔德站搭 5 號線直達光化門 → 景福宮 → 土俗村蔘雞湯（純雞無牛）→ 歷史博物館頂樓 → 北村（17:00 紅區管制前離開）→ 益善洞韓屋咖啡 → 德壽宮石牆路夜遊。
+END:VEVENT
+BEGIN:VEVENT
+UID:seoul2027-day3@yucc28.github.io
+DTSTAMP:20261130T080000Z
+DTSTART;TZID=Asia/Seoul:20270103T103000
+DTEND;TZID=Asia/Seoul:20270103T213000
+LOCATION:더현대 서울 / 망원시장 / 홍대
+SUMMARY:Day 3 汝矣島現代百貨 → 望遠市場 → 延南洞 & 弘大（豬腳小姐 / 橋村炸雞）
+DESCRIPTION:孔德站搭 5 號線至汝矣島現代百貨 → 望遠市場小吃（無牛炸物／糖餅）→ 延南洞＆弘大逛街 → 豬腳小姐蒜味豬腳＋外帶橋村炸雞回麻浦樂天。
+END:VEVENT
+BEGIN:VEVENT
+UID:seoul2027-day4@yucc28.github.io
+DTSTAMP:20261130T080000Z
+DTSTART;TZID=Asia/Seoul:20270104T100000
+DTEND;TZID=Asia/Seoul:20270104T210000
+LOCATION:한남동, 서울 용산구
+SUMMARY:Day 4 漢南洞 → 伯賢豆漿麵(한남콩콩) → 解放村 → 潛水大橋 → 漢南洞土豆湯
+DESCRIPTION:孔德站搭京義中央線直達漢南站 → 讀書堂公園 → 11:10 伯賢豆漿麵（한남콩콩，完全無牛）→ 解放村新興市場 → 潛水大橋 → 漢南洞土豆湯總店（出示無牛卡確認不含牛肉粉 다시다）。
+END:VEVENT
+BEGIN:VEVENT
+UID:seoul2027-day5@yucc28.github.io
+DTSTAMP:20261130T080000Z
+DTSTART;TZID=Asia/Seoul:20270105T103000
+DTEND;TZID=Asia/Seoul:20270105T203000
+LOCATION:성수동 / 서울숲 / 코엑스 별마당 도서관
+SUMMARY:Day 5 聖水洞＆馬鈴薯排骨湯 → 首爾林 KWANGYA → 三成洞手印牆 & COEX 星空圖書館
+DESCRIPTION:聖水洞早午餐／祖傳馬鈴薯排骨湯（出示無牛卡確認湯底）→ 首爾林 KWANGYA → 三成洞手印牆＆COEX 星空圖書館＆B1 無牛晚餐。
+END:VEVENT
+BEGIN:VEVENT
+UID:seoul2027-day6-prep@yucc28.github.io
+DTSTAMP:20261130T080000Z
+DTSTART;TZID=Asia/Seoul:20270106T093000
+DTEND;TZID=Asia/Seoul:20270106T120000
+LOCATION:롯데시티호텔 마포 B1 롯데슈퍼
+SUMMARY:Day 6 飯店 B1 樂天超市採買 → 11:00 退房 → 12:00 前孔德站 AREX 直達仁川 T2
+DESCRIPTION:1/6 為第 1 個週三，飯店 B1 樂天超市（10:00–23:00）正常營業。於飯店塞好行李與逾 100ml 液體後，12:00 前從孔德站搭 AREX 普通車直達仁川 T2（若有逾 ₩75,000 退稅品須至仁川 T2 3F F/G 櫃檯旁海關查驗後再托運）。
+END:VEVENT
+BEGIN:VEVENT
+UID:seoul2027-day6-flight@yucc28.github.io
+DTSTAMP:20261130T080000Z
+DTSTART;TZID=Asia/Seoul:20270106T131500
+DTEND;TZID=Asia/Seoul:20270106T191000
+LOCATION:인천국제공항 제2여객터미널 (ICN T2)
+SUMMARY:回程航班 KE2029（仁川 T2 16:20 → 桃園 T1 18:10）
+DESCRIPTION:建議 13:15 前抵仁川 T2 辦理退稅海關查驗（3F F/G 櫃檯旁）、托運、SMARTPASS 安檢，管制區 3F 250/253 登機門領退稅款。行動電源限每人 2 顆隨身禁止機上使用；嚴禁攜帶肉乾、香腸、含肉塊泡麵回台。
+END:VEVENT
+END:VCALENDAR

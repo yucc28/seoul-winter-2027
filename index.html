@@ -41,6 +41,15 @@
       white-space: nowrap;
     }
     .leaflet-container { font-family: inherit; z-index: 10; }
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      header nav, #seoul-map, #food-map, .no-print, #toast, #flashcard-modal,
+      #map-route-mode, #map-toggle-all, #map-fit-btn, #reset-checklist-btn { display: none !important; }
+      header { position: static !important; border-bottom: 1px solid #ccc !important; }
+      main { max-width: 100% !important; padding: 8px 0 !important; }
+      .shadow-sm { box-shadow: none !important; }
+      a[href^="http"]::after { content: ""; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -113,6 +122,18 @@
           <button id="copy-hotel-addr" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E8E2D9] bg-[#FAF8F5] hover:bg-[#F5EFEA] text-gray-700 font-medium">
             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
             <span>複製飯店韓文地址</span>
+          </button>
+          <a href="./seoul-winter-2027.ics" download="seoul-winter-2027.ics" class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E8E2D9] bg-[#FAF8F5] hover:bg-[#F5EFEA] text-gray-700 font-medium">
+            <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-[#C25E44]"></i>
+            <span>匯出行事曆 (.ics)</span>
+          </a>
+          <button id="export-kml-btn" class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E8E2D9] bg-[#FAF8F5] hover:bg-[#F5EFEA] text-gray-700 font-medium">
+            <i data-lucide="map-pinned" class="w-3.5 h-3.5 text-[#4A6B5D]"></i>
+            <span>匯出地圖 (.kml)</span>
+          </button>
+          <button id="print-card-btn" class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E8E2D9] bg-[#FAF8F5] hover:bg-[#F5EFEA] text-gray-700 font-medium">
+            <i data-lucide="printer" class="w-3.5 h-3.5 text-gray-600"></i>
+            <span>列印備援卡</span>
           </button>
         </div>
       </div>
@@ -255,7 +276,7 @@
             <ul class="text-xs text-gray-700 space-y-1.5 list-disc pl-4 leading-relaxed">
               <li><strong>室內外溫差 25°C：</strong>外面 -6°C、室內暖氣 22°C，穿「好穿脫長羽絨＋透氣薄內搭」，靠圍巾／毛帽／可觸控手套調溫，別穿脫不掉的厚毛衣。</li>
               <li><strong>鏡頭起霧＆日落早：</strong>進室內鏡頭會瞬間起霧（隨身帶眼鏡布）；1 月 17:31 天黑，自然光大片集中 10:00–16:00。</li>
-              <li><strong>電力與保濕：</strong>零下掉電極快，兩人各帶一顆行動電源；下午進咖啡廳暖身充電，護唇膏／護手霜防乾裂與靜電。</li>
+              <li><strong>2026 行動電源安檢新規＆電力：</strong>零下掉電快，每人最多帶 <strong>2 顆</strong>行動電源（建議皆 ≤100Wh 且標示清晰），須單獨裝夾鏈袋或端子貼絕緣膠帶並隨身放座椅口袋／腳下；<strong>嚴禁托運、嚴禁放頭頂置物櫃、機上全程禁用與禁充</strong>（機上請改插座位 USB）。</li>
             </ul>
           </div>
 
@@ -277,8 +298,8 @@
               <span>餐廳習慣與嚴格無牛心法</span>
             </div>
             <ul class="text-xs text-gray-700 space-y-1.5 list-disc pl-4 leading-relaxed">
-              <li><strong>點餐最省心法則：</strong>優先選「純豬／純雞／純海鮮」專賣店，比在綜合食堂確認牛肉粉（다시다）省心十倍；路邊熱湯不確定就吃乾炸物與糖餅。</li>
-              <li><strong>現場小習慣：</strong>餐具藏在桌子側邊抽屜、冰水小菜多自助；人氣名店先找門口候位平板或用 CATCHTABLE 抽號。</li>
+              <li><strong>點餐最省心法則：</strong>優先選「純豬／純雞／純海鮮」專賣店，點餐直接出示無牛保命卡確認去除牛高湯與牛肉粉（다시다）；路邊熱湯不確定就吃乾炸物與糖餅。</li>
+              <li><strong>雙人獨立 eSIM ＆ 候位：</strong>兩人各自使用獨立 eSIM 避免逛街或低溫分開時失聯；名店優先用 <strong>CATCHTABLE Global</strong> 遠端抽號或避開尖峰時段。</li>
               <li><strong>飯店大廳有 WOWPASS：</strong>麻浦樂天大廳可換錢儲值，95% 以上店家刷卡，兩人先備約 NT$ 4,000–5,000 韓元現金給 T-money 與市場小吃即可。</li>
             </ul>
           </div>
@@ -289,7 +310,7 @@
               <span>購物退稅、廁所與回台海關</span>
             </div>
             <ul class="text-xs text-gray-700 space-y-1.5 list-disc pl-4 leading-relaxed">
-              <li><strong>護照正本天天帶：</strong>單筆滿 ₩15,000 現場免稅只認正本（不認照片）；去程行李留 30% 空間，超過 100ml 保養品與醬料務必托運。</li>
+              <li><strong>護照正本＆仁川 T2 退稅：</strong>單筆滿 ₩15,000 現場免稅只認正本；若有事後退稅單累計逾 ₩75,000 或螢幕提示查驗，須於仁川 T2 3F <strong>F/G 櫃檯旁海關查驗</strong>後再托運（逾 100ml 液體先掛行李條再拖去查驗）。</li>
               <li><strong>廁所密碼＆垃圾袋：</strong>小店廁所密碼多印在收據最下方（或直接去地鐵／百貨）；街頭極少垃圾桶，口袋自備小塑膠袋。</li>
               <li><strong>回台嚴禁肉品：</strong>嚴禁攜帶肉乾、香腸、肉鬆點心與<strong>含肉塊調理包泡麵</strong>入境台灣（初犯罰則 20 萬起）。</li>
             </ul>
@@ -793,41 +814,41 @@
       {
         day: 6,
         date: "1/6 (三)",
-        title: "最後採買 → 仁川 T2 (16:20 KE2029) → 桃園 T1",
-        transit: "AREX 普通車直達 T2（或首爾站預辦登機）",
+        title: "飯店 B1 超市採買 → 孔德站 AREX 直達仁川 T2 (16:20 KE2029) → 桃園 T1",
+        transit: "孔德站 AREX 普通車直達仁川 T2（首選）",
         temp: "首爾 / 18:10 抵桃機",
         budgetKrw: 40000,
-        highlight: "11:00 前退房，大韓航空 KE2029 16:20 仁川 T2 起飛！可選「樓下超市買完孔德站 AREX 直達 T2」或「首爾站 B2 預辦登機＋樂天超市」。",
+        highlight: "11:00 前退房，大韓航空 KE2029 16:20 仁川 T2 起飛！採「飯店 B1 樂天超市買完塞行李 → 12:00 前孔德站 AREX 普通車直達仁川 T2」為首選，方便處理海關退稅查驗且免搬行李換站。",
         alerts: [
-          "16:20 起飛，建議最晚 13:20 抵達仁川 T2（若從孔德站搭 AREX 普通車，請於 12:00 前上車）。",
-          "若選大韓航空「首爾站 B2 城市機場航廈預辦登機」，須於起飛前 3 小時 20 分（約 13:00 前）完成托運與出境審查！",
-          "超過 100ml 保養品與醬料務必托運；嚴禁攜帶任何肉乾、香腸、肉鬆與含肉塊調理包泡麵入境台灣！"
+          "1/6 為 1 月第 1 個週三，飯店 B1 樂天超市（Lotte Super）正常營業；退房前把伴手禮與超過 100ml 保養品／醬料全數塞入托運行李。",
+          "16:20 起飛，請於 12:00 前於孔德站搭 AREX 普通車直達仁川 T2（約 63 分），13:15 前抵達；若有事後退稅單累計逾 ₩75,000 或螢幕提示海關查驗，須於 T2 3F F/G 櫃檯旁查驗後再托運（首爾站 B2 預辦登機降為無須海關查驗品項時之備案）。",
+          "2026 行動電源安檢：每人限 2 顆（建議 ≤100Wh）、單獨裝夾鏈袋／貼絕緣膠帶隨身帶、禁放頭頂置物櫃且機上禁用；嚴禁攜帶肉乾、香腸、肉鬆與含肉塊調理包泡麵回台！"
         ],
         items: [
           {
             id: "d6-1",
-            name: "11:00 前退房 & 伴手禮最後採買 & MEGA coffee",
+            name: "飯店 B1 樂天超市採買 & 11:00 前退房 & MEGA coffee",
             koCopy: "롯데슈퍼 공덕점",
-            address: "麻浦樂天城市飯店 B1 Lotte Super（或首爾站樂天超市 ZETTAPLEX）",
-            transitNote: "方案 A：直接搭電梯下樓逛 B1 Lotte Super；方案 B：孔德站搭 AREX 1 站（4 分）至首爾站逛大型樂天超市",
-            transitBackup: "若想買大包裝與更齊全伴手禮，孔德站搭 AREX 1 站（4 分）至首爾站逛大型樂天超市 ZETTAPLEX。",
+            address: "麻浦樂天城市飯店 B1 Lotte Super（10:00–23:00）",
+            transitNote: "直接搭飯店電梯下 B1 採買，買完回房把伴手禮與逾 100ml 液體裝箱後退房（最省力）",
+            transitBackup: "僅當無須海關查驗退稅品且想逛大包裝時，才改由孔德站搭 AREX 1 站（4 分）至首爾站逛樂天超市 ZETTAPLEX。",
             tags: ["必停", "Notion 願望"],
             hours: "09:30–11:45",
             cost: "依伴手禮採買",
-            desc: "把行李箱剩餘空間裝滿海苔酥、蜂蜜奶油杏仁果、餅乾與無肉塊粉包泡麵，再喝一杯告別首爾的 MEGA coffee！",
+            desc: "把行李箱剩餘空間裝滿海苔酥、蜂蜜奶油杏仁果、餅乾與無肉塊粉包泡麵，確認行動電源（每人限 2 顆）已取出放隨身包並單獨裝袋，再喝一杯告別首爾的 MEGA coffee！",
             photoTip: ""
           },
           {
             id: "d6-2",
-            name: "孔德站 / 首爾站 → 仁川機場 T2（16:20 KE2029）",
+            name: "孔德站 AREX 普通車直達 → 仁川機場 T2（16:20 KE2029）",
             koCopy: "인천국제공항 제2여객터미널",
             address: "仁川國際機場 2 號客運大樓（ICN T2）",
-            transitNote: "方案 A（最省力）：12:00 前於孔德站搭 AREX 普通車直達仁川 T2（約 63 分、₩5,250）；方案 B：10:00 至首爾站 B2 辦大韓預辦登機＋搭 AREX 直達車（約 51 分至 T2）",
-            transitBackup: "若行李太重不想進地鐵站，直接在麻浦樂天門口搭 6015 / 6702 機場巴士直達仁川 T2（約 75–90 分，務必於 11:30 前發車以防塞車）。",
+            transitNote: "首選：12:00 前於孔德站搭 AREX 普通車直達仁川 T2（約 63 分、₩5,250，免轉車且行李隨身方便機場海關退稅查驗）",
+            transitBackup: "備案 1：若行李過重，於飯店門口搭 6015 / 6702 機場巴士直達 T2（11:30 前發車）；備案 2：若完全無須海關查驗之退稅品，可於 10:00 至首爾站 B2 辦大韓預辦登機＋搭 AREX 直達車（須起飛前 3h20m 完成）。",
             tags: ["必停"],
             hours: "建議 13:15 前抵仁川 T2｜16:20 起飛 → 18:10 抵桃園 T1",
-            cost: "AREX 普通車約 ₩5,250 / 直達車約 ₩11,000–13,000",
-            desc: "退稅順序：出境大廳退稅機台掃描護照與事後退稅單（市區已現場免稅的單據免掃）→ 托運報到 → 過安檢（有註冊 SMARTPASS 走快速通道）→ 管制區領退稅款並候機返台。",
+            cost: "AREX 普通車約 ₩5,250",
+            desc: "仁川 T2 退稅實戰順序：① 3F 出境大廳 G 櫃檯對面機台掃描護照與事後退稅單（市區已現場免稅免掃）→ ② 若累計逾 ₩75,000 或螢幕跳紅燈需海關查驗，先至大韓櫃檯掛行李條（暫不托運），拖至 F/G 櫃檯旁海關查驗後丟入旁側大型行李輸送帶 → ③ 過安檢（SMARTPASS 快速通道）→ ④ 管制區 3F 250/253 登機門對面（07:00–21:30）或 248/250/253 24H 機台領款候機。",
             photoTip: ""
           }
         ]
@@ -835,12 +856,12 @@
     ];
 
     const DAY2_RELAXED_DATA = {
-      title: "景福宮 → 歷史博物館 → 北村＆益善洞 → 德壽宮（從容版）",
+      title: "景福宮 → 土俗村 → 歷史博物館 → 北村＆益善洞 → 德壽宮（少走從容版·預設）",
       transit: "5 號線直達光化門 (11分)＋步行",
-      highlight: "若 1/2 氣溫太低想少走一點路，切換此模式略過昌德宮！中午吃土俗村蔘雞湯、下午逛北村與益善洞暖氣咖啡廳，傍晚看德壽宮夜遊後 11 分鐘直達回飯店。",
+      highlight: "已設為預設模式！不硬排早起穿韓服（視現場氣溫彈性決定），略過昌德宮少走 6,000 步；中午喝滾燙土俗村蔘雞湯、下午逛北村與益善洞暖氣咖啡廳，傍晚夜遊德壽宮後 11 分鐘直達回飯店。",
       alerts: [
         "北村紅區 17:00 管制（罰款 ₩100,000），務必 16:00 前拍完轉往益善洞或德壽宮。",
-        "此模式約比五宮全制霸少走 6,000 步，留出更多咖啡廳暖身時間。"
+        "此模式約比五宮全制霸少走 6,000 步，不強制穿韓服，留出更多咖啡廳暖身與拍照從容度。"
       ],
       items: [
         {
@@ -852,13 +873,13 @@
           transitBackup: "同五宮版：孔德站搭 5 號線至鐘路三街站轉 3 號線至「景福宮站」5 號出口少走冷風。",
           tags: ["必停", "Notion 願望", "拍照機位"],
           hours: "09:30–11:30",
-          cost: "穿韓服免費（一般 ₩3,000）",
-          desc: "悠閒拍完慶會樓、勤政殿與香遠亭後，步行去西村吃土俗村蔘雞湯（純雞肉無牛，₩20,000）。",
+          cost: "一般門票 ₩3,000（若現場氣溫許可改穿韓服則免費）",
+          desc: "不硬排早起穿韓服、依當天氣溫彈性決定；悠閒拍完慶會樓、勤政殿與香遠亭後，步行去西村吃土俗村蔘雞湯（純雞肉無牛，₩20,000）。",
           photoTip: "慶會樓池畔倒影、勤政殿朱紅廊柱、香遠亭木橋冬景。"
         },
         {
           id: "d2r-2",
-          name: "大韓民國歷史博物館 ＆ 土俗村蔘雞湯",
+          name: "土俗村蔘雞湯 ＆ 大韓民國歷史博物館",
           koCopy: "토속촌 삼계탕",
           address: "景福宮站 2 號出口步行 5 分鐘 / 光化門旁",
           transitNote: "景福宮周邊全程步行 5–10 分鐘",
@@ -910,6 +931,18 @@
         label: "確認湯底與調味料是否含牛",
         ko: "이 음식에 소고기 육수나 소고기 다시다가 들어가나요?",
         zh: "這道菜裡面有加牛骨高湯或牛肉調味粉嗎？"
+      },
+      {
+        id: "kc-5",
+        label: "請去除牛高湯與牛肉粉（點餐現場確認）",
+        ko: "소고기 육수와 소고기 다시다는 꼭 빼주세요.",
+        zh: "請務必去除牛骨高湯與牛肉調味粉（Dasida）。"
+      },
+      {
+        id: "kc-6",
+        label: "只吃豬肉／雞肉／海鮮（可接受同店純豬雞料理）",
+        ko: "소고기는 못 먹고 돼지고기, 닭고기, 해산물만 먹습니다.",
+        zh: "我不能吃牛肉，只吃豬肉、雞肉與海鮮料理。"
       },
       {
         id: "kc-3",
@@ -978,41 +1011,43 @@
 
     const CHECKLIST_GROUPS = [
       {
-        title: "證件、航班與 2027/1/1 入境關鍵事項",
+        title: "階段 1（現在–12 月中）：證件、通訊與法規確認",
         items: [
-          { id: "c-1", text: "確認護照效期自 2027/01/01 入境日起滿 6 個月以上（去 OZ712 / 回 KE2029）" },
-          { id: "c-2", text: "【最急】2026/12 中前確認台灣免 K-ETA 是否延長至 2027（1/1 為政策切換日，未延長須立即申辦 K-ETA ₩10,000）", link: "https://www.k-eta.go.kr/", linkText: "K-ETA 官網" },
-          { id: "c-3", text: "若續延免除 K-ETA：於 2026/12/29–12/31（抵達前 72 小時內）免費填寫電子入境卡 e-Arrival Card", link: "https://www.e-arrivalcard.go.kr/", linkText: "e-Arrival Card 官網" },
+          { id: "c-1", text: "確認護照效期自 2027/01/01 入境日起滿 6 個月以上（去 OZ712 / 回 KE2029，去回皆仁川 T2）" },
+          { id: "c-2", text: "【已確認免辦】韓國法務部已於 2026/11/23 公告延長台灣免 K-ETA 至 2027/12/31（省下 ₩10,000，直接填下方免費 e-Arrival Card 即可）", link: "https://www.k-eta.go.kr/", linkText: "K-ETA 官網" },
           { id: "c-4", text: "預先註冊仁川機場 SMARTPASS（1/6 搭 KE2029 於 T2 離境走快速通道超省時）", link: "https://www.airport.kr/ap_en/1416/subview.do", linkText: "SMARTPASS 指南" },
-          { id: "c-5", text: "12 月底用 NAVER Map 複查 1/1 元旦「荒謬的生肉明洞店」是否正常營業" }
+          { id: "c-8", text: "兩人各自購買獨立 eSIM（含通話／可收簡訊更佳，避免現代百貨、聖水洞或低溫分開時失聯）＋下載 CATCHTABLE Global 遠端候位", link: "https://www.catchtable.net/", linkText: "CATCHTABLE" },
+          { id: "c-9", text: "確認交通卡（T-money 或氣候同行卡，留意仁川機場進市區須刷 T-money）與旅平險", link: "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140663", linkText: "韓國交通卡指南" }
         ]
       },
       {
-        title: "必裝 App 與大眾運輸工具",
+        title: "階段 2（12 月中下旬–出發前 72h）：複查、App 與電子入境卡",
         items: [
-          { id: "c-6", text: "下載 NAVER Map 並星號標記麻浦樂天飯店與 11 個 Notion 願望地點", link: "https://www.navercorp.com/en/service/map", linkText: "NAVER Map" },
-          { id: "c-7", text: "下載 Papago（韓文菜單拍照翻譯，嚴格無牛確認配料神隊友）" },
-          { id: "c-8", text: "下載 CATCHTABLE Global（漢南洞、聖水洞、弘大名店遠端候位抽號）", link: "https://www.catchtable.net/", linkText: "CATCHTABLE" },
-          { id: "c-9", text: "確認交通卡（T-money 或氣候同行卡，留意仁川機場進市區須刷 T-money）與 eSIM 網卡、旅平險", link: "https://big5chinese.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140663", linkText: "韓國交通卡指南" }
+          { id: "c-5", text: "12 月中下旬用 NAVER Map 複查 1/1 元旦「荒謬的生肉明洞店」與 1/4「한남콩콩」即時營業狀態；出發前 5 天複查首爾天氣預報" },
+          { id: "c-5b", text: "出發前 7 天複查航空公司行前通知信（留意韓亞 OZ712 併入大韓航空後之報到櫃檯與 PNR 更新）" },
+          { id: "c-3", text: "【T-72h 必填】於 2026/12/29–12/31（抵達前 72 小時內）免費填寫韓國電子入境卡 e-Arrival Card 並截圖保存", link: "https://www.e-arrivalcard.go.kr/", linkText: "e-Arrival Card 官網" },
+          { id: "c-6", text: "下載 NAVER Map 並星號標記麻浦樂天飯店與 11 個 Notion 願望地點（或按上方「匯出地圖 .kml」備份）", link: "https://www.navercorp.com/en/service/map", linkText: "NAVER Map" },
+          { id: "c-7", text: "下載 Papago（韓文菜單拍照翻譯，搭配無牛保命卡確認湯底與牛肉粉 다시다）" }
         ]
       },
       {
-        title: "1 月洋蔥式穿搭與攝影抗寒裝備",
+        title: "階段 3（打包與 T-24h 安檢確認）：1 月抗寒裝備＆2026 鋰電池新規",
         items: [
           { id: "c-10", text: "外層：好穿脫的長版防風羽絨衣或厚大衣（室內外溫差 25°C）" },
-          { id: "c-11", text: "內層：透氣發熱衣 3–4 件（穿韓服備淺色圓領）、針織／開襟上衣、防風長褲／發熱褲襪、厚羊毛襪與防滑好走鞋" },
+          { id: "c-11", text: "內層：透氣發熱衣 3–4 件（若臨時想穿韓服備淺色圓領）、針織／開襟上衣、防風長褲／發熱褲襪、厚羊毛襪與防滑好走鞋" },
           { id: "c-12", text: "拍照抗寒：可觸控手套、毛帽、圍巾、貼式／手握暖暖包、鏡頭眼鏡布、護唇膏與護手霜" },
-          { id: "c-13", text: "電力：韓國兩圓孔 220V 轉接頭 (Type C/F) ＋ 兩人各一顆行動電源（零下掉電極快）" }
+          { id: "c-13", text: "電力轉接：韓國兩圓孔 220V 轉接頭 (Type C/F) ＋ 充電線（機上請直接插座位 USB/插座）" },
+          { id: "c-14", text: "【2026 行動電源安檢新規】每人限帶 2 顆（建議皆 ≤100Wh 且機身標示清晰；100–160Wh 須申報）、每顆單獨裝夾鏈袋或端子貼絕緣膠帶、隨身放座椅口袋／腳下，嚴禁托運、嚴禁放頭頂置物櫃、機上全程禁用與禁充" }
         ]
       }
     ];
 
     // State management
-    const STORAGE_KEY = "seoul_winter_2027_mapo_v3";
+    const STORAGE_KEY = "seoul_winter_2027_mapo_v5";
     let state = {
       activeTab: "day-plan",
       activeDay: 1,
-      day2Mode: "palace",
+      day2Mode: "relaxed",
       mapShowAll: false,
       routeMode: "road",
       doneSpots: {},
@@ -1070,6 +1105,40 @@
 
     document.getElementById("copy-hotel-addr").addEventListener("click", () => {
       copyText(HOTEL_HOME.koAddr, "麻浦樂天飯店地址");
+    });
+
+    function escapeXml(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    document.getElementById("export-kml-btn").addEventListener("click", () => {
+      const folders = DAYS_DATA.map(d => {
+        const dayObj = (d.day === 2 && state.day2Mode === "relaxed") ? { ...d, ...DAY2_RELAXED_DATA } : d;
+        const placemarks = dayObj.items
+          .filter(it => SPOT_COORDS[it.id])
+          .map(it => {
+            const [lat, lng] = SPOT_COORDS[it.id];
+            const desc = [it.hours, it.address, it.transitNote, it.desc].filter(Boolean).join(" | ");
+            return `      <Placemark><name>${escapeXml(`D${d.day} ${it.name}`)}</name><description>${escapeXml(desc)}</description><Point><coordinates>${lng},${lat},0</coordinates></Point></Placemark>`;
+          }).join("\n");
+        return `    <Folder><name>${escapeXml(`Day 0${d.day} (${d.date}) ${dayObj.title}`)}</name>\n${placemarks}\n    </Folder>`;
+      }).join("\n");
+
+      const kml = `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2">\n  <Document>\n    <name>首爾冬季 6 天 5 夜 (2027.01.01-01.06)</name>\n    <Placemark><name>${escapeXml(HOTEL_HOME.name)}</name><description>${escapeXml(HOTEL_HOME.koAddr)}</description><Point><coordinates>${HOTEL_HOME.coords[1]},${HOTEL_HOME.coords[0]},0</coordinates></Point></Placemark>\n${folders}\n  </Document>\n</kml>`;
+      const blob = new Blob([kml], { type: "application/vnd.google-earth.kml+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `seoul-winter-2027-${state.day2Mode === "relaxed" ? "relaxed" : "palace"}.kml`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("已匯出 KML 地圖檔（可匯入 Google My Maps 離線備援）");
+    });
+
+    document.getElementById("print-card-btn").addEventListener("click", () => {
+      window.print();
     });
 
     const SPOT_COORDS = {
@@ -1316,8 +1385,8 @@
           <div class="mb-3.5 pb-3 border-b border-[#E8E2D9] flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-semibold text-gray-600">Day 02 路線模式：</span>
             <div class="inline-flex rounded-xl bg-[#FAF8F5] p-1 border border-[#E8E2D9]">
-              <button data-d2mode="palace" class="d2-mode-btn px-3 py-1 rounded-lg text-xs font-medium transition-colors ${state.day2Mode !== "relaxed" ? "bg-[#C25E44] text-white" : "text-gray-600 hover:text-gray-900"}">一日五宮全制霸（預設）</button>
-              <button data-d2mode="relaxed" class="d2-mode-btn px-3 py-1 rounded-lg text-xs font-medium transition-colors ${state.day2Mode === "relaxed" ? "bg-[#C25E44] text-white" : "text-gray-600 hover:text-gray-900"}">少走從容版（略過昌德宮）</button>
+              <button data-d2mode="relaxed" class="d2-mode-btn px-3 py-1 rounded-lg text-xs font-medium transition-colors ${state.day2Mode === "relaxed" ? "bg-[#C25E44] text-white" : "text-gray-600 hover:text-gray-900"}">少走從容版（預設·略過昌德宮）</button>
+              <button data-d2mode="palace" class="d2-mode-btn px-3 py-1 rounded-lg text-xs font-medium transition-colors ${state.day2Mode !== "relaxed" ? "bg-[#C25E44] text-white" : "text-gray-600 hover:text-gray-900"}">一日五宮全制霸</button>
             </div>
           </div>
         ` : ""}
