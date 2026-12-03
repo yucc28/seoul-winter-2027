@@ -35,8 +35,8 @@ DTSTAMP:20261130T080000Z
 DTSTART;TZID=Asia/Seoul:20270101T144000
 DTEND;TZID=Asia/Seoul:20270101T220000
 LOCATION:LOTTE CITY HOTEL MAPO, 서울 마포구 마포대로 109
-SUMMARY:Day 1 仁川 T2 (14:40 KE2022) → 麻浦樂天飯店 → 明洞荒謬的生肉 & 南山首爾塔
-DESCRIPTION:14:40 抵仁川 T2 → 搭 AREX 普通車直達孔德站（2 號出口連通麻浦樂天飯店 Check-in）→ 明洞換錢、荒謬的生肉明洞店（純豬無牛）、南山首爾塔夜景。
+SUMMARY:Day 1 仁川 T2 (14:40 KE2022) → 麻浦樂天飯店 → 明洞(Hello Kitty咖啡/荒謬的生肉) & 南山
+DESCRIPTION:14:40 抵仁川 T2 → 搭 AREX 普通車直達孔德站（2 號出口連通麻浦樂天飯店 Check-in）→ 明洞換錢、Hello Kitty Apple Cafe 明洞（10:00-22:00）、荒謬的生肉明洞店（純豬無牛）、南山戶外夜景（展望台整修閉館）。
 END:VEVENT
 BEGIN:VEVENT
 UID:seoul2027-day2@yucc28.github.io
