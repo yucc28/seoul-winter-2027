@@ -94,11 +94,9 @@
             <p class="text-[13px] text-[#475569] mt-0.5">2027.01.01 (五) 至 01.06 (三) · 麻浦樂天城市飯店（孔德站）</p>
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[#475569] tabular-nums">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-[#475569] tabular-nums">
           <span>去程 <strong class="font-semibold text-[#0F172A]">KE2022</strong> 11:05→14:40</span>
-          <span class="text-[#CBD5E1]" aria-hidden="true">|</span>
           <span>回程 <strong class="font-semibold text-[#0F172A]">KE2029</strong> 16:20→18:10</span>
-          <span class="text-[#CBD5E1]" aria-hidden="true">|</span>
           <span class="font-semibold text-[#245C4B]">嚴格無牛</span>
         </div>
       </div>
@@ -1278,14 +1276,14 @@
 
       const bounds = [];
 
-      // Always show Mapo Lotte base pin
+      // Always show Mapo Lotte base pin (offset upward so Stop 1 marker never covers it)
       const homeIcon = L.divIcon({
         className: "",
         html: '<div class="custom-pin home-pin">🏠 麻浦樂天（孔德站）</div>',
-        iconSize: [130, 26],
-        iconAnchor: [65, 13]
+        iconSize: [134, 26],
+        iconAnchor: [67, 34]
       });
-      L.marker(HOTEL_HOME.coords, { icon: homeIcon })
+      L.marker(HOTEL_HOME.coords, { icon: homeIcon, zIndexOffset: 500 })
         .bindPopup(`
           <strong>麻浦樂天城市飯店（孔德站）</strong><br>
           <span style="font-size:11px;color:#555;">마포구 마포대로 109 · 四線交會樞紐</span><br>
@@ -1474,9 +1472,7 @@
           <h2 class="text-lg sm:text-xl font-bold tracking-[-0.02em] text-[#0F172A]">Day 0${current.day}（${current.date}）${current.title}</h2>
           <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[#475569] shrink-0 tabular-nums">
             <span>${current.transit}</span>
-            <span class="text-[#CBD5E1]">|</span>
             <span>${current.temp}</span>
-            <span class="text-[#CBD5E1]">|</span>
             <span class="font-semibold text-[#B8332A]">預估 ₩${current.budgetKrw.toLocaleString()} / 人</span>
           </div>
         </div>
