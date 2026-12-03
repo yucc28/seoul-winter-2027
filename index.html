@@ -66,6 +66,7 @@
       white-space: nowrap;
     }
     .leaflet-container { font-family: inherit; z-index: 10; }
+    @page { size: A4 portrait; margin: 7mm; }
     @media print {
       body { background: #fff !important; color: #000 !important; }
       header nav, #seoul-map, #food-map, .no-print, #toast, #flashcard-modal,
@@ -74,6 +75,21 @@
       main { max-width: 100% !important; padding: 8px 0 !important; }
       .shadow-sm { box-shadow: none !important; }
       a[href^="http"]::after { content: ""; }
+      body.printing-a4 header,
+      body.printing-a4 #tab-day-plan,
+      body.printing-a4 #tab-no-beef,
+      body.printing-a4 #tab-food-station,
+      body.printing-a4 #tab-checklist,
+      body.printing-a4 #tab-budget-sos { display: none !important; }
+      body.printing-a4 main { padding: 0 !important; margin: 0 !important; }
+      body.printing-a4 #tab-a4-sheet { display: block !important; }
+      body.printing-a4 #a4-printable-sheet {
+        max-width: 100% !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+      }
     }
   </style>
 </head>
@@ -122,6 +138,10 @@
         <button data-tab="budget-sos" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EEF1F4]">
           <i data-lucide="wallet" class="w-4 h-4"></i>
           <span>預算記帳 &amp; 急救</span>
+        </button>
+        <button data-tab="a4-sheet" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EEF1F4]">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          <span>A4 一頁總覽</span>
         </button>
       </nav>
     </div>
@@ -446,6 +466,54 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- TAB 6: ONE-PAGE A4 SUMMARY -->
+    <section id="tab-a4-sheet" class="tab-panel hidden space-y-4">
+      <div id="a4-toolbar" class="no-print bg-white rounded-2xl border border-[#E2E8F0] p-4 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-[#0F172A]">A4 單頁濃縮版（6 天 5 夜隨身備查）</h2>
+          <p class="text-[13px] text-[#475569] mt-0.5">一張 A4 完整概括航班、飯店、每日路線、四餐、回飯店動線與無牛保命句，可直接列印或另存 PDF。</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <div class="inline-flex rounded-xl bg-[#F5F6F8] p-1 border border-[#E2E8F0]">
+            <button data-a4d2="relaxed" class="a4-d2-btn px-2.5 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 bg-[#B8332A] text-white">D2 從容版</button>
+            <button data-a4d2="palace" class="a4-d2-btn px-2.5 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 text-[#475569]">D2 五宮版</button>
+          </div>
+          <button id="print-a4-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-[13px] font-medium transition-colors duration-150">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>列印 / 存成 A4 PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <article id="a4-printable-sheet" class="max-w-[210mm] mx-auto bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-5 sm:p-7 text-[#0F172A]">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2.5 border-b-2 border-[#0F172A]">
+          <div>
+            <h2 class="text-lg font-bold tracking-[-0.02em] text-[#0F172A]">首爾冬季 6 天 5 夜 · 隨行一頁總覽</h2>
+            <p class="text-[11px] text-[#475569] mt-0.5 tabular-nums">2027.01.01 (五) – 01.06 (三) · 麻浦樂天城市飯店（孔德站 2 號出口｜마포구 마포대로 109）</p>
+          </div>
+          <div class="text-[11px] text-[#334155] sm:text-right tabular-nums leading-snug">
+            <div>去程 <strong>KE2022</strong> 11:05 桃園 T1 → 14:40 仁川 T2</div>
+            <div>回程 <strong>KE2029</strong> 16:20 仁川 T2 → 18:10 桃園 T1</div>
+          </div>
+        </div>
+
+        <div id="a4-days-body" class="divide-y divide-[#E2E8F0] mt-1"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 pt-2.5 border-t-2 border-[#0F172A] text-[11px] leading-snug">
+          <div class="border-l-2 border-[#B8332A] pl-2.5 space-y-1">
+            <div class="font-bold text-[#B8332A]">嚴格無牛韓文隨身句（指給店員看）</div>
+            <div class="font-semibold text-[#0F172A]">소고기, 소고기 육수, 소고기 다시다(조미료) 모두 못 먹어요.</div>
+            <div class="text-[#475569]">飯店韓文：서울 마포구 마포대로 109 롯데시티호텔 마포</div>
+          </div>
+          <div class="border-l-2 border-[#245C4B] pl-2.5 space-y-1 tabular-nums">
+            <div class="font-bold text-[#245C4B]">隨身關鍵提醒 &amp; 緊急聯絡</div>
+            <div class="text-[#334155]">行動電源每人限 2 顆隨身（禁托運／機上禁用）；單筆 ₩15,000 退稅帶護照正本；嚴禁肉品回台；MEGA coffee 純喝飲品。</div>
+            <div class="text-[#0F172A] font-medium">報警 112 · 救護 119 · 觀光中文 1330 · 駐韓代表部 +82-10-9080-2761</div>
+          </div>
+        </div>
+      </article>
     </section>
 
   </main>
@@ -1422,6 +1490,7 @@
     function setTab(tabId) {
       state.activeTab = tabId;
       saveState();
+      document.body.classList.toggle("printing-a4", tabId === "a4-sheet");
       document.querySelectorAll(".tab-panel").forEach(p => {
         p.classList.toggle("hidden", p.id !== `tab-${tabId}`);
       });
@@ -1437,6 +1506,9 @@
       }
       if (tabId === "food-station") {
         setTimeout(() => renderFoodMap(), 80);
+      }
+      if (tabId === "a4-sheet") {
+        renderA4Sheet();
       }
     }
 
@@ -1975,6 +2047,63 @@
       renderFoodStation();
     });
 
+    // Render One-Page A4 Sheet
+    function renderA4Sheet() {
+      const container = document.getElementById("a4-days-body");
+      if (!container) return;
+
+      document.querySelectorAll(".a4-d2-btn").forEach(btn => {
+        const active = btn.dataset.a4d2 === state.day2Mode;
+        btn.classList.toggle("bg-[#B8332A]", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("text-[#475569]", !active);
+      });
+
+      container.innerHTML = DAYS_DATA.map(base => {
+        const d = (base.day === 2 && state.day2Mode === "relaxed") ? { ...base, ...DAY2_RELAXED_DATA } : base;
+        const stops = d.items.map(i => i.name.replace(/（[^）]*）/g, "")).join(" → ");
+        const lastItem = d.items[d.items.length - 1];
+        const returnText = lastItem && lastItem.returnHotel
+          ? lastItem.returnHotel.split("；")[0].replace("首選：", "")
+          : (d.day === 6 ? "12:00 前孔德站 AREX 直達仁川 T2（約 63 分）" : d.transit);
+        const mealLine = d.meals
+          ? `早：${d.meals.breakfast} ｜ 午：${d.meals.lunch} ｜ 點：${d.meals.snack} ｜ 晚：${d.meals.dinner}`
+          : "";
+
+        return `
+          <div class="py-2 grid grid-cols-1 sm:grid-cols-12 gap-x-3 gap-y-0.5 text-[11px] leading-snug">
+            <div class="sm:col-span-3">
+              <div class="font-bold text-[#0F172A] tabular-nums">Day 0${d.day} · ${d.date}</div>
+              <div class="text-[#B8332A] font-semibold tabular-nums">預估 ₩${d.budgetKrw.toLocaleString()}/人 · ${d.temp.replace("首爾 ", "")}</div>
+              <div class="text-[#475569] mt-0.5">${d.transit}</div>
+            </div>
+            <div class="sm:col-span-9 space-y-0.5">
+              <div><strong class="text-[#0F172A]">路線：</strong><span class="text-[#1E293B]">${stops}</span></div>
+              <div><strong class="text-[#0F172A]">餐食：</strong><span class="text-[#475569]">${mealLine}</span></div>
+              <div><strong class="text-[#245C4B]">回飯店／收尾：</strong><span class="text-[#1E3A2F]">${returnText}</span></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll(".a4-d2-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.day2Mode = btn.dataset.a4d2;
+        saveState();
+        renderDayPlan();
+        renderA4Sheet();
+      });
+    });
+
+    const printA4Btn = document.getElementById("print-a4-btn");
+    if (printA4Btn) {
+      printA4Btn.addEventListener("click", () => {
+        document.body.classList.add("printing-a4");
+        window.print();
+      });
+    }
+
     // Init
     setTab(state.activeTab || "day-plan");
     renderDayPlan();
@@ -1984,6 +2113,7 @@
     if (state.activeTab === "food-station") renderFoodMap();
     renderChecklist();
     renderBudget();
+    renderA4Sheet();
     if (window.lucide) lucide.createIcons();
   </script>
 </body>
