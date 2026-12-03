@@ -12,13 +12,38 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg-canvas: #F5F6F8;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EEF1F4;
+      --text-ink: #0F172A;
+      --text-muted: #475569;
+      --accent: #B8332A;
+      --accent-hover: #9B2820;
+      --jade: #245C4B;
+      --border-hairline: #E2E8F0;
+    }
     body {
       font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #FAF8F5;
-      color: #1F2937;
+      background-color: var(--bg-canvas);
+      color: var(--text-ink);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
     }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes panelReveal {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-panel:not(.hidden) {
+      animation: panelReveal 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tab-panel:not(.hidden) { animation: none; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
     .custom-pin {
       display: flex;
       align-items: center;
@@ -26,17 +51,17 @@
       width: 28px;
       height: 28px;
       border-radius: 9999px;
-      background: #C25E44;
+      background: #B8332A;
       color: #ffffff;
       font-weight: 700;
       font-size: 12px;
       border: 2px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
     }
     .custom-pin.home-pin {
-      background: #1F2937;
+      background: #0F172A;
       width: auto;
-      padding: 0 9px;
+      padding: 0 10px;
       font-size: 11px;
       white-space: nowrap;
     }
@@ -55,44 +80,48 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Top Header -->
-  <header class="bg-white border-b border-[#E8E2D9] sticky top-0 z-30">
+  <header class="bg-white/90 backdrop-blur-md border-b border-[#E2E8F0] sticky top-0 z-30">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <div>
-          <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-[#C25E44]">
-            <span>SEOUL WINTER 2027</span>
-            <span>•</span>
-            <span>2027.01.01 (五) 至 01.06 (三)</span>
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+        <div class="flex items-center gap-3">
+          <svg class="w-8 h-8 shrink-0 text-[#B8332A]" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="32" height="32" rx="8" stroke="currentColor" stroke-width="1.75" fill="#FDF7F6"/>
+            <path d="M18 6v5M18 11l-3 7h6l-3-7ZM12 22h12M9 27h18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="26" cy="10" r="1.75" fill="#245C4B"/>
+          </svg>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-bold tracking-[-0.025em] text-[#0F172A] leading-tight">首爾冬季 6 天 5 夜隨行儀表板</h1>
+            <p class="text-[13px] text-[#475569] mt-0.5">2027.01.01 (五) 至 01.06 (三) · 麻浦樂天城市飯店（孔德站）</p>
           </div>
-          <h1 class="text-lg sm:text-xl font-bold text-gray-900 mt-0.5">首爾冬季 6 天 5 夜 · 隨行執行儀表板</h1>
         </div>
-        <div class="flex flex-wrap items-center gap-1.5 text-xs">
-          <span class="px-2.5 py-1 rounded-full bg-[#F5EFEA] text-[#8C3F2B] font-medium">去 KE2022 (原OZ712) 11:05→14:40</span>
-          <span class="px-2.5 py-1 rounded-full bg-[#F5EFEA] text-[#8C3F2B] font-medium">回 KE2029 16:20→18:10</span>
-          <span class="px-2.5 py-1 rounded-full bg-[#EDF3F0] text-[#355245] font-medium">嚴格無牛</span>
-          <span class="px-2.5 py-1 rounded-full bg-gray-100 text-gray-700 font-medium">麻浦樂天（孔德站）</span>
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[#475569] tabular-nums">
+          <span>去程 <strong class="font-semibold text-[#0F172A]">KE2022</strong> 11:05→14:40</span>
+          <span class="text-[#CBD5E1]" aria-hidden="true">|</span>
+          <span>回程 <strong class="font-semibold text-[#0F172A]">KE2029</strong> 16:20→18:10</span>
+          <span class="text-[#CBD5E1]" aria-hidden="true">|</span>
+          <span class="font-semibold text-[#245C4B]">嚴格無牛</span>
         </div>
       </div>
 
       <!-- Main Navigation Tabs -->
       <nav class="flex items-center gap-1.5 mt-3 overflow-x-auto no-scrollbar pb-0.5" aria-label="主要功能分頁">
-        <button data-tab="day-plan" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors bg-[#C25E44] text-white">
+        <button data-tab="day-plan" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 bg-[#B8332A] text-white">
           <i data-lucide="calendar-days" class="w-4 h-4"></i>
           <span>每日執行</span>
         </button>
-        <button data-tab="no-beef" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors text-gray-600 hover:bg-[#F5EFEA]">
+        <button data-tab="no-beef" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EEF1F4]">
           <i data-lucide="shield-check" class="w-4 h-4"></i>
           <span>無牛保命卡</span>
         </button>
-        <button data-tab="food-station" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors text-gray-600 hover:bg-[#F5EFEA]">
+        <button data-tab="food-station" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EEF1F4]">
           <i data-lucide="utensils" class="w-4 h-4"></i>
           <span>美食站</span>
         </button>
-        <button data-tab="checklist" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors text-gray-600 hover:bg-[#F5EFEA]">
+        <button data-tab="checklist" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EEF1F4]">
           <i data-lucide="check-square" class="w-4 h-4"></i>
           <span>行前與指南</span>
         </button>
-        <button data-tab="budget-sos" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors text-gray-600 hover:bg-[#F5EFEA]">
+        <button data-tab="budget-sos" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EEF1F4]">
           <i data-lucide="wallet" class="w-4 h-4"></i>
           <span>預算記帳 &amp; 急救</span>
         </button>
@@ -106,33 +135,33 @@
     <!-- TAB 1: DAILY EXECUTION -->
     <section id="tab-day-plan" class="tab-panel space-y-5">
       <!-- Flight & Hotel Quick Strip -->
-      <div class="bg-white rounded-2xl border border-[#E8E2D9] p-3.5 sm:p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+      <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[13px]">
         <div class="space-y-1">
-          <div class="font-bold text-gray-900 flex items-center gap-1.5">
-            <i data-lucide="building-2" class="w-4 h-4 text-[#C25E44]"></i>
+          <div class="font-bold text-[#0F172A] flex items-center gap-1.5 text-sm">
+            <i data-lucide="building-2" class="w-4 h-4 text-[#B8332A]"></i>
             <span>LOTTE CITY HOTEL MAPO（麻浦樂天城市飯店 · 孔德站 2 號出口地下連通）</span>
           </div>
-          <div class="text-gray-600">地址: 마포구 마포대로 109｜入住 1/1 15:00 後 · 退房 1/6 11:00 前｜AREX / 5 / 6 / 京義中央線四線交會</div>
+          <div class="text-[#475569]">地址: 마포구 마포대로 109｜入住 1/1 15:00 後 · 退房 1/6 11:00 前｜AREX / 5 / 6 / 京義中央線四線交會</div>
         </div>
         <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-          <a href="https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EC%8B%9C%ED%8B%B0%ED%98%B8%ED%85%94%20%EB%A7%88%ED%8F%AC" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#03C75A] hover:bg-[#02B150] text-white font-medium">
+          <a href="https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EC%8B%9C%ED%8B%B0%ED%98%B8%ED%85%94%20%EB%A7%88%ED%8F%AC" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#03C75A] hover:bg-[#02B150] text-white font-medium transition-colors duration-150">
             <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
             <span>飯店 NAVER Map</span>
           </a>
-          <button id="copy-hotel-addr" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E8E2D9] bg-[#FAF8F5] hover:bg-[#F5EFEA] text-gray-700 font-medium">
+          <button id="copy-hotel-addr" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-[#F5F6F8] hover:bg-[#EEF1F4] text-[#0F172A] font-medium transition-colors duration-150">
             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
             <span>複製飯店韓文地址</span>
           </button>
-          <a href="./seoul-winter-2027.ics" download="seoul-winter-2027.ics" class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E8E2D9] bg-[#FAF8F5] hover:bg-[#F5EFEA] text-gray-700 font-medium">
-            <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-[#C25E44]"></i>
+          <a href="./seoul-winter-2027.ics" download="seoul-winter-2027.ics" class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-[#F5F6F8] hover:bg-[#EEF1F4] text-[#0F172A] font-medium transition-colors duration-150">
+            <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-[#B8332A]"></i>
             <span>匯出行事曆 (.ics)</span>
           </a>
-          <button id="export-kml-btn" class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E8E2D9] bg-[#FAF8F5] hover:bg-[#F5EFEA] text-gray-700 font-medium">
-            <i data-lucide="map-pinned" class="w-3.5 h-3.5 text-[#4A6B5D]"></i>
+          <button id="export-kml-btn" class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-[#F5F6F8] hover:bg-[#EEF1F4] text-[#0F172A] font-medium transition-colors duration-150">
+            <i data-lucide="map-pinned" class="w-3.5 h-3.5 text-[#245C4B]"></i>
             <span>匯出地圖 (.kml)</span>
           </button>
-          <button id="print-card-btn" class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E8E2D9] bg-[#FAF8F5] hover:bg-[#F5EFEA] text-gray-700 font-medium">
-            <i data-lucide="printer" class="w-3.5 h-3.5 text-gray-600"></i>
+          <button id="print-card-btn" class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-[#F5F6F8] hover:bg-[#EEF1F4] text-[#0F172A] font-medium transition-colors duration-150">
+            <i data-lucide="printer" class="w-3.5 h-3.5 text-[#475569]"></i>
             <span>列印備援卡</span>
           </button>
         </div>
@@ -142,23 +171,23 @@
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="day-selector"></div>
 
       <!-- Day Summary Card -->
-      <div id="day-summary-card" class="bg-white rounded-2xl border border-[#E8E2D9] p-4 sm:p-5 shadow-sm"></div>
+      <div id="day-summary-card" class="bg-white rounded-2xl border border-[#E2E8F0] p-4 sm:p-5 shadow-sm"></div>
 
       <!-- Interactive Route Map -->
-      <div class="bg-white rounded-2xl border border-[#E8E2D9] p-3.5 sm:p-4 shadow-sm">
+      <div class="bg-white rounded-2xl border border-[#E2E8F0] p-3.5 sm:p-4 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div class="flex items-center gap-2">
-            <i data-lucide="map-pin" class="w-4 h-4 text-[#C25E44]"></i>
-            <span class="text-sm font-bold text-gray-900">當日動線地圖</span>
-            <span id="map-subtitle" class="text-xs text-gray-500"></span>
+            <i data-lucide="map-pin" class="w-4 h-4 text-[#B8332A]"></i>
+            <span class="text-sm font-bold text-[#0F172A]">當日動線地圖</span>
+            <span id="map-subtitle" class="text-[13px] text-[#475569]"></span>
           </div>
           <div class="flex items-center gap-1.5">
-            <button id="map-route-mode" class="px-2.5 py-1 rounded-lg border border-[#E8E2D9] bg-[#FAF8F5] hover:bg-[#F5EFEA] text-xs font-medium text-gray-700">路線：真實道路</button>
-            <button id="map-toggle-all" class="px-2.5 py-1 rounded-lg border border-[#E8E2D9] bg-[#FAF8F5] hover:bg-[#F5EFEA] text-xs font-medium text-gray-700">顯示 6 天全覽</button>
-            <button id="map-fit-btn" class="px-2.5 py-1 rounded-lg border border-[#E8E2D9] bg-[#FAF8F5] hover:bg-[#F5EFEA] text-xs font-medium text-gray-700">重設視野</button>
+            <button id="map-route-mode" class="px-2.5 py-1 rounded-lg border border-[#E2E8F0] bg-[#F5F6F8] hover:bg-[#EEF1F4] text-[13px] font-medium text-[#0F172A] transition-colors duration-150">路線：真實道路</button>
+            <button id="map-toggle-all" class="px-2.5 py-1 rounded-lg border border-[#E2E8F0] bg-[#F5F6F8] hover:bg-[#EEF1F4] text-[13px] font-medium text-[#0F172A] transition-colors duration-150">顯示 6 天全覽</button>
+            <button id="map-fit-btn" class="px-2.5 py-1 rounded-lg border border-[#E2E8F0] bg-[#F5F6F8] hover:bg-[#EEF1F4] text-[13px] font-medium text-[#0F172A] transition-colors duration-150">重設視野</button>
           </div>
         </div>
-        <div id="seoul-map" class="w-full rounded-xl overflow-hidden border border-[#E8E2D9]" style="height: 340px;"></div>
+        <div id="seoul-map" class="w-full rounded-xl overflow-hidden border border-[#E2E8F0]" style="height: 340px;"></div>
       </div>
 
       <!-- Day Items List -->
@@ -167,7 +196,7 @@
 
     <!-- TAB 2: NO-BEEF DINING CARD -->
     <section id="tab-no-beef" class="tab-panel hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-[#E8E2D9] p-5 shadow-sm">
+      <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm">
         <div>
           <h2 class="text-lg font-bold text-gray-900">伴侶嚴格不吃牛 · 點餐保命韓文卡</h2>
           <p class="text-sm text-gray-600 mt-1">韓國湯底與調味料常含牛骨高湯或牛肉粉（다시다），點擊任一張卡片即可<strong>全螢幕放大</strong>出示給店員看。</p>
@@ -176,7 +205,7 @@
       </div>
 
       <div class="bg-[#FFF8F6] rounded-2xl border border-[#F0D5CE] p-5">
-        <h3 class="text-base font-bold text-[#8C3F2B] flex items-center gap-2">
+        <h3 class="text-base font-bold text-[#9B2820] flex items-center gap-2">
           <i data-lucide="alert-triangle" class="w-4 h-4"></i>
           <span>點餐必避地雷（含牛骨高湯、牛肉或牛肉粉）</span>
         </h3>
@@ -189,7 +218,7 @@
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl border border-[#E8E2D9] p-5 shadow-sm">
+      <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm">
         <h3 class="text-base font-bold text-gray-900 mb-3">6 天行程安心美食總覽</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="safe-food-list"></div>
       </div>
@@ -197,7 +226,7 @@
 
     <!-- TAB 3: FOOD STATION -->
     <section id="tab-food-station" class="tab-panel hidden space-y-4">
-      <div class="bg-white rounded-2xl border border-[#E8E2D9] p-4 sm:p-5 shadow-sm">
+      <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4 sm:p-5 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
             <h2 class="text-lg font-bold text-gray-900">美食站 · 韓文點餐＆地圖搜店（37 種）</h2>
@@ -205,35 +234,35 @@
           </div>
           <div class="relative sm:w-56">
             <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input id="food-search-input" type="text" placeholder="搜尋韓文或中文..." class="w-full pl-9 pr-3 py-1.5 text-sm rounded-xl border border-[#E8E2D9] bg-[#FAF8F5] focus:bg-white focus:outline-none focus:border-[#C25E44]" />
+            <input id="food-search-input" type="text" placeholder="搜尋韓文或中文..." class="w-full pl-9 pr-3 py-1.5 text-sm rounded-xl border border-[#E2E8F0] bg-[#F5F6F8] focus:bg-white focus:outline-none focus:border-[#B8332A]" />
           </div>
         </div>
 
         <!-- Area selector for map + NAVER search -->
-        <div class="mt-3 pt-3 border-t border-[#E8E2D9]">
+        <div class="mt-3 pt-3 border-t border-[#E2E8F0]">
           <div class="text-xs font-semibold text-gray-600 mb-1.5">選擇覓食區域（連動地圖與 NAVER Map 搜店）：</div>
           <div class="flex flex-wrap gap-1.5" id="food-area-bar"></div>
         </div>
 
         <div class="flex flex-wrap gap-1.5 mt-3" id="food-filter-bar">
           <button data-ffilter="all" class="food-filter-btn px-3 py-1 rounded-lg text-xs font-medium bg-[#1F2937] text-white">全部 (37)</button>
-          <button data-ffilter="safe" class="food-filter-btn px-3 py-1 rounded-lg text-xs font-medium bg-[#EDF3F0] text-[#355245]">無牛安心</button>
+          <button data-ffilter="safe" class="food-filter-btn px-3 py-1 rounded-lg text-xs font-medium bg-[#EBF3F0] text-[#245C4B]">無牛安心</button>
           <button data-ffilter="check" class="food-filter-btn px-3 py-1 rounded-lg text-xs font-medium bg-[#FEF7E6] text-[#9A6700]">需確認湯底／牛肉粉</button>
           <button data-ffilter="beef" class="food-filter-btn px-3 py-1 rounded-lg text-xs font-medium bg-[#FFF0EC] text-[#A83820]">含牛避雷</button>
         </div>
       </div>
 
       <!-- Interactive Food Hub Map -->
-      <div class="bg-white rounded-2xl border border-[#E8E2D9] p-3.5 sm:p-4 shadow-sm">
+      <div class="bg-white rounded-2xl border border-[#E2E8F0] p-3.5 sm:p-4 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
           <div class="flex items-center gap-2">
-            <i data-lucide="map" class="w-4 h-4 text-[#C25E44]"></i>
+            <i data-lucide="map" class="w-4 h-4 text-[#B8332A]"></i>
             <span class="text-sm font-bold text-gray-900">首爾覓食圈地圖</span>
             <span id="food-map-subtitle" class="text-xs text-gray-500">點擊標記切換搜店區域</span>
           </div>
-          <button id="food-map-reset" class="px-2.5 py-1 rounded-lg border border-[#E8E2D9] bg-[#FAF8F5] hover:bg-[#F5EFEA] text-xs font-medium text-gray-700">首爾全覽</button>
+          <button id="food-map-reset" class="px-2.5 py-1 rounded-lg border border-[#E2E8F0] bg-[#F5F6F8] hover:bg-[#EEF1F4] text-xs font-medium text-gray-700">首爾全覽</button>
         </div>
-        <div id="food-map" class="w-full rounded-xl overflow-hidden border border-[#E8E2D9]" style="height: 280px;"></div>
+        <div id="food-map" class="w-full rounded-xl overflow-hidden border border-[#E2E8F0]" style="height: 280px;"></div>
       </div>
 
       <div id="food-station-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
@@ -241,36 +270,36 @@
 
     <!-- TAB 4: PRE-TRIP, PACKING & SURVIVAL GUIDE -->
     <section id="tab-checklist" class="tab-panel hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-[#E8E2D9] p-5 shadow-sm">
+      <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
             <h2 class="text-lg font-bold text-gray-900">行前準備與冬季打包清單（2027/1/1 出發）</h2>
             <p class="text-sm text-gray-600 mt-0.5">勾選狀態會自動保存於此裝置，隨時追蹤出發前完成度。</p>
           </div>
           <div class="flex items-center gap-3">
-            <span id="checklist-progress-text" class="text-sm font-semibold text-[#C25E44]">0 / 0 完成</span>
+            <span id="checklist-progress-text" class="text-sm font-semibold text-[#B8332A]">0 / 0 完成</span>
             <button id="reset-checklist-btn" class="text-xs px-3 py-1.5 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50">重置清單</button>
           </div>
         </div>
         <div class="w-full bg-gray-100 rounded-full h-2 mt-3 overflow-hidden">
-          <div id="checklist-progress-bar" class="bg-[#C25E44] h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+          <div id="checklist-progress-bar" class="bg-[#B8332A] h-2 rounded-full transition-[width] duration-300" style="width: 0%"></div>
         </div>
       </div>
 
       <div id="checklist-groups" class="space-y-4"></div>
 
       <!-- Seoul Field Survival Guide -->
-      <div class="bg-white rounded-2xl border border-[#E8E2D9] p-5 shadow-sm">
+      <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm">
         <div class="flex items-center gap-2">
-          <i data-lucide="compass" class="w-5 h-5 text-[#C25E44]"></i>
+          <i data-lucide="compass" class="w-5 h-5 text-[#B8332A]"></i>
           <h3 class="text-base sm:text-lg font-bold text-gray-900">首爾現場生存指南（麻浦樂天 · 全大眾運輸版）</h3>
         </div>
         <p class="text-xs sm:text-sm text-gray-600 mt-1">1 月零下與全程地鐵公車最實用的現場避坑筆記。</p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-4 text-sm">
-          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E8E2D9] space-y-1.5">
+          <div class="p-4 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0] space-y-1.5">
             <div class="font-bold text-gray-900 flex items-center gap-1.5">
-              <i data-lucide="thermometer-snowflake" class="w-4 h-4 text-[#C25E44]"></i>
+              <i data-lucide="thermometer-snowflake" class="w-4 h-4 text-[#B8332A]"></i>
               <span>冬季防寒與拍照細節</span>
             </div>
             <ul class="text-xs text-gray-700 space-y-1.5 list-disc pl-4 leading-relaxed">
@@ -280,9 +309,9 @@
             </ul>
           </div>
 
-          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E8E2D9] space-y-1.5">
+          <div class="p-4 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0] space-y-1.5">
             <div class="font-bold text-gray-900 flex items-center gap-1.5">
-              <i data-lucide="train-front" class="w-4 h-4 text-[#C25E44]"></i>
+              <i data-lucide="train-front" class="w-4 h-4 text-[#B8332A]"></i>
               <span>孔德站四線與大眾運輸秘技</span>
             </div>
             <ul class="text-xs text-gray-700 space-y-1.5 list-disc pl-4 leading-relaxed">
@@ -292,9 +321,9 @@
             </ul>
           </div>
 
-          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E8E2D9] space-y-1.5">
+          <div class="p-4 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0] space-y-1.5">
             <div class="font-bold text-gray-900 flex items-center gap-1.5">
-              <i data-lucide="utensils-crossed" class="w-4 h-4 text-[#4A6B5D]"></i>
+              <i data-lucide="utensils-crossed" class="w-4 h-4 text-[#245C4B]"></i>
               <span>餐廳習慣與嚴格無牛心法</span>
             </div>
             <ul class="text-xs text-gray-700 space-y-1.5 list-disc pl-4 leading-relaxed">
@@ -304,9 +333,9 @@
             </ul>
           </div>
 
-          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E8E2D9] space-y-1.5">
+          <div class="p-4 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0] space-y-1.5">
             <div class="font-bold text-gray-900 flex items-center gap-1.5">
-              <i data-lucide="luggage" class="w-4 h-4 text-[#8C3F2B]"></i>
+              <i data-lucide="luggage" class="w-4 h-4 text-[#9B2820]"></i>
               <span>購物退稅、廁所與回台海關</span>
             </div>
             <ul class="text-xs text-gray-700 space-y-1.5 list-disc pl-4 leading-relaxed">
@@ -321,13 +350,13 @@
 
     <!-- TAB 5: BUDGET & SOS -->
     <section id="tab-budget-sos" class="tab-panel hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-[#E8E2D9] p-5 shadow-sm">
+      <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
           <div>
             <h2 class="text-lg font-bold text-gray-900">6 天費用記帳表（每人韓元預算 vs. 實際）</h2>
             <p class="text-xs text-gray-500 mt-0.5">不含已訂妥機票與麻浦樂天 5 晚住宿；輸入每日實際韓元即可即時換算台幣與剩餘預算。</p>
           </div>
-          <div class="flex items-center gap-2 bg-[#FAF8F5] px-3 py-1.5 rounded-lg border border-[#E8E2D9]">
+          <div class="flex items-center gap-2 bg-[#F5F6F8] px-3 py-1.5 rounded-lg border border-[#E2E8F0]">
             <label for="fx-rate" class="text-xs text-gray-600 whitespace-nowrap">參考匯率 1 TWD =</label>
             <input id="fx-rate" type="number" step="0.5" min="1" value="42" class="w-16 text-xs font-semibold text-right bg-white border border-gray-300 rounded px-1.5 py-1" />
             <span class="text-xs text-gray-600">KRW</span>
@@ -336,19 +365,19 @@
 
         <!-- Summary KPIs -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
-          <div class="bg-[#FAF8F5] rounded-xl p-3.5 border border-[#E8E2D9]">
+          <div class="bg-[#F5F6F8] rounded-xl p-3.5 border border-[#E2E8F0]">
             <div class="text-xs text-gray-500">6 天預估總額（每人）</div>
             <div id="budget-total-est" class="text-lg font-bold text-gray-900 mt-0.5">₩320,000</div>
             <div id="budget-total-est-twd" class="text-xs text-gray-500">約 NT$ 7,619</div>
           </div>
-          <div class="bg-[#FAF8F5] rounded-xl p-3.5 border border-[#E8E2D9]">
+          <div class="bg-[#F5F6F8] rounded-xl p-3.5 border border-[#E2E8F0]">
             <div class="text-xs text-gray-500">實際已輸入總額（每人）</div>
-            <div id="budget-total-act" class="text-lg font-bold text-[#C25E44] mt-0.5">₩0</div>
+            <div id="budget-total-act" class="text-lg font-bold text-[#B8332A] mt-0.5">₩0</div>
             <div id="budget-total-act-twd" class="text-xs text-gray-500">約 NT$ 0</div>
           </div>
-          <div class="bg-[#FAF8F5] rounded-xl p-3.5 border border-[#E8E2D9]">
+          <div class="bg-[#F5F6F8] rounded-xl p-3.5 border border-[#E2E8F0]">
             <div class="text-xs text-gray-500">剩餘預算（預估 − 實際）</div>
-            <div id="budget-total-diff" class="text-lg font-bold text-[#4A6B5D] mt-0.5">₩320,000</div>
+            <div id="budget-total-diff" class="text-lg font-bold text-[#245C4B] mt-0.5">₩320,000</div>
             <div id="budget-total-diff-twd" class="text-xs text-gray-500">尚餘約 NT$ 7,619</div>
           </div>
         </div>
@@ -356,7 +385,7 @@
         <div class="overflow-x-auto">
           <table class="w-full text-sm text-left border-collapse">
             <thead>
-              <tr class="border-b border-[#E8E2D9] text-xs text-gray-500">
+              <tr class="border-b border-[#E2E8F0] text-xs text-gray-500">
                 <th class="py-2.5 pr-3">天數與區域</th>
                 <th class="py-2.5 px-3 text-right">預估 (KRW/人)</th>
                 <th class="py-2.5 pl-3 text-right">實際花費 (KRW/人)</th>
@@ -369,50 +398,50 @@
 
       <!-- SOS & Playlist -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-white rounded-2xl border border-[#E8E2D9] p-5 shadow-sm">
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm">
           <h3 class="text-base font-bold text-gray-900 flex items-center gap-2">
-            <i data-lucide="phone-call" class="w-4 h-4 text-[#C25E44]"></i>
+            <i data-lucide="phone-call" class="w-4 h-4 text-[#B8332A]"></i>
             <span>緊急聯絡與旅遊協助</span>
           </h3>
           <ul class="mt-3 space-y-2.5 text-sm">
             <li class="flex justify-between items-center border-b border-gray-100 pb-2">
               <span class="text-gray-700">韓國報警（支援中文轉接）</span>
-              <span class="font-mono font-bold text-gray-900">112</span>
+              <span class="tabular-nums font-bold text-gray-900">112</span>
             </li>
             <li class="flex justify-between items-center border-b border-gray-100 pb-2">
               <span class="text-gray-700">消防與緊急救護</span>
-              <span class="font-mono font-bold text-gray-900">119</span>
+              <span class="tabular-nums font-bold text-gray-900">119</span>
             </li>
             <li class="flex justify-between items-center border-b border-gray-100 pb-2">
               <span class="text-gray-700">韓國觀光公社 24H 中文熱線</span>
-              <span class="font-mono font-bold text-gray-900">1330 / 02-1330</span>
+              <span class="tabular-nums font-bold text-gray-900">1330 / 02-1330</span>
             </li>
             <li class="flex justify-between items-center border-b border-gray-100 pb-2">
               <span class="text-gray-700">駐韓國台北代表部急難救助</span>
-              <span class="font-mono font-bold text-gray-900">+82-10-9080-2761</span>
+              <span class="tabular-nums font-bold text-gray-900">+82-10-9080-2761</span>
             </li>
             <li class="flex justify-between items-center">
               <span class="text-gray-700">外交部 24H 急難救助專線</span>
-              <span class="font-mono font-bold text-gray-900">+886-800-085-095</span>
+              <span class="tabular-nums font-bold text-gray-900">+886-800-085-095</span>
             </li>
           </ul>
         </div>
 
-        <div class="bg-white rounded-2xl border border-[#E8E2D9] p-5 shadow-sm">
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm">
           <h3 class="text-base font-bold text-gray-900 flex items-center gap-2">
-            <i data-lucide="music" class="w-4 h-4 text-[#4A6B5D]"></i>
+            <i data-lucide="music" class="w-4 h-4 text-[#245C4B]"></i>
             <span>首爾冬日漫步歌單</span>
           </h3>
           <div class="mt-3 space-y-3 text-sm">
-            <div class="p-3 rounded-xl bg-[#FAF8F5] border border-[#E8E2D9]">
+            <div class="p-3 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0]">
               <div class="font-semibold text-gray-900">EXO · 冬季必備經典</div>
               <div class="text-gray-600 text-xs mt-1">《First Snow（初雪）》《Miracles in December》《Sing For You》</div>
             </div>
-            <div class="p-3 rounded-xl bg-[#FAF8F5] border border-[#E8E2D9]">
+            <div class="p-3 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0]">
               <div class="font-semibold text-gray-900">BAEKHYUN（伯賢）· 漢南洞＆潛水大橋必播</div>
               <div class="text-gray-600 text-xs mt-1">《Amusement Park》《Bambi》《UN Village》</div>
             </div>
-            <div class="p-3 rounded-xl bg-[#FAF8F5] border border-[#E8E2D9]">
+            <div class="p-3 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0]">
               <div class="font-semibold text-gray-900">10CM / AKMU · 輕快城市民謠</div>
               <div class="text-gray-600 text-xs mt-1">適合逛延南洞、聖水洞與搭京義中央線漫步首爾</div>
             </div>
@@ -429,10 +458,10 @@
       <button id="close-modal-btn" class="absolute top-4 right-4 p-2 rounded-full hover:bg-gray-100 text-gray-500" aria-label="關閉">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
-      <div class="text-xs font-semibold uppercase tracking-wider text-[#C25E44] mb-3">請直接出示給店員看</div>
+      <div class="text-sm font-semibold text-[#B8332A] mb-3">請直接出示給店員看</div>
       <div id="modal-korean" class="text-2xl sm:text-3xl font-bold text-gray-900 leading-snug break-keep"></div>
       <div id="modal-chinese" class="text-base text-gray-600 mt-4 pt-4 border-t border-gray-100"></div>
-      <button id="modal-copy-btn" class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C25E44] text-white text-sm font-medium hover:bg-[#A84D35]">
+      <button id="modal-copy-btn" class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#B8332A] text-white text-sm font-medium hover:bg-[#9B2820]">
         <i data-lucide="copy" class="w-4 h-4"></i>
         <span>複製韓文</span>
       </button>
@@ -1205,19 +1234,20 @@
       "d2r-2": [37.5778, 126.9718], // 土俗村蔘雞湯
       "d2r-3": [37.5743, 126.9896], // 益善洞韓屋街
       "d2r-4": [37.5661, 126.9750], // 德壽宮
+      "d3-0": [37.5067, 126.7745], // 富川中原高中
       "d3-1": [37.5217, 126.9242], // 汝矣島現代百貨
       "d3-2": [37.5561, 126.9100], // 望遠市場
       "d3-3": [37.5595, 126.9245], // 延南洞 & 弘大
       "d3-4": [37.5558, 126.9225], // 弘大豬腳小姐 & 橋村
       "d4-1": [37.5291, 127.0081], // 漢南站/讀書堂兒童公園
       "d4-2": [37.5305, 127.0075], // 伯賢豆漿麵
-      "d4-3": [37.5425, 126.9865], // 解放村新興市場
+      "d4-3": [37.5149, 127.0574], // 奉恩寺 & COEX 星空圖書館
       "d4-4": [37.5155, 126.9960], // 潛水大橋
       "d4-5": [37.5340, 127.0035], // 漢南洞土豆湯
       "d5-1": [37.5444, 127.0561], // 聖水洞
-      "d5-2": [37.5440, 127.0545], // 聖水洞馬鈴薯排骨湯
+      "d5-2": [37.5440, 127.0545], // 聖水洞海鮮刀削麵
       "d5-3": [37.5436, 127.0447], // 首爾林 KWANGYA
-      "d5-4": [37.5119, 127.0589], // COEX 星空圖書館
+      "d5-4": [37.5559, 126.9698], // 首爾車站樂天超市 ZETTAPLEX
       "d6-1": [37.5432, 126.9516], // 麻浦樂天 B1 Lotte Super
       "d6-2": [37.4682, 126.4342]  // 仁川國際機場 T2
     };
@@ -1291,7 +1321,7 @@
         const marker = L.marker(coords, { icon: pinIcon })
           .bindPopup(`
             <div style="min-width:180px;">
-              <div style="font-size:11px;color:#C25E44;font-weight:600;">Day 0${item.dayNum} · ${item.hours}</div>
+              <div style="font-size:11px;color:#B8332A;font-weight:600;">Day 0${item.dayNum} · ${item.hours}</div>
               <div style="font-size:13px;font-weight:700;margin-top:2px;">${item.name}</div>
               <div style="font-size:11px;color:#555;margin-top:2px;">${item.address}</div>
               <a href="https://map.naver.com/p/search/${encodeURIComponent(item.koCopy)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:6px;padding:3px 8px;border-radius:6px;background:#03C75A;color:#fff;font-size:11px;font-weight:600;text-decoration:none;">開啟 NAVER Map ↗</a>
@@ -1319,18 +1349,18 @@
         const isRoad = state.routeMode !== "straight";
         if (!isRoad) {
           routeReqSeq++;
-          L.polyline(routeCoords, { color: "#C25E44", weight: 3, dashArray: "6, 6", opacity: 0.85 }).addTo(mapLayerGroup);
+          L.polyline(routeCoords, { color: "#B8332A", weight: 3, dashArray: "6, 6", opacity: 0.85 }).addTo(mapLayerGroup);
           if (sub) sub.textContent = `Day 0${currentDayObj.day} 直線概覽（${startPrefix}共 ${stopCount} 站）`;
         } else {
           // shortcut: OSRM 公共伺服器以道路路徑估算視覺軌跡（實際搭地鐵／公車請點各站 NAVER Map），限流或離線時自動保留虛線
-          const fallbackLine = L.polyline(routeCoords, { color: "#C25E44", weight: 3, dashArray: "6, 6", opacity: 0.55 }).addTo(mapLayerGroup);
+          const fallbackLine = L.polyline(routeCoords, { color: "#B8332A", weight: 3, dashArray: "6, 6", opacity: 0.55 }).addTo(mapLayerGroup);
           const cacheKey = `${currentDayObj.day}-${state.day2Mode}-${routeCoords.map(c => c.join(",")).join("|")}`;
           const seq = ++routeReqSeq;
 
           const drawRealRoute = (data) => {
             if (seq !== routeReqSeq || !mapLayerGroup) return;
             if (mapLayerGroup.hasLayer(fallbackLine)) mapLayerGroup.removeLayer(fallbackLine);
-            L.polyline(data.latlngs, { color: "#C25E44", weight: 4, opacity: 0.9 }).addTo(mapLayerGroup);
+            L.polyline(data.latlngs, { color: "#B8332A", weight: 4, opacity: 0.9 }).addTo(mapLayerGroup);
             if (sub && data.km) {
               sub.textContent = `Day 0${currentDayObj.day} 真實道路軌跡（${startPrefix}共 ${stopCount} 站 · 約 ${data.km} km）`;
             }
@@ -1357,7 +1387,7 @@
       const toggleBtn = document.getElementById("map-toggle-all");
       if (toggleBtn) {
         toggleBtn.textContent = state.mapShowAll ? "只看當日路線" : "顯示 6 天全覽";
-        toggleBtn.classList.toggle("bg-[#C25E44]", state.mapShowAll);
+        toggleBtn.classList.toggle("bg-[#B8332A]", state.mapShowAll);
         toggleBtn.classList.toggle("text-white", state.mapShowAll);
       }
 
@@ -1379,10 +1409,10 @@
       });
       document.querySelectorAll(".tab-btn").forEach(btn => {
         const active = btn.dataset.tab === tabId;
-        btn.classList.toggle("bg-[#C25E44]", active);
+        btn.classList.toggle("bg-[#B8332A]", active);
         btn.classList.toggle("text-white", active);
-        btn.classList.toggle("text-gray-600", !active);
-        btn.classList.toggle("hover:bg-[#F5EFEA]", !active);
+        btn.classList.toggle("text-[#475569]", !active);
+        btn.classList.toggle("hover:bg-[#EEF1F4]", !active);
       });
       if (tabId === "day-plan" && mapInstance) {
         setTimeout(() => mapInstance.invalidateSize(), 80);
@@ -1406,13 +1436,13 @@
         const itemsForCount = (d.day === 2 && state.day2Mode === "relaxed") ? DAY2_RELAXED_DATA.items : d.items;
         const doneCount = itemsForCount.filter(i => state.doneSpots[i.id]).length;
         return `
-          <button data-day="${d.day}" class="day-pill shrink-0 px-3.5 py-2 rounded-xl border text-left transition-all ${
+          <button data-day="${d.day}" class="day-pill shrink-0 px-3.5 py-2 rounded-xl border text-left transition-colors duration-150 tabular-nums ${
             active
-              ? "bg-[#1F2937] text-white border-[#1F2937] shadow-sm"
-              : "bg-white text-gray-700 border-[#E8E2D9] hover:bg-[#F5EFEA]"
+              ? "bg-[#0F172A] text-white border-[#0F172A] shadow-sm"
+              : "bg-white text-[#0F172A] border-[#E2E8F0] hover:bg-[#EEF1F4]"
           }">
-            <div class="text-[11px] opacity-80">Day 0${d.day} · ${d.date}</div>
-            <div class="text-xs font-semibold mt-0.5">${doneCount}/${itemsForCount.length} 完成</div>
+            <div class="text-[13px] font-medium ${active ? "text-slate-300" : "text-[#475569]"}">Day 0${d.day} · ${d.date}</div>
+            <div class="text-[13px] font-semibold mt-0.5">${doneCount}/${itemsForCount.length} 完成</div>
           </button>
         `;
       }).join("");
@@ -1432,38 +1462,37 @@
       const summary = document.getElementById("day-summary-card");
       summary.innerHTML = `
         ${baseDay.day === 2 ? `
-          <div class="mb-3.5 pb-3 border-b border-[#E8E2D9] flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-semibold text-gray-600">Day 02 路線模式：</span>
-            <div class="inline-flex rounded-xl bg-[#FAF8F5] p-1 border border-[#E8E2D9]">
-              <button data-d2mode="relaxed" class="d2-mode-btn px-3 py-1 rounded-lg text-xs font-medium transition-colors ${state.day2Mode === "relaxed" ? "bg-[#C25E44] text-white" : "text-gray-600 hover:text-gray-900"}">少走從容版（預設·略過昌德宮）</button>
-              <button data-d2mode="palace" class="d2-mode-btn px-3 py-1 rounded-lg text-xs font-medium transition-colors ${state.day2Mode !== "relaxed" ? "bg-[#C25E44] text-white" : "text-gray-600 hover:text-gray-900"}">一日五宮全制霸</button>
+          <div class="mb-4 pb-3.5 border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[13px] font-semibold text-[#475569]">Day 02 路線模式</span>
+            <div class="inline-flex rounded-xl bg-[#F5F6F8] p-1 border border-[#E2E8F0]">
+              <button data-d2mode="relaxed" class="d2-mode-btn px-3 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 ${state.day2Mode === "relaxed" ? "bg-[#B8332A] text-white" : "text-[#475569] hover:text-[#0F172A]"}">少走從容版（預設·略過昌德宮）</button>
+              <button data-d2mode="palace" class="d2-mode-btn px-3 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 ${state.day2Mode !== "relaxed" ? "bg-[#B8332A] text-white" : "text-[#475569] hover:text-[#0F172A]"}">一日五宮全制霸</button>
             </div>
           </div>
         ` : ""}
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div>
-            <span class="text-xs font-semibold text-[#C25E44]">DAY 0${current.day} · ${current.date}</span>
-            <h2 class="text-lg sm:text-xl font-bold text-gray-900 mt-0.5">${current.title}</h2>
-          </div>
-          <div class="flex flex-wrap gap-1.5 text-xs">
-            <span class="px-2.5 py-1 rounded-lg bg-[#FAF8F5] border border-[#E8E2D9] text-gray-700">${current.transit}</span>
-            <span class="px-2.5 py-1 rounded-lg bg-[#FAF8F5] border border-[#E8E2D9] text-gray-700">${current.temp}</span>
-            <span class="px-2.5 py-1 rounded-lg bg-[#F5EFEA] text-[#8C3F2B] font-semibold">預估 ₩${current.budgetKrw.toLocaleString()} / 人</span>
+        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+          <h2 class="text-lg sm:text-xl font-bold tracking-[-0.02em] text-[#0F172A]">Day 0${current.day}（${current.date}）${current.title}</h2>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[#475569] shrink-0 tabular-nums">
+            <span>${current.transit}</span>
+            <span class="text-[#CBD5E1]">|</span>
+            <span>${current.temp}</span>
+            <span class="text-[#CBD5E1]">|</span>
+            <span class="font-semibold text-[#B8332A]">預估 ₩${current.budgetKrw.toLocaleString()} / 人</span>
           </div>
         </div>
-        <p class="text-sm text-gray-700 mt-3 leading-relaxed">${current.highlight}</p>
+        <p class="text-sm text-[#334155] mt-2.5 leading-relaxed max-w-[65ch]">${current.highlight}</p>
         ${current.meals ? `
-          <div class="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-2 bg-[#FAF8F5] border border-[#E8E2D9] rounded-xl p-3 text-xs">
-            <div><span class="font-semibold text-[#8C3F2B]">🌅 早餐：</span><span class="text-gray-700">${current.meals.breakfast}</span></div>
-            <div><span class="font-semibold text-[#8C3F2B]">☀️ 午餐：</span><span class="text-gray-700">${current.meals.lunch}</span></div>
-            <div><span class="font-semibold text-[#8C3F2B]">☕ 點心：</span><span class="text-gray-700">${current.meals.snack}</span></div>
-            <div><span class="font-semibold text-[#8C3F2B]">🌙 晚餐：</span><span class="text-gray-700">${current.meals.dinner}</span></div>
+          <div class="mt-4 pt-3.5 border-t border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-[13px]">
+            <div><span class="font-semibold text-[#0F172A]">🌅 早餐：</span><span class="text-[#475569]">${current.meals.breakfast}</span></div>
+            <div><span class="font-semibold text-[#0F172A]">☀️ 午餐：</span><span class="text-[#475569]">${current.meals.lunch}</span></div>
+            <div><span class="font-semibold text-[#0F172A]">☕ 點心：</span><span class="text-[#475569]">${current.meals.snack}</span></div>
+            <div><span class="font-semibold text-[#0F172A]">🌙 晚餐：</span><span class="text-[#475569]">${current.meals.dinner}</span></div>
           </div>
         ` : ""}
         ${current.alerts.length ? `
-          <div class="mt-3.5 bg-[#FFF8F6] border border-[#F0D5CE] rounded-xl p-3 space-y-1.5">
+          <div class="mt-4 pt-3.5 border-t border-[#E2E8F0] space-y-1.5">
             ${current.alerts.map(a => `
-              <div class="flex items-start gap-2 text-xs text-[#8C3F2B]">
+              <div class="flex items-start gap-2 text-[13px] text-[#9B2820] border-l-2 border-[#B8332A] pl-3">
                 <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5"></i>
                 <span>${a}</span>
               </div>
@@ -1484,41 +1513,32 @@
       list.innerHTML = current.items.map(item => {
         const isDone = !!state.doneSpots[item.id];
         return `
-          <div class="bg-white rounded-2xl border ${isDone ? "border-[#4A6B5D]/40 bg-[#F9FBF9]" : "border-[#E8E2D9]"} p-4 sm:p-5 shadow-sm transition-all">
+          <div class="bg-white rounded-2xl border ${isDone ? "border-[#245C4B]/40 bg-[#F7FAF9]" : "border-[#E2E8F0]"} p-4 sm:p-5 shadow-sm transition-colors duration-150">
             <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
               <div class="space-y-1.5 flex-1">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  ${item.tags.map(t => {
-                    let cls = "bg-gray-100 text-gray-700";
-                    if (t === "無牛美食") cls = "bg-[#EDF3F0] text-[#355245]";
-                    if (t === "伯賢打卡") cls = "bg-[#F3EDF7] text-[#5E3A73]";
-                    if (t === "Notion 願望") cls = "bg-[#FDF3EE] text-[#C25E44]";
-                    if (t === "拍照機位") cls = "bg-[#EEF4FA] text-[#2C5282]";
-                    return `<span class="text-[11px] font-medium px-2 py-0.5 rounded-md ${cls}">${t}</span>`;
-                  }).join("")}
-                </div>
-                <h3 class="text-base font-bold text-gray-900 ${isDone ? "line-through text-gray-400" : ""}">${item.name}</h3>
-                <div class="text-xs text-gray-500 flex flex-wrap gap-x-3 gap-y-1">
+                <h3 class="text-base font-bold text-[#0F172A] ${isDone ? "line-through text-slate-400" : ""}">${item.name}</h3>
+                <div class="text-[13px] text-[#475569] flex flex-wrap gap-x-3 gap-y-1 tabular-nums">
                   <span>📍 ${item.address}</span>
                   <span>🕒 ${item.hours}</span>
                   <span>💰 ${item.cost}</span>
+                  ${item.tags.length ? `<span class="text-[#245C4B] font-medium">${item.tags.join(" · ")}</span>` : ""}
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-2 shrink-0">
-                <a href="https://map.naver.com/p/search/${encodeURIComponent(item.koCopy)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#03C75A] hover:bg-[#02B150] text-white text-xs font-medium">
+                <a href="https://map.naver.com/p/search/${encodeURIComponent(item.koCopy)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#03C75A] hover:bg-[#02B150] text-white text-[13px] font-medium transition-colors duration-150">
                   <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
                   <span>NAVER Map</span>
                 </a>
-                <button data-locate="${item.id}" class="locate-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E8E2D9] bg-white hover:bg-[#FAF8F5] text-xs font-medium text-gray-700">
-                  <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#C25E44]"></i>
+                <button data-locate="${item.id}" class="locate-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#EEF1F4] text-[13px] font-medium text-[#0F172A] transition-colors duration-150">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#B8332A]"></i>
                   <span>地圖</span>
                 </button>
-                <button data-copy="${item.koCopy}" data-label="${item.name}" class="copy-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E8E2D9] bg-[#FAF8F5] hover:bg-[#F5EFEA] text-xs font-medium text-gray-700">
+                <button data-copy="${item.koCopy}" data-label="${item.name}" class="copy-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-[#F5F6F8] hover:bg-[#EEF1F4] text-[13px] font-medium text-[#0F172A] transition-colors duration-150">
                   <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                   <span>複製韓文</span>
                 </button>
-                <button data-done="${item.id}" class="done-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                  isDone ? "bg-[#4A6B5D] text-white" : "border border-gray-200 text-gray-600 hover:bg-gray-50"
+                <button data-done="${item.id}" class="done-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-medium transition-colors duration-150 ${
+                  isDone ? "bg-[#245C4B] text-white" : "border border-[#E2E8F0] text-[#475569] hover:bg-[#EEF1F4]"
                 }">
                   <i data-lucide="${isDone ? "check-circle-2" : "circle"}" class="w-3.5 h-3.5"></i>
                   <span>${isDone ? "已打卡" : "標記完成"}</span>
@@ -1526,18 +1546,18 @@
               </div>
             </div>
             ${item.transitNote ? `
-              <div class="mt-3 bg-[#EEF4FA] rounded-xl px-3 py-2 border border-[#D4E4F4] text-xs text-[#24476B] flex items-start gap-2">
-                <i data-lucide="train-front" class="w-4 h-4 shrink-0 mt-0.5"></i>
-                <div class="flex-1">
+              <div class="mt-3.5 pt-3 border-t border-[#F1F5F9] text-[13px] text-[#1E3A5F] flex items-start gap-2 border-l-2 border-[#3B82F6] pl-3">
+                <i data-lucide="train-front" class="w-4 h-4 shrink-0 mt-0.5 text-[#2563EB]"></i>
+                <div class="flex-1 space-y-1">
                   <div><strong>大眾運輸：</strong>${item.transitNote}</div>
-                  ${item.transitBackup ? `<div class="mt-1 pt-1 border-t border-[#D4E4F4]/80 text-[#3B5E82]"><strong>備案：</strong>${item.transitBackup}</div>` : ""}
+                  ${item.transitBackup ? `<div class="text-[#475569]"><strong>備案：</strong>${item.transitBackup}</div>` : ""}
                 </div>
               </div>
             ` : ""}
-            <p class="text-sm text-gray-700 mt-3 leading-relaxed">${item.desc}</p>
+            <p class="text-sm text-[#334155] mt-3 leading-relaxed max-w-[65ch]">${item.desc}</p>
             ${item.photoTip ? `
-              <div class="mt-3 bg-[#FAF8F5] rounded-xl p-3 border border-[#E8E2D9] text-xs text-gray-700 flex items-start gap-2">
-                <i data-lucide="camera" class="w-4 h-4 text-[#C25E44] shrink-0 mt-0.5"></i>
+              <div class="mt-3 pt-2.5 border-t border-[#F1F5F9] text-[13px] text-[#475569] flex items-start gap-2 border-l-2 border-[#B8332A] pl-3">
+                <i data-lucide="camera" class="w-4 h-4 text-[#B8332A] shrink-0 mt-0.5"></i>
                 <span><strong>拍照機位：</strong>${item.photoTip}</span>
               </div>
             ` : ""}
@@ -1576,10 +1596,10 @@
     function renderNoBeef() {
       const grid = document.getElementById("korean-cards-grid");
       grid.innerHTML = KOREAN_CARDS.map(c => `
-        <button data-card="${c.id}" class="korean-card-btn text-left p-4 rounded-xl border border-[#E8E2D9] bg-[#FAF8F5] hover:border-[#C25E44] hover:bg-[#FFF8F6] transition-all group">
+        <button data-card="${c.id}" class="korean-card-btn text-left p-4 rounded-xl border border-[#E2E8F0] bg-[#F5F6F8] hover:border-[#B8332A] hover:bg-[#FFF8F6] transition-colors duration-150 group">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-[#C25E44]">${c.label}</span>
-            <span class="text-xs text-gray-400 group-hover:text-[#C25E44] flex items-center gap-1">
+            <span class="text-xs font-semibold text-[#B8332A]">${c.label}</span>
+            <span class="text-xs text-gray-400 group-hover:text-[#B8332A] flex items-center gap-1">
               <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i> 放大出示
             </span>
           </div>
@@ -1602,8 +1622,8 @@
       });
 
       document.getElementById("safe-food-list").innerHTML = SAFE_FOODS.map(f => `
-        <div class="p-3 rounded-xl bg-[#FAF8F5] border border-[#E8E2D9] flex items-start gap-3">
-          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-[#EDF3F0] text-[#355245] shrink-0 mt-0.5">${f.day}</span>
+        <div class="p-3 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0] flex items-start gap-3">
+          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-[#EBF3F0] text-[#245C4B] shrink-0 mt-0.5">${f.day}</span>
           <div>
             <div class="text-sm font-bold text-gray-900">${f.name}</div>
             <div class="text-xs text-gray-600 mt-0.5">${f.note}</div>
@@ -1636,18 +1656,18 @@
           const isChecked = !!state.checkedItems[it.id];
           if (isChecked) checked++;
           return `
-            <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-[#FAF8F5] cursor-pointer transition-colors">
-              <input type="checkbox" data-cid="${it.id}" ${isChecked ? "checked" : ""} class="chk-input mt-0.5 w-4 h-4 accent-[#C25E44] rounded" />
+            <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-[#F5F6F8] cursor-pointer transition-colors">
+              <input type="checkbox" data-cid="${it.id}" ${isChecked ? "checked" : ""} class="chk-input mt-0.5 w-4 h-4 accent-[#B8332A] rounded" />
               <span class="text-sm flex-1 ${isChecked ? "line-through text-gray-400" : "text-gray-800"}">
                 ${it.text}
-                ${it.link ? ` <a href="${it.link}" target="_blank" rel="noopener noreferrer" class="text-[#C25E44] underline font-medium ml-1" onclick="event.stopPropagation()">${it.linkText} ↗</a>` : ""}
+                ${it.link ? ` <a href="${it.link}" target="_blank" rel="noopener noreferrer" class="text-[#B8332A] underline font-medium ml-1" onclick="event.stopPropagation()">${it.linkText} ↗</a>` : ""}
               </span>
             </label>
           `;
         }).join("");
 
         return `
-          <div class="bg-white rounded-2xl border border-[#E8E2D9] p-4 sm:p-5 shadow-sm">
+          <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4 sm:p-5 shadow-sm">
             <h3 class="text-base font-bold text-gray-900 mb-2">${g.title}</h3>
             <div class="divide-y divide-gray-100">${itemsHtml}</div>
           </div>
@@ -1694,10 +1714,10 @@
               <div class="font-medium text-gray-900">Day 0${d.day} (${d.date})</div>
               <div class="text-xs text-gray-500">${d.title}</div>
             </td>
-            <td class="py-2.5 px-3 text-right font-mono text-gray-700">₩${d.budgetKrw.toLocaleString()}</td>
+            <td class="py-2.5 px-3 text-right tabular-nums text-gray-700">₩${d.budgetKrw.toLocaleString()}</td>
             <td class="py-2.5 pl-3 text-right">
               <input type="number" min="0" step="1000" data-bday="${d.day}" value="${state.actualSpend[d.day] || ""}" placeholder="0"
-                class="budget-input w-28 text-right font-mono text-sm border border-gray-300 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#C25E44]" />
+                class="budget-input w-28 text-right tabular-nums text-sm border border-gray-300 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#B8332A]" />
             </td>
           </tr>
         `;
@@ -1709,7 +1729,7 @@
       document.getElementById("budget-total-act").textContent = `₩${totalAct.toLocaleString()}`;
       document.getElementById("budget-total-act-twd").textContent = `約 NT$ ${Math.round(totalAct / rate).toLocaleString()}`;
       document.getElementById("budget-total-diff").textContent = `₩${diff.toLocaleString()}`;
-      document.getElementById("budget-total-diff").className = `text-lg font-bold mt-0.5 ${diff >= 0 ? "text-[#4A6B5D]" : "text-red-600"}`;
+      document.getElementById("budget-total-diff").className = `text-lg font-bold mt-0.5 ${diff >= 0 ? "text-[#245C4B]" : "text-red-600"}`;
       document.getElementById("budget-total-diff-twd").textContent = `${diff >= 0 ? "尚餘" : "超出"}約 NT$ ${Math.abs(Math.round(diff / rate)).toLocaleString()}`;
 
       tbody.querySelectorAll(".budget-input").forEach(inp => {
@@ -1722,7 +1742,7 @@
           document.getElementById("budget-total-act").textContent = `₩${actSum.toLocaleString()}`;
           document.getElementById("budget-total-act-twd").textContent = `約 NT$ ${Math.round(actSum / rate).toLocaleString()}`;
           document.getElementById("budget-total-diff").textContent = `₩${curDiff.toLocaleString()}`;
-          document.getElementById("budget-total-diff").className = `text-lg font-bold mt-0.5 ${curDiff >= 0 ? "text-[#4A6B5D]" : "text-red-600"}`;
+          document.getElementById("budget-total-diff").className = `text-lg font-bold mt-0.5 ${curDiff >= 0 ? "text-[#245C4B]" : "text-red-600"}`;
           document.getElementById("budget-total-diff-twd").textContent = `${curDiff >= 0 ? "尚餘" : "超出"}約 NT$ ${Math.abs(Math.round(curDiff / rate)).toLocaleString()}`;
         });
       });
@@ -1778,7 +1798,7 @@
       bar.innerHTML = FOOD_AREAS.map(a => {
         const active = a.id === selectedFoodArea;
         return `<button data-farea="${a.id}" class="food-area-btn px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${
-          active ? "bg-[#C25E44] text-white border-[#C25E44]" : "bg-[#FAF8F5] text-gray-700 border-[#E8E2D9] hover:bg-[#F5EFEA]"
+          active ? "bg-[#B8332A] text-white border-[#B8332A]" : "bg-[#F5F6F8] text-gray-700 border-[#E2E8F0] hover:bg-[#EEF1F4]"
         }">${a.label}</button>`;
       }).join("");
 
@@ -1813,7 +1833,7 @@
         const isSel = a.id === selectedFoodArea;
         const icon = L.divIcon({
           className: "",
-          html: `<div class="custom-pin" style="width:auto;padding:0 8px;font-size:11px;white-space:nowrap;background:${isSel ? "#C25E44" : "#1F2937"};">${a.label.split("（")[0]}</div>`,
+          html: `<div class="custom-pin" style="width:auto;padding:0 8px;font-size:11px;white-space:nowrap;background:${isSel ? "#B8332A" : "#1F2937"};">${a.label.split("（")[0]}</div>`,
           iconSize: [78, 26],
           iconAnchor: [39, 13]
         });
@@ -1857,13 +1877,13 @@
       });
 
       const badgeMap = {
-        safe: { text: "無牛安心", cls: "bg-[#EDF3F0] text-[#355245]" },
+        safe: { text: "無牛安心", cls: "bg-[#EBF3F0] text-[#245C4B]" },
         check: { text: "需確認", cls: "bg-[#FEF7E6] text-[#9A6700]" },
         beef: { text: "含牛避雷", cls: "bg-[#FFF0EC] text-[#A83820]" }
       };
 
       if (!filtered.length) {
-        grid.innerHTML = '<div class="col-span-full text-center text-sm text-gray-500 py-8 bg-white rounded-2xl border border-[#E8E2D9]">找不到符合條件的料理</div>';
+        grid.innerHTML = '<div class="col-span-full text-center text-sm text-gray-500 py-8 bg-white rounded-2xl border border-[#E2E8F0]">找不到符合條件的料理</div>';
         return;
       }
 
@@ -1872,7 +1892,7 @@
         const naverQuery = encodeURIComponent(areaObj.ko ? `${areaObj.ko} ${item.ko}` : item.ko);
         const naverUrl = `https://map.naver.com/p/search/${naverQuery}`;
         return `
-          <div class="bg-white rounded-2xl border ${item.status === "beef" ? "border-[#F0D5CE] bg-[#FFFDFC]" : "border-[#E8E2D9]"} p-4 shadow-sm flex flex-col justify-between gap-3">
+          <div class="bg-white rounded-2xl border ${item.status === "beef" ? "border-[#F0D5CE] bg-[#FFFDFC]" : "border-[#E2E8F0]"} p-4 shadow-sm flex flex-col justify-between gap-3">
             <div>
               <div class="flex items-center justify-between gap-2">
                 <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-gray-100 text-gray-600">${item.cat}</span>
@@ -1887,12 +1907,12 @@
                 <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
                 <span>NAVER 搜店</span>
               </a>
-              <button data-fcopy="${item.ko}" data-flabel="${item.zh}" class="fcopy-btn inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E8E2D9] bg-[#FAF8F5] hover:bg-[#F5EFEA] text-xs font-medium text-gray-700">
+              <button data-fcopy="${item.ko}" data-flabel="${item.zh}" class="fcopy-btn inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-[#F5F6F8] hover:bg-[#EEF1F4] text-xs font-medium text-gray-700">
                 <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                 <span>複製</span>
               </button>
-              <button data-fshow-ko="${item.ko}" data-fshow-zh="${item.zh}${item.note ? "（" + item.note + "）" : ""}" class="fshow-btn inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg border border-[#E8E2D9] bg-white hover:bg-[#FAF8F5] text-xs font-medium text-gray-700" title="放大出示">
-                <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-[#C25E44]"></i>
+              <button data-fshow-ko="${item.ko}" data-fshow-zh="${item.zh}${item.note ? "（" + item.note + "）" : ""}" class="fshow-btn inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#F5F6F8] text-xs font-medium text-gray-700" title="放大出示">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-[#B8332A]"></i>
               </button>
             </div>
           </div>
@@ -1922,7 +1942,7 @@
         document.querySelectorAll(".food-filter-btn").forEach(b => {
           const active = b.dataset.ffilter === foodFilter;
           b.classList.toggle("ring-2", active);
-          b.classList.toggle("ring-[#C25E44]", active);
+          b.classList.toggle("ring-[#B8332A]", active);
         });
         renderFoodStation();
       });
