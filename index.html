@@ -66,29 +66,56 @@
       white-space: nowrap;
     }
     .leaflet-container { font-family: inherit; z-index: 10; }
-    @page { size: A4 portrait; margin: 7mm; }
+    @page {
+      size: A4 landscape;
+      margin: 6mm 7mm;
+    }
     @media print {
-      body { background: #fff !important; color: #000 !important; }
-      header nav, #seoul-map, #food-map, .no-print, #toast, #flashcard-modal,
-      #map-route-mode, #map-toggle-all, #map-fit-btn, #reset-checklist-btn { display: none !important; }
-      header { position: static !important; border-bottom: 1px solid #ccc !important; }
-      main { max-width: 100% !important; padding: 8px 0 !important; }
-      .shadow-sm { box-shadow: none !important; }
-      a[href^="http"]::after { content: ""; }
-      body.printing-a4 header,
-      body.printing-a4 #tab-day-plan,
-      body.printing-a4 #tab-no-beef,
-      body.printing-a4 #tab-food-station,
-      body.printing-a4 #tab-checklist,
-      body.printing-a4 #tab-budget-sos { display: none !important; }
-      body.printing-a4 main { padding: 0 !important; margin: 0 !important; }
-      body.printing-a4 #tab-a4-sheet { display: block !important; }
-      body.printing-a4 #a4-printable-sheet {
-        max-width: 100% !important;
-        border: none !important;
-        border-radius: 0 !important;
+      html, body {
+        width: 297mm;
+        background: #fff !important;
+        color: #0F172A !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        margin: 0 !important;
         padding: 0 !important;
-        box-shadow: none !important;
+      }
+      header, main, footer, #toast, #flashcard-modal, .no-print {
+        display: none !important;
+      }
+      #print-duplex-sheet {
+        display: block !important;
+        width: 100% !important;
+        font-size: 9.5px !important;
+        line-height: 1.28 !important;
+      }
+      .print-page {
+        width: 100%;
+        height: 192mm;
+        max-height: 192mm;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-sizing: border-box;
+      }
+      .print-page-front {
+        break-after: page;
+        page-break-after: always;
+      }
+      .print-page-back {
+        break-after: auto;
+        page-break-after: auto;
+      }
+      .print-table th, .print-table td {
+        border: 1px solid #CBD5E1;
+        padding: 3.5px 5px;
+        vertical-align: top;
+      }
+      .print-table th {
+        background: #F1F5F9 !important;
+        font-weight: 700;
+        color: #0F172A !important;
       }
     }
   </style>
@@ -178,9 +205,9 @@
             <i data-lucide="map-pinned" class="w-3.5 h-3.5 text-[#245C4B]"></i>
             <span>匯出地圖 (.kml)</span>
           </button>
-          <button id="print-card-btn" class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-[#F5F6F8] hover:bg-[#EEF1F4] text-[#0F172A] font-medium transition-colors duration-150">
+          <button id="print-card-btn" title="建議設定：A4 橫向、雙面列印（短邊翻頁）、勾選背景圖形" class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-[#F5F6F8] hover:bg-[#EEF1F4] text-[#0F172A] font-medium transition-colors duration-150">
             <i data-lucide="printer" class="w-3.5 h-3.5 text-[#475569]"></i>
-            <span>列印備援卡</span>
+            <span>A4 雙面列印總覽</span>
           </button>
         </div>
       </div>
@@ -364,6 +391,129 @@
           </div>
         </div>
       </div>
+
+      <!-- Prep Additions: Cash & Exchange, Korean Air Baggage, Power Bank & 6 Blindspots -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- 韓元現金與換匯建議 -->
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <i data-lucide="banknote" class="w-5 h-5 text-[#245C4B]"></i>
+              <h3 class="text-base font-bold text-gray-900">韓元現金與換匯建議</h3>
+            </div>
+            <span class="text-xs font-semibold text-[#245C4B] bg-[#F1F8F5] px-2.5 py-1 rounded-full tabular-nums">預估 ₩323,000／人</span>
+          </div>
+          <p class="text-xs text-gray-600">不含大額購物之 6 天交通餐飲預估（95% 店家可刷卡，僅以下項目需備現鈔）：</p>
+          <ul class="text-xs text-gray-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+            <li><strong>必須付現項目：</strong>T-money 儲值約 <strong>₩25,000–35,000</strong>／人、望遠市場與街邊小吃約 <strong>₩30,000–50,000</strong>／人、備用現鈔約 <strong>₩50,000–70,000</strong>／人。</li>
+            <li><strong>兌換配置策略：</strong>台灣先換 <strong>₩50,000–100,000</strong>／人應急，其餘攜帶新台幣現鈔 <strong>NT$ 3,000–5,000</strong>／人至「明洞大使館前換錢所」或「麻浦樂天飯店大廳 24H WOWPASS 機台」兌換。</li>
+          </ul>
+        </div>
+
+        <!-- 大韓航空免費行李與去回程超額價差 -->
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2">
+              <i data-lucide="plane" class="w-5 h-5 text-[#B8332A]"></i>
+              <h3 class="text-base font-bold text-gray-900">大韓航空（KE2022／KE2029）行李規定</h3>
+            </div>
+            <a href="https://www.koreanair.com/contents/plan-your-travel/baggage/checked-baggage/excess-baggage?hl=en" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-[#B8332A] hover:underline">大韓航空超額行李官網 ↗</a>
+          </div>
+          <p class="text-xs text-gray-700"><strong>經濟艙免費額度：</strong>託運 1 件 <strong>≤23 kg</strong>（三邊總和 ≤158 cm）；手提 1 件＋個人物品 1 件合計 <strong>≤10 kg</strong>。</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse tabular-nums">
+              <thead>
+                <tr class="bg-[#F5F6F8] text-gray-800">
+                  <th class="border border-[#E2E8F0] px-2.5 py-1.5 text-left">超額項目</th>
+                  <th class="border border-[#E2E8F0] px-2.5 py-1.5 text-left">去程（台灣出發）</th>
+                  <th class="border border-[#E2E8F0] px-2.5 py-1.5 text-left">回程（韓國出發）</th>
+                </tr>
+              </thead>
+              <tbody class="text-gray-700">
+                <tr>
+                  <td class="border border-[#E2E8F0] px-2.5 py-1.5">單件超重（24–32 kg）</td>
+                  <td class="border border-[#E2E8F0] px-2.5 py-1.5">USD 50（換算台幣）</td>
+                  <td class="border border-[#E2E8F0] px-2.5 py-1.5 font-semibold text-[#245C4B]">₩50,000</td>
+                </tr>
+                <tr>
+                  <td class="border border-[#E2E8F0] px-2.5 py-1.5">加購第 2 件（≤23 kg）</td>
+                  <td class="border border-[#E2E8F0] px-2.5 py-1.5">USD 70（換算台幣）</td>
+                  <td class="border border-[#E2E8F0] px-2.5 py-1.5 font-semibold text-[#245C4B]">₩70,000</td>
+                </tr>
+                <tr>
+                  <td class="border border-[#E2E8F0] px-2.5 py-1.5">第 3 件起或 32–45 kg</td>
+                  <td class="border border-[#E2E8F0] px-2.5 py-1.5">USD 100（換算台幣）</td>
+                  <td class="border border-[#E2E8F0] px-2.5 py-1.5 font-semibold text-[#245C4B]">₩100,000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-[11px] text-gray-600">※ 建議去程行李壓在 23 kg 內，回程若爆買優先於韓國付韓元超重或加件較划算。</p>
+        </div>
+      </div>
+
+      <!-- 2026 韓國搭機行動電源規格與防短路規定 -->
+      <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2">
+            <i data-lucide="battery-charging" class="w-5 h-5 text-[#B8332A]"></i>
+            <h3 class="text-base font-bold text-gray-900">2026 韓國搭機行動電源規格與防短路規定</h3>
+          </div>
+          <a href="https://www.koreanair.com/contents/plan-your-travel/baggage/restricted-item?hl=en" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-[#B8332A] hover:underline">大韓航空限制物品規定 ↗</a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-gray-700 leading-relaxed">
+          <div class="p-3.5 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0] space-y-1">
+            <div class="font-bold text-gray-900">容量限制（Wh 標示為準）</div>
+            <ul class="list-disc pl-4 space-y-1">
+              <li><strong>≤100Wh</strong>（約 27,000mAh 以下）：每人限帶 <strong>2 顆</strong>、免申請。</li>
+              <li><strong>101–160Wh</strong>：須於報到櫃檯申請核准貼標，且與 100Wh 以下<strong>合計上限 2 顆</strong>。</li>
+              <li><strong>禁止攜帶：</strong>&gt;160Wh、無 Wh 標示或字跡磨損模糊、外殼膨脹者（無線不可拆鋰電池離子夾／捲髮棒全面禁止攜帶）。</li>
+            </ul>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#FDF7F6] border border-[#F2D2CF] space-y-1">
+            <div class="font-bold text-[#9B2820]">收納與機上攜帶規範</div>
+            <ul class="list-disc pl-4 space-y-1">
+              <li><strong>防短路封裝：</strong>每顆必須<strong>單獨裝透明夾鏈袋</strong>，或以<strong>絕緣膠帶封住接孔與開關</strong>。</li>
+              <li><strong>隨身放置位置：</strong>嚴禁託運、<strong>嚴禁放置於客艙頭頂置物櫃</strong>，須隨身攜帶或置於前方座椅下方。</li>
+              <li><strong>機上禁用：</strong>航程全程<strong>禁止使用與禁止充電</strong>（手機請改接座位 USB 插孔）。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 大冬季首爾實戰盲點 -->
+      <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm space-y-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="alert-triangle" class="w-5 h-5 text-[#B8332A]"></i>
+          <h3 class="text-base font-bold text-gray-900">6 大冬季首爾實戰盲點與對策</h3>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs text-gray-700 leading-relaxed">
+          <div class="p-3.5 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0]">
+            <div class="font-bold text-gray-900 mb-1">1. 換匯公休風險</div>
+            <p>1/1 元旦民間換錢所可能公休或縮短營業；備案：麻浦樂天飯店大廳 24H WOWPASS 機台。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0]">
+            <div class="font-bold text-gray-900 mb-1">2. OTP 驗證與刷卡幣別</div>
+            <p>eSIM 無法收台灣簡訊 OTP，出發前須開通銀行 App 推播驗證，備妥 Visa＋Mastercard 雙卡，海外刷卡一律選韓元（KRW）結帳避免 DCC。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0]">
+            <div class="font-bold text-gray-900 mb-1">3. 必裝導航通訊 App</div>
+            <p>NAVER Map、Papago、Uber（韓國境內叫車綁定台灣信用卡）、CatchTable Global。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0]">
+            <div class="font-bold text-gray-900 mb-1">4. 電器規格與穿搭保暖</div>
+            <p>轉接頭須選韓國專用 4.8mm 粗圓腳（Type F）；洋蔥式穿搭應對室內外 30°C 溫差、鞋底需防滑防結冰、常備護唇膏與護手霜。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0]">
+            <div class="font-bold text-gray-900 mb-1">5. 行李重量控管</div>
+            <p>隨身攜帶電子行李秤與可折疊手提袋，Day 5 首爾車站樂天超市採買後先行秤重調配，避免回程超重。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0]">
+            <div class="font-bold text-gray-900 mb-1">6. 無牛飲食隱藏成分</div>
+            <p>警惕泡麵調味粉、辣炒年糕高湯、冷麵湯底、鍋物基底常含牛肉精粉（다시다），點餐務必出示無牛保命卡。</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- TAB 5: BUDGET & SOS -->
@@ -472,8 +622,8 @@
     <section id="tab-a4-sheet" class="tab-panel hidden space-y-4">
       <div id="a4-toolbar" class="no-print bg-white rounded-2xl border border-[#E2E8F0] p-4 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h2 class="text-base font-bold text-[#0F172A]">A4 單頁濃縮版（6 天 5 夜隨身備查）</h2>
-          <p class="text-[13px] text-[#475569] mt-0.5">一張 A4 完整概括航班、飯店、每日路線、四餐、回飯店動線與無牛保命句，可直接列印或另存 PDF。</p>
+          <h2 class="text-base font-bold text-[#0F172A]">A4 雙面列印總覽（橫式正反 2 頁）</h2>
+          <p class="text-[13px] text-[#475569] mt-0.5">點擊列印會輸出嚴格鎖定 2 頁的 A4 橫式雙面版（正面 P1 行程＋無牛卡／背面 P2 換匯行李電寶盲點＋空白手寫欄）。</p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
           <div class="inline-flex rounded-xl bg-[#F5F6F8] p-1 border border-[#E2E8F0]">
@@ -482,7 +632,7 @@
           </div>
           <button id="print-a4-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-[13px] font-medium transition-colors duration-150">
             <i data-lucide="printer" class="w-4 h-4"></i>
-            <span>列印 / 存成 A4 PDF</span>
+            <span>列印 A4 雙面版 (2 頁)</span>
           </button>
         </div>
       </div>
@@ -518,6 +668,9 @@
 
   </main>
 
+  <!-- A4 Landscape Duplex Print Sheet (2 pages strictly, hidden on screen) -->
+  <section id="print-duplex-sheet" class="hidden print:block"></section>
+
   <!-- Full-screen Korean Flashcard Modal -->
   <div id="flashcard-modal" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 text-center relative shadow-2xl">
@@ -548,11 +701,11 @@
       {
         day: 1,
         date: "1/1 (五·元旦)",
-        title: "仁川 T2 (14:40) → 麻浦樂天放行李 → 明洞",
+        title: "仁川 T2 (14:40) → 麻浦樂天放行李 → 明洞（Hello Kitty／荒謬的生肉／NYU NYU）",
         transit: "AREX 普通車 → 6/4 號線地鐵",
         temp: "首爾 -5°C ~ 2°C",
         budgetKrw: 45000,
-        highlight: "大韓航空 KE2022（原 OZ712）14:40 抵仁川 T2！搭 AREX 普通車免轉車直達孔德站 Check-in（約 16:45），輕裝搭地鐵去明洞換錢、喝 MEGA coffee、爽吃荒謬的生肉！",
+        highlight: "大韓航空 KE2022（原 OZ712）14:40 抵仁川 T2！搭 AREX 普通車免轉車直達孔德站 Check-in（約 16:45），輕裝搭地鐵去明洞換錢、Hello Kitty 咖啡廳、吃荒謬的生肉＋逛對面 NYU NYU！",
         meals: {
           breakfast: "桃園機場輕食（11:05 KE2022 起飛）",
           lunch: "KE2022 機上餐（避開牛肉選項）",
@@ -614,6 +767,19 @@
             hours: "建議 18:30–20:00",
             cost: "人均約 ₩16,800–18,800（以現場為主）",
             desc: "主打厚切豬五花與梅花肉無限續盤，鐵盤中央附滾燙大醬湯與無限生菜、泡菜、烤蒜頭。純豬肉料理，嚴格不吃牛可確認大醬湯底後安心享肉。",
+            photoTip: ""
+          },
+          {
+            id: "d1-2b",
+            name: "明洞 NYU NYU（뉴뉴 명동점）飾品雜貨 4F Gift Shop",
+            koCopy: "서울 중구 명동4길 22",
+            address: "서울 중구 명동4길 22 1–4F（就在荒謬的生肉正對面）",
+            transitNote: "吃完荒謬的生肉下樓過馬路正對面即達（步行 10 秒）",
+            transitBackup: "若人潮多或先去南山，4 樓設有 Gift Shop，營業至 22:45 可回程前再逛。",
+            tags: ["可選", "Notion 願望"],
+            hours: "09:00–22:45（單筆滿 ₩15,000 現場退稅，1/1 建議出發前再複查）",
+            cost: "平價耳環／髮飾／帽圍／包款依個人",
+            desc: "超高人氣平價飾品與雜貨 4 層樓旗艦店，就在荒謬的生肉明洞店正對面！1–3 樓為飾品、冬帽圍巾與包款，4 樓為 Gift Shop 伴手禮區。",
             photoTip: ""
           },
           {
@@ -740,16 +906,16 @@
         items: [
           {
             id: "d3-0",
-            name: "富川 伯賢母校：中原高中（중원고등학교）＆中興學區外觀打卡",
+            name: "富川 伯賢母校三校巡禮（中興小學・中興中學・中原高中）",
             koCopy: "경기도 부천시 원미구 도약로 111",
-            address: "경기도 부천시 원미구 도약로 111（7 號線新中洞站／富川市廳站）",
+            address: "中興小學 계남로 214 ／ 中興中學 신흥로 245 ／ 中原高中 도약로 111（7 號線新中洞站）",
             transitNote: "08:40 孔德站搭 5 號線至新吉站轉 1 號線至溫水站，再轉 7 號線至「新中洞站」步行約 10 分（總程約 40 分）",
             transitBackup: "孔德站搭 5 號線至永登浦區廳站轉 2 號線至大林站，再轉 7 號線至新中洞站；拍完往東回汝矣島現代百貨約 35 分。",
             tags: ["伯賢打卡", "拍照機位"],
-            hours: "建議 09:25–10:15（現役學校，週日僅能於校門外拍照，勿入校園）",
+            hours: "建議 09:20–10:20（現役公立學校，週日僅能於校門外拍照，勿入校園）",
             cost: "免費參觀",
-            desc: "邊伯賢實際畢業的高中為富川「中原高中」（鄰近中興國小、中興國中）。利用汝矣島現代百貨 10:30 開門前先來校門外拍照，10:20 搭地鐵回汝矣島剛好開門吹暖氣！",
-            photoTip: "於中原高中校門斜對面人行道拍校名與冬日街景，請保持安靜勿打擾校園與周邊住戶。"
+            desc: "邊伯賢富川成長學區三校一次集齊：中興小學（중흥초등학교，부천시 원미구 계남로 214）→ 中興中學（중흥중학교，부천시 원미구 신흥로 245）→ 中原高中（중원고등학교，부천시 원미구 도약로 111）。三校皆在同生活圈相距步行約 5–10 分，10:20 搭地鐵回汝矣島現代百貨剛好 10:30 開門吹暖氣！",
+            photoTip: "於各校門斜對面人行道拍校名與冬日街景，請保持安靜勿打擾校園與周邊住戶。"
           },
           {
             id: "d3-1",
@@ -809,11 +975,11 @@
       {
         day: 4,
         date: "1/4 (一)",
-        title: "伯賢朝聖日：漢南洞 → 奉恩寺＆COEX手印牆 → 潛水大橋 → 24H 土豆湯",
+        title: "伯賢朝聖日：漢南洞 → 奉恩寺＆COEX手印牆 → INB100 → 潛水大橋 → 24H 土豆湯",
         transit: "京義中央線 (18分) → 9 號線急行 → 公車",
         temp: "首爾 -5°C ~ 2°C",
         budgetKrw: 55000,
-        highlight: "週一完美配合伯賢豆漿麵！上午漢南洞，下午轉往奉恩寺＋COEX 星空圖書館＆三成洞手印牆（同街區一次走完），搭 9 號線急行 10 分鐘接潛水大橋 17:31 日落，回漢南洞吃 24H 土豆湯！",
+        highlight: "週一完美配合伯賢豆漿麵！上午漢南洞，下午轉往奉恩寺＋COEX 星空圖書館＆手印牆，沿 9 號線順路經彥州站打卡 INB100 外觀後接潛水大橋 17:31 日落，回漢南洞吃 24H 土豆湯！",
         meals: {
           breakfast: "孔德站咖啡三明治（샌드위치）＋ 熱拿鐵",
           lunch: "伯賢豆漿麵 한남콩콩（手工豆漿麵／溫熱刀削麵）",
@@ -863,6 +1029,19 @@
             cost: "奉恩寺與星空圖書館皆免費入場",
             desc: "飯後先逛漢南洞人氣品牌（Mardi Mercredi、emis、Rockfish）與買杯 MEGA coffee（純喝飲品），午後轉往江南奉恩寺參拜，過馬路即達三成洞星光手印牆與 COEX 星空圖書館吹暖氣拍照。",
             photoTip: "奉恩寺大雄殿與後方現代摩天樓同框極具反差感；搭上星空圖書館 2 樓手扶梯上方平台俯拍 13 公尺巨型書牆。"
+          },
+          {
+            id: "d4-3b",
+            name: "INB 100（아이앤비100）大樓外觀打卡",
+            koCopy: "서울 강남구 논현로 557",
+            address: "서울 강남구 논현로 557 안덕빌딩 2층（9 號線彥州站 2 號出口步行約 3 分）",
+            transitNote: "奉恩寺站搭 9 號線往西 3 站至「彥州站（언주역）」2 號出口步行約 3 分；拍完回彥州站搭 9 號線 2 站至高速巴士客運站接潛水大橋",
+            transitBackup: "若時間較趕想直接去潛水大橋看 17:31 日落，可略過此站直接由奉恩寺站搭 9 號線急行直達高速巴士客運站。",
+            tags: ["伯賢打卡", "可選"],
+            hours: "建議 15:40–16:05（純辦公大樓外觀拍照，勿進入辦公區打擾）",
+            cost: "免費（外觀打卡）",
+            desc: "沿 9 號線順路經彥州站打卡「INB 100」所在安德大樓外觀（註：2026 年 4 月 CBX 已通知終止合約且 10 月有另設新公司動向，此處純作為紀念地標外觀拍照）。",
+            photoTip: ""
           },
           {
             id: "d4-4",
@@ -1302,7 +1481,9 @@
     });
 
     document.getElementById("print-card-btn").addEventListener("click", () => {
-      window.print();
+      renderPrintDuplexSheet();
+      showToast("列印建議：A4 橫向、雙面列印（短邊翻頁）、勾選背景圖形（嚴格 2 頁）");
+      setTimeout(() => window.print(), 120);
     });
 
     const SPOT_COORDS = {
@@ -1310,6 +1491,7 @@
       "d1-1": [37.5633, 126.9872], // 明洞商圈/明洞聖堂
       "d1-1b": [37.5628, 126.9840], // Hello Kitty Apple Cafe 明洞
       "d1-2": [37.5625, 126.9845], // 荒謬的生肉明洞店
+      "d1-2b": [37.5626, 126.9844], // 明洞 NYU NYU
       "d1-3": [37.5511, 126.9883], // 南山首爾塔
       "d2p-1": [37.5799, 126.9768], // 景福宮
       "d2p-2": [37.5722, 126.9768], // 大韓民國歷史博物館
@@ -1320,7 +1502,7 @@
       "d2r-2": [37.5778, 126.9718], // 土俗村蔘雞湯
       "d2r-3": [37.5743, 126.9896], // 益善洞韓屋街
       "d2r-4": [37.5661, 126.9750], // 德壽宮
-      "d3-0": [37.5067, 126.7745], // 富川中原高中
+      "d3-0": [37.5067, 126.7745], // 富川中原高中（中興小學/中學/中原高中學區）
       "d3-1": [37.5217, 126.9242], // 汝矣島現代百貨
       "d3-2": [37.5561, 126.9100], // 望遠市場
       "d3-3": [37.5595, 126.9245], // 延南洞 & 弘大
@@ -1328,6 +1510,7 @@
       "d4-1": [37.5291, 127.0081], // 漢南站/讀書堂兒童公園
       "d4-2": [37.5305, 127.0075], // 伯賢豆漿麵
       "d4-3": [37.5149, 127.0574], // 奉恩寺 & COEX 星空圖書館
+      "d4-3b": [37.5067, 127.0352], // INB 100（彥州站）
       "d4-4": [37.5155, 126.9960], // 潛水大橋
       "d4-5": [37.5340, 127.0035], // 漢南洞土豆湯
       "d5-1": [37.5444, 127.0561], // 聖水洞
@@ -2047,7 +2230,199 @@
       renderFoodStation();
     });
 
-    // Render One-Page A4 Sheet
+    function renderPrintDuplexSheet() {
+      const sheet = document.getElementById("print-duplex-sheet");
+      if (!sheet) return;
+      const isRelaxed = state.day2Mode === "relaxed";
+      const d2Core = isRelaxed
+        ? "09:30 景福宮 → 11:15 土俗村 → 13:30 歷史博物館頂樓 → 北村(17:00前離) → 益善洞 → 17:30 德壽宮石牆路"
+        : "09:30 景福宮 → 歷史博物館 → 北村(17:00前離) → 昌德宮 → 17:15 德壽宮石牆路";
+      const d2Meal = isRelaxed
+        ? "午：土俗村蔘雞湯(純雞)／晚：市廳或孔德純豬雞"
+        : "午：光化門／安國純豬雞韓食／晚：市廳純豬雞";
+
+      const rows = [
+        {
+          day: "D1 1/1(五)<br>-5~2°C",
+          core: "14:40 ICN T2 → 16:45 麻浦樂天寄放 → 17:30 明洞換錢/Hello Kitty → 18:30 荒謬的生肉 → 對面 NYU NYU → 20:15 南山夜景",
+          meal: "早午：機上(無牛)／點心：MEGA／晚：荒謬的生肉(純豬)",
+          transit: "ICN T2 AREX普通→孔德(63分)→6/4號線明洞；01A公車上南山",
+          alert: "1/1 換錢所恐公休(備案飯店WOWPASS)；N首爾塔展望台1/1–3/31閉館(戶外免費)"
+        },
+        {
+          day: `D2 1/2(六)<br>-5~2°C<br><span style="color:#B8332A">[${isRelaxed ? "從容" : "五宮"}]</span>`,
+          core: d2Core,
+          meal: d2Meal,
+          transit: "孔德5號線→光化門(11分)／北村步行／光化門5號線直回孔德",
+          alert: "北村紅區 17:00 管制(罰₩10萬)；視氣溫決定穿韓服；帶護照正本"
+        },
+        {
+          day: "D3 1/3(日)<br>-5~2°C",
+          core: "09:20 富川三校(中興小學/中學/中原高中)校外 → 11:00 汝矣島現代百貨 → 14:15 望遠市場 → 16:00 延南洞＆弘大",
+          meal: "午：現代百貨B1純豬海鮮／點心：望遠炸雞丁糖餅／晚：豬腳小姐＋橋村",
+          transit: "5/1/7號線新中洞→回汝矣島(35分)→6號線望遠→弘大AREX 1站(3分)回孔德",
+          alert: "富川三校週日僅拍校門外觀；滿₩15,000現場免稅認護照正本"
+        },
+        {
+          day: "D4 1/4(一)<br>-5~2°C",
+          core: "10:15 漢南站1號口＆讀書堂公園 → 11:10 伯賢豆漿麵 → 12:30 奉恩寺＆COEX手印牆 → 15:40 INB100外觀 → 16:30 潛水大橋日落",
+          meal: "午：伯賢豆漿麵(한남콩콩)／晚：24H 漢南洞土豆湯(確認無다시다)",
+          transit: "京義中央線→漢南(18分)；6/3/9號線奉恩寺→彥州INB100→高速巴士站",
+          alert: "豆漿麵16–17午休；潛水大橋禁車可步行(施工中)；17:31日落風大保暖"
+        },
+        {
+          day: "D5 1/5(二)<br>-5~2°C",
+          core: "10:00 聖水洞＆Dior外觀 → 14:00 首爾林 KWANGYA → 16:30 首爾車站樂天超市 ZETTAPLEX 大採買",
+          meal: "早：自然島鹽麵包／午：海鮮刀削麵＋煎餃／晚：首爾站無牛韓食或雞堡",
+          transit: "5/6轉2號線聖水→水仁盆唐首爾林→首爾站→AREX 1站(4分)回孔德",
+          alert: "避開週二景福宮公休；樂天超市開至24:00(帶護照退稅)；回房電子秤重"
+        },
+        {
+          day: "D6 1/6(三)<br>18:10返台",
+          core: "09:30 飯店B1 Lotte Super 補貨裝箱 → 11:00 前退房 → 12:00 孔德 AREX 直達 ICN T2 → 16:20 起飛",
+          meal: "早：MEGA／午：孔德豬肉湯飯或機場鮑魚粥／晚：KE2029 機上餐",
+          transit: "孔德站 AREX 普通車直達 ICN T2 (約63分，13:15 前抵機場)",
+          alert: "1/6 第1週三超市有開；逾₩75,000退稅先至T2 3F F/G海關查驗；禁帶肉品回台"
+        }
+      ];
+
+      sheet.innerHTML = `
+        <!-- PAGE 1: FRONT -->
+        <div class="print-page print-page-front">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #B8332A;padding-bottom:4px;margin-bottom:5px;">
+              <div>
+                <div style="font-size:13px;font-weight:800;color:#0F172A;">首爾冬季 6 天 5 夜執行總表（A4 雙面總覽 · 正面 P1/2）</div>
+                <div style="font-size:9px;color:#475569;">2027.01.01(五)–01.06(三) ｜ 住宿：LOTTE CITY HOTEL MAPO（마포구 마포대로 109，孔德站 2 號出口連通）</div>
+              </div>
+              <div style="text-align:right;font-size:9px;font-variant-numeric:tabular-nums;">
+                <div><strong>去程 KE2022</strong>（原OZ712）01/01 11:05 TPE → 14:40 ICN T2</div>
+                <div><strong>回程 KE2029</strong> 01/06 16:20 ICN T2 → 18:10 TPE T1 ｜ <strong style="color:#245C4B;">嚴格無牛</strong></div>
+              </div>
+            </div>
+
+            <table class="print-table" style="width:100%;border-collapse:collapse;font-size:8.8px;line-height:1.25;">
+              <thead>
+                <tr>
+                  <th style="width:8%;">日期／氣象</th>
+                  <th style="width:32%;">核心時段動線</th>
+                  <th style="width:20%;">嚴格無牛餐飲</th>
+                  <th style="width:20%;">大眾運輸動線</th>
+                  <th style="width:20%;">關鍵提醒</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map(r => `
+                  <tr>
+                    <td style="font-weight:700;white-space:nowrap;">${r.day}</td>
+                    <td>${r.core}</td>
+                    <td>${r.meal}</td>
+                    <td>${r.transit}</td>
+                    <td>${r.alert}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1.45fr 1fr;gap:6px;margin-top:5px;">
+            <div style="border:1.5px solid #B8332A;border-radius:6px;padding:4px 7px;background:#FDF7F6;">
+              <div style="font-weight:800;color:#9B2820;font-size:9px;margin-bottom:2px;">【韓文無牛保命卡｜點餐直接指給店員看】</div>
+              <div style="font-size:10.5px;font-weight:700;color:#0F172A;">소고기, 소고기 육수, 소고기 다시다(조미료) 모두 못 먹어요. 돼지고기나 닭고기, 해물만 가능해요.</div>
+              <div style="font-size:8.5px;color:#475569;margin-top:1px;">中文：牛肉、牛高湯、牛肉精粉(다시다)都完全不能吃，只可吃豬肉、雞肉或海鮮。｜ <strong>不加牛肉粉：</strong>소고기 다시다 빼주세요.</div>
+            </div>
+            <div style="border:1px solid #CBD5E1;border-radius:6px;padding:4px 7px;background:#F8FAFC;">
+              <div style="font-weight:800;color:#0F172A;font-size:9px;margin-bottom:2px;">【飯店韓文地址＆韓國急救電話】</div>
+              <div style="font-size:9.5px;font-weight:700;">서울 마포구 마포대로 109 롯데시티호텔 마포（공덕역 2번 출구）</div>
+              <div style="font-size:8.5px;color:#475569;margin-top:2px;">火警救護 <strong>119</strong> ｜ 報案 <strong>112</strong> ｜ 觀光翻譯 <strong>1330</strong> ｜ 駐韓代表處急難 +82-10-9080-2761</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAGE 2: BACK -->
+        <div class="print-page print-page-back">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #245C4B;padding-bottom:4px;margin-bottom:5px;">
+              <div style="font-size:13px;font-weight:800;color:#0F172A;">行前速查與手寫備忘（A4 雙面總覽 · 背面 P2/2）</div>
+              <div style="font-size:8.5px;color:#475569;">列印設定：A4 橫向 · 雙面列印（短邊翻頁）｜ 個資欄位刻意留白供列印後手寫</div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1.15fr;gap:6px;margin-bottom:5px;">
+              <!-- 韓元現金換匯速查 -->
+              <div style="border:1px solid #CBD5E1;border-radius:6px;padding:5px 7px;">
+                <div style="font-weight:800;color:#245C4B;font-size:9.5px;margin-bottom:2px;">1. 韓元現金與換匯速查（預估 ₩323,000／人，不含大額購物）</div>
+                <div style="font-size:8.6px;line-height:1.3;">
+                  <div>• <strong>必須付現：</strong>T-money 儲值 ₩25,000–35,000／人、望遠市場小吃 ₩30,000–50,000／人、備用現鈔 ₩50,000–70,000／人。</div>
+                  <div>• <strong>換匯策略：</strong>台灣先換 ₩50,000–100,000／人；其餘帶 NT$ 3,000–5,000／人至「明洞大使館前換錢所」或「麻浦樂天大廳 24H WOWPASS 機台」。</div>
+                </div>
+              </div>
+
+              <!-- 大韓航空超額行李表 -->
+              <div style="border:1px solid #CBD5E1;border-radius:6px;padding:5px 7px;">
+                <div style="font-weight:800;color:#B8332A;font-size:9.5px;margin-bottom:2px;">2. 大韓航空（KE2022／KE2029）行李與超額對照</div>
+                <div style="font-size:8.3px;margin-bottom:2px;">免費額度：託運 1 件 ≤23kg (≤158cm) ＋ 手提 1 件＆個人物品合計 ≤10kg</div>
+                <table class="print-table" style="width:100%;border-collapse:collapse;font-size:8.3px;font-variant-numeric:tabular-nums;">
+                  <thead>
+                    <tr>
+                      <th>項目</th>
+                      <th>去程（台灣收 USD）</th>
+                      <th>回程（韓國收 KRW）</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>單件超重 24–32 kg</td><td>USD 50（換算台幣）</td><td><strong>₩50,000</strong></td></tr>
+                    <tr><td>加購第 2 件 ≤23 kg</td><td>USD 70（換算台幣）</td><td><strong>₩70,000</strong></td></tr>
+                    <tr><td>第 3 件起或 32–45 kg</td><td>USD 100（換算台幣）</td><td><strong>₩100,000</strong></td></tr>
+                  </tbody>
+                </table>
+                <div style="font-size:8px;color:#475569;margin-top:1px;">※ 去程壓 23kg 內，回程爆買付韓元較划算。</div>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1.15fr;gap:6px;margin-bottom:5px;">
+              <!-- 2026 行動電源規格 -->
+              <div style="border:1px solid #F2D2CF;border-radius:6px;padding:5px 7px;background:#FDF7F6;">
+                <div style="font-weight:800;color:#9B2820;font-size:9.5px;margin-bottom:2px;">3. 2026 韓國搭機行動電源（Wh）與防短路規範</div>
+                <div style="font-size:8.5px;line-height:1.3;">
+                  <div>• <strong>≤100Wh</strong> (約27,000mAh下)：每人限 <strong>2 顆</strong>、免申請。</div>
+                  <div>• <strong>101–160Wh：</strong>須於櫃檯申請核准貼標，與 ≤100Wh 合計上限 2 顆。</div>
+                  <div>• <strong>禁帶：</strong>&gt;160Wh、無 Wh 標示／磨損、膨脹、無線不可拆離子夾／捲髮棒。</div>
+                  <div>• <strong>收納＆機上：</strong>單獨裝透明夾鏈袋或絕緣膠帶封接孔；<strong>禁託運、禁放頭頂櫃</strong>（放隨身／前座下）、<strong>機上全程禁用禁充</strong>。</div>
+                </div>
+              </div>
+
+              <!-- 6 大盲點精簡對策 -->
+              <div style="border:1px solid #CBD5E1;border-radius:6px;padding:5px 7px;">
+                <div style="font-weight:800;color:#0F172A;font-size:9.5px;margin-bottom:2px;">4. 6 大冬季首爾實戰盲點精簡對策</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px 6px;font-size:8.3px;line-height:1.25;">
+                  <div><strong>① 換匯公休：</strong>1/1 民間恐休，改用飯店大廳 24H WOWPASS。</div>
+                  <div><strong>② OTP/刷卡：</strong>eSIM 無法收簡訊，開銀行 App 推播＋Visa/MC 雙卡選 <strong>KRW</strong>。</div>
+                  <div><strong>③ 必裝 App：</strong>NAVER Map、Papago、Uber、CatchTable Global。</div>
+                  <div><strong>④ 電器穿搭：</strong>4.8mm Type F 粗圓腳；洋蔥穿搭防 30°C 溫差＋防滑鞋。</div>
+                  <div><strong>⑤ 行李秤重：</strong>帶電子行李秤＋折疊袋，D5 樂天採買後先秤重調配。</div>
+                  <div><strong>⑥ 隱藏牛粉：</strong>泡麵粉、年糕高湯、冷麵／鍋物常含 다시다，必出示無牛卡。</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 空白手寫欄位 -->
+          <div style="border:1.5px dashed #64748B;border-radius:6px;padding:6px 8px;background:#F8FAFC;">
+            <div style="font-weight:800;color:#0F172A;font-size:9.5px;margin-bottom:4px;">5. 行前手寫備忘欄（個資不入庫，列印後自行填寫）</div>
+            <div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:8px;font-size:8.8px;">
+              <div style="border-bottom:1px solid #94A3B8;padding-bottom:14px;"><strong>機票訂位代號 (PNR)：</strong></div>
+              <div style="border-bottom:1px solid #94A3B8;padding-bottom:14px;"><strong>旅平險保單號碼：</strong></div>
+              <div style="border-bottom:1px solid #94A3B8;padding-bottom:14px;"><strong>24H 海外急難電話：</strong></div>
+              <div style="border-bottom:1px solid #94A3B8;padding-bottom:14px;"><strong>緊急聯絡人／電話：</strong></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.addEventListener("beforeprint", renderPrintDuplexSheet);
+
+    // Render One-Page A4 Sheet (on-screen preview in tab-a4-sheet)
     function renderA4Sheet() {
       const container = document.getElementById("a4-days-body");
       if (!container) return;
@@ -2093,14 +2468,16 @@
         saveState();
         renderDayPlan();
         renderA4Sheet();
+        renderPrintDuplexSheet();
       });
     });
 
     const printA4Btn = document.getElementById("print-a4-btn");
     if (printA4Btn) {
       printA4Btn.addEventListener("click", () => {
-        document.body.classList.add("printing-a4");
-        window.print();
+        renderPrintDuplexSheet();
+        showToast("列印建議：A4 橫向、雙面列印（短邊翻頁）、勾選背景圖形（嚴格 2 頁）");
+        setTimeout(() => window.print(), 120);
       });
     }
 
@@ -2113,6 +2490,7 @@
     if (state.activeTab === "food-station") renderFoodMap();
     renderChecklist();
     renderBudget();
+    renderPrintDuplexSheet();
     renderA4Sheet();
     if (window.lucide) lucide.createIcons();
   </script>

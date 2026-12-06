@@ -35,8 +35,8 @@ DTSTAMP:20261130T080000Z
 DTSTART;TZID=Asia/Seoul:20270101T144000
 DTEND;TZID=Asia/Seoul:20270101T220000
 LOCATION:LOTTE CITY HOTEL MAPO, 서울 마포구 마포대로 109
-SUMMARY:Day 1 仁川 T2 (14:40 KE2022) → 麻浦樂天飯店 → 明洞(Hello Kitty咖啡/荒謬的生肉) & 南山
-DESCRIPTION:14:40 抵仁川 T2 → 搭 AREX 普通車直達孔德站（2 號出口連通麻浦樂天飯店 Check-in）→ 明洞換錢、Hello Kitty Apple Cafe 明洞（10:00-22:00）、荒謬的生肉明洞店（純豬無牛）、南山戶外夜景（展望台整修閉館）。
+SUMMARY:Day 1 仁川 T2 (14:40 KE2022) → 麻浦樂天飯店 → 明洞(Hello Kitty/荒謬的生肉/NYU NYU) & 南山
+DESCRIPTION:14:40 抵仁川 T2 → 搭 AREX 普通車直達孔德站（2 號出口連通麻浦樂天飯店 Check-in）→ 明洞換錢、Hello Kitty Apple Cafe 明洞（10:00-22:00）、荒謬的生肉明洞店（純豬無牛）、對面 NYU NYU（09:00-22:45）、南山戶外夜景（展望台 1/1-3/31 整修閉館）。
 END:VEVENT
 BEGIN:VEVENT
 UID:seoul2027-day2@yucc28.github.io
@@ -50,29 +50,29 @@ END:VEVENT
 BEGIN:VEVENT
 UID:seoul2027-day3@yucc28.github.io
 DTSTAMP:20261130T080000Z
-DTSTART;TZID=Asia/Seoul:20270103T103000
+DTSTART;TZID=Asia/Seoul:20270103T084000
 DTEND;TZID=Asia/Seoul:20270103T213000
-LOCATION:더현대 서울 / 망원시장 / 홍대
-SUMMARY:Day 3 汝矣島現代百貨 → 望遠市場 → 延南洞 & 弘大（豬腳小姐 / 橋村炸雞）
-DESCRIPTION:孔德站搭 5 號線至汝矣島現代百貨 → 望遠市場小吃（無牛炸物／糖餅）→ 延南洞＆弘大逛街 → 豬腳小姐蒜味豬腳＋外帶橋村炸雞回麻浦樂天。
+LOCATION:부천 중원고등학교 / 더현대 서울 / 망원시장 / 홍대
+SUMMARY:Day 3 富川伯賢母校三校 → 汝矣島現代百貨 → 望遠市場 → 延南洞 & 弘大
+DESCRIPTION:08:40 孔德搭地鐵往富川拍中興小學(계남로 214)、中興中學(신흥로 245)、中原高中(도약로 111)校門外觀 → 11:00 汝矣島現代百貨 → 望遠市場小吃（無牛炸物／糖餅）→ 延南洞＆弘大逛街 → 豬腳小姐蒜味豬腳＋外帶橋村炸雞 1 站回麻浦樂天。
 END:VEVENT
 BEGIN:VEVENT
 UID:seoul2027-day4@yucc28.github.io
 DTSTAMP:20261130T080000Z
 DTSTART;TZID=Asia/Seoul:20270104T100000
 DTEND;TZID=Asia/Seoul:20270104T210000
-LOCATION:한남동, 서울 용산구
-SUMMARY:Day 4 漢南洞 → 伯賢豆漿麵(한남콩콩) → 解放村 → 潛水大橋 → 漢南洞土豆湯
-DESCRIPTION:孔德站搭京義中央線直達漢南站 → 讀書堂公園 → 11:10 伯賢豆漿麵（한남콩콩，完全無牛）→ 解放村新興市場 → 潛水大橋 → 漢南洞土豆湯總店（出示無牛卡確認不含牛肉粉 다시다）。
+LOCATION:한남동 / 코엑스 별마당 도서관 / 잠수교
+SUMMARY:Day 4 漢南洞 → 伯賢豆漿麵 → 奉恩寺＆COEX → INB100 → 潛水大橋 → 24H土豆湯
+DESCRIPTION:孔德站搭京義中央線直達漢南站 → 讀書堂公園 → 11:10 伯賢豆漿麵（한남콩콩，完全無牛）→ 奉恩寺＆三成洞手印牆＆COEX 星空圖書館 → 9 號線彥州站 INB100 外觀 → 潛水大橋日落（17:31，禁車可步行）→ 漢南洞土豆湯總店（出示無牛卡確認不含牛肉粉 다시다）。
 END:VEVENT
 BEGIN:VEVENT
 UID:seoul2027-day5@yucc28.github.io
 DTSTAMP:20261130T080000Z
-DTSTART;TZID=Asia/Seoul:20270105T103000
-DTEND;TZID=Asia/Seoul:20270105T203000
-LOCATION:성수동 / 서울숲 / 코엑스 별마당 도서관
-SUMMARY:Day 5 聖水洞＆馬鈴薯排骨湯 → 首爾林 KWANGYA → 三成洞手印牆 & COEX 星空圖書館
-DESCRIPTION:聖水洞早午餐／祖傳馬鈴薯排骨湯（出示無牛卡確認湯底）→ 首爾林 KWANGYA → 三成洞手印牆＆COEX 星空圖書館＆B1 無牛晚餐。
+DTSTART;TZID=Asia/Seoul:20270105T100000
+DTEND;TZID=Asia/Seoul:20270105T210000
+LOCATION:성수동 / 서울숲 / 롯데마트 제타플렉스 서울역점
+SUMMARY:Day 5 聖水洞 → 首爾林 KWANGYA → 首爾車站樂天超市 ZETTAPLEX
+DESCRIPTION:聖水洞＆Dior 概念店外觀 → 海鮮刀削麵＋煎餃 → 首爾林 KWANGYA → 首爾車站樂天超市 ZETTAPLEX（10:00–24:00，帶護照滿 ₩15,000 即時退稅）→ 搭 AREX 1 站（4 分）直回麻浦樂天。
 END:VEVENT
 BEGIN:VEVENT
 UID:seoul2027-day6-prep@yucc28.github.io
