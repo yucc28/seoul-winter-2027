@@ -35,8 +35,8 @@ DTSTAMP:20261130T080000Z
 DTSTART;TZID=Asia/Seoul:20270101T144000
 DTEND;TZID=Asia/Seoul:20270101T220000
 LOCATION:LOTTE CITY HOTEL MAPO, 서울 마포구 마포대로 109
-SUMMARY:Day 1 仁川 T2 (14:40 KE2022) → 麻浦樂天飯店 → 明洞(Hello Kitty/荒謬的生肉/NYU NYU) & 南山
-DESCRIPTION:14:40 抵仁川 T2 → 搭 AREX 普通車直達孔德站（2 號出口連通麻浦樂天飯店 Check-in）→ 明洞換錢、Hello Kitty Apple Cafe 明洞（10:00-22:00）、荒謬的生肉明洞店（純豬無牛）、對面 NYU NYU（09:00-22:45）、南山戶外夜景（展望台 1/1-3/31 整修閉館）。
+SUMMARY:Day 1 仁川 T2 (14:40 辦 SeS) → 麻浦樂天放行李 → 明洞先換錢（Hello Kitty/荒謬的生肉/NYU NYU）
+DESCRIPTION:14:40 抵仁川 T2 → 入境前先至 SeS 登記專用櫃檯辦快速通關＋同步入境 → AREX 普通車直達孔德站（麻浦樂天放行李）→ 立即去明洞優先換錢、Hello Kitty Apple Cafe、荒謬的生肉明洞店（純豬無牛）、對面 NYU NYU、南山戶外夜景（展望台 1/1-3/31 閉館）。
 END:VEVENT
 BEGIN:VEVENT
 UID:seoul2027-day2@yucc28.github.io
@@ -52,18 +52,18 @@ UID:seoul2027-day3@yucc28.github.io
 DTSTAMP:20261130T080000Z
 DTSTART;TZID=Asia/Seoul:20270103T084000
 DTEND;TZID=Asia/Seoul:20270103T213000
-LOCATION:부천 중원고등학교 / 더현대 서울 / 망원시장 / 홍대
-SUMMARY:Day 3 富川伯賢母校三校 → 汝矣島現代百貨 → 望遠市場 → 延南洞 & 弘大
-DESCRIPTION:08:40 孔德搭地鐵往富川拍中興小學(계남로 214)、中興中學(신흥로 245)、中原高中(도약로 111)校門外觀 → 11:00 汝矣島現代百貨 → 望遠市場小吃（無牛炸物／糖餅）→ 延南洞＆弘大逛街 → 豬腳小姐蒜味豬腳＋外帶橋村炸雞 1 站回麻浦樂天。
+LOCATION:부천 중원고등학교 / 청계천 / 망원시장 / 홍대
+SUMMARY:Day 3 富川伯賢母校三校 → 清溪川＆鐘閣午餐 → 望遠市場 → 延南洞 & 弘大
+DESCRIPTION:08:40 孔德搭地鐵往富川拍中興小學(계남로 214)、中興中學(신흥로 245)、中原高中(도약로 111)校門外觀 → 11:05 清溪川廣場＆廣通橋＋鐘閣無牛午餐（已取消汝矣島現代百貨）→ 望遠市場小吃 → 延南洞＆弘大 → 豬腳小姐＋外帶橋村炸雞 1 站回麻浦樂天。
 END:VEVENT
 BEGIN:VEVENT
 UID:seoul2027-day4@yucc28.github.io
 DTSTAMP:20261130T080000Z
 DTSTART;TZID=Asia/Seoul:20270104T100000
 DTEND;TZID=Asia/Seoul:20270104T210000
-LOCATION:한남동 / 코엑스 별마당 도서관 / 잠수교
-SUMMARY:Day 4 漢南洞 → 伯賢豆漿麵 → 奉恩寺＆COEX → INB100 → 潛水大橋 → 24H土豆湯
-DESCRIPTION:孔德站搭京義中央線直達漢南站 → 讀書堂公園 → 11:10 伯賢豆漿麵（한남콩콩，完全無牛）→ 奉恩寺＆三成洞手印牆＆COEX 星空圖書館 → 9 號線彥州站 INB100 外觀 → 潛水大橋日落（17:31，禁車可步行）→ 漢南洞土豆湯總店（出示無牛卡確認不含牛肉粉 다시다）。
+LOCATION:한남동 / 코엑스 / 고투몰 / 반포한강공원
+SUMMARY:Day 4 漢南洞 → 伯賢豆漿麵 → 奉恩寺＆COEX → INB100 → 高速巴士地下街＆盤浦公園 → 潛水大橋
+DESCRIPTION:孔德站搭京義中央線直達漢南站 → 讀書堂公園 → 11:10 伯賢豆漿麵（한남콩콩，完全無牛）→ 奉恩寺＆COEX 星空圖書館 → 彥州站 INB100 外觀 → 15:15 高速巴士地下街 GoTo Mall → 盤浦漢江公園＆潛水大橋日落（17:31）→ 漢南洞土豆湯總店。
 END:VEVENT
 BEGIN:VEVENT
 UID:seoul2027-day5@yucc28.github.io
@@ -81,7 +81,7 @@ DTSTART;TZID=Asia/Seoul:20270106T093000
 DTEND;TZID=Asia/Seoul:20270106T120000
 LOCATION:롯데시티호텔 마포 B1 롯데슈퍼
 SUMMARY:Day 6 飯店 B1 樂天超市採買 → 11:00 退房 → 12:00 前孔德站 AREX 直達仁川 T2
-DESCRIPTION:1/6 為第 1 個週三，飯店 B1 樂天超市（10:00–23:00）正常營業。於飯店塞好行李與逾 100ml 液體後，12:00 前從孔德站搭 AREX 普通車直達仁川 T2（若有逾 ₩75,000 退稅品須至仁川 T2 3F F/G 櫃檯旁海關查驗後再托運）。
+DESCRIPTION:1/6 為第 1 個週三，飯店 B1 樂天超市（10:00–23:00）正常營業。於飯店塞好行李與逾 100ml 液體後，12:00 前從孔德站搭 AREX 普通車直達仁川 T2（若有逾 ₩75,000 退稅品須先掛行李條再拖至 T2 3F F/G 櫃檯旁海關查驗後托運）。
 END:VEVENT
 BEGIN:VEVENT
 UID:seoul2027-day6-flight@yucc28.github.io
@@ -89,7 +89,7 @@ DTSTAMP:20261130T080000Z
 DTSTART;TZID=Asia/Seoul:20270106T131500
 DTEND;TZID=Asia/Seoul:20270106T191000
 LOCATION:인천국제공항 제2여객터미널 (ICN T2)
-SUMMARY:回程航班 KE2029（仁川 T2 16:20 → 桃園 T1 18:10）
-DESCRIPTION:建議 13:15 前抵仁川 T2 辦理退稅海關查驗（3F F/G 櫃檯旁）、托運、SMARTPASS 安檢，管制區 3F 250/253 登機門領退稅款。行動電源限每人 2 顆隨身禁止機上使用；嚴禁攜帶肉乾、香腸、含肉塊泡麵回台。
+SUMMARY:回程航班 KE2029（仁川 T2 16:20 → 桃園 T1 18:10 · SeS＋退稅）
+DESCRIPTION:建議 13:15 前抵仁川 T2：① 3F G 櫃檯對面退稅 KIOSK 掃描 → ② 逾 ₩75,000／逾 100ml 液體先掛行李條再至 F/G 旁海關查驗後托運 → ③ 過安檢（SMARTPASS）與證照查驗（SeS 自動通關）→ ④ 管制區 3F 250/253 登機門領退稅款。行動電源限每人 2 顆隨身禁止機上使用；嚴禁帶肉品回台。
 END:VEVENT
 END:VCALENDAR
