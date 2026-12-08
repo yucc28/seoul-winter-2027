@@ -52,9 +52,9 @@ UID:seoul2027-day3@yucc28.github.io
 DTSTAMP:20261130T080000Z
 DTSTART;TZID=Asia/Seoul:20270103T084000
 DTEND;TZID=Asia/Seoul:20270103T213000
-LOCATION:부천 중원고등학교 / 합정 메세나폴리스 / 망원시장 / 홍대
-SUMMARY:Day 3 富川伯賢母校三校 → 合井 Mecenatpolis 午餐 → 望遠市場 → 延南洞 & 弘大
-DESCRIPTION:全程集中首爾西邊不繞路。08:40 孔德往富川拍中興小學(계남로 214)、中興中學(신흥로 245)、中原高中(도약로 111)校門外觀 → 11:05 合井站 Mecenatpolis 吹暖氣吃無牛午餐 → 望遠市場小吃 → 延南洞＆弘大 → 豬腳小姐＋外帶橋村炸雞 1 站回麻浦樂天。
+LOCATION:부천 중원고등학교 / 부천중앙공원 / 합정 메세나폴리스 / 망원시장 / 홍대
+SUMMARY:Day 3 富川伯賢母校三校＆富川中央公園 → 合井 Mecenatpolis 午餐 → 望遠市場 → 延南洞 & 弘大
+DESCRIPTION:全程集中首爾西邊不繞路。08:40 孔德往富川拍中興小學(계남로 214)、中興中學(신흥로 245)、中原高中(도약로 111)校門外觀 → 步行 5 分進富川中央公園(소향로 162)散步拍照 → 11:15 合井站 Mecenatpolis 吹暖氣吃無牛午餐 → 望遠市場 → 延南洞＆弘大 → 豬腳小姐＋外帶橋村炸雞 1 站回麻浦樂天。
 END:VEVENT
 BEGIN:VEVENT
 UID:seoul2027-day4@yucc28.github.io
