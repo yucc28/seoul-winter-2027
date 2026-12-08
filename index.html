@@ -212,6 +212,19 @@
         </div>
       </div>
 
+      <!-- Global Plan Switcher -->
+      <div id="plan-mode-bar" class="bg-white rounded-2xl border border-[#E2E8F0] p-3.5 sm:p-4 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+        <div class="text-[13px]">
+          <span class="font-bold text-[#0F172A]">行程方案切換</span>
+          <span id="plan-mode-summary" class="text-[#475569] ml-1.5">目前：原版（Day 1–6）</span>
+        </div>
+        <div class="inline-flex flex-wrap rounded-xl bg-[#F5F6F8] p-1 border border-[#E2E8F0] gap-1" role="group" aria-label="全域行程方案切換">
+          <button data-planmode="original" aria-pressed="true" class="plan-mode-btn px-3 py-1.5 rounded-lg text-[13px] font-medium transition-colors duration-150 bg-[#B8332A] text-white">原版</button>
+          <button data-planmode="alt" aria-pressed="false" class="plan-mode-btn px-3 py-1.5 rounded-lg text-[13px] font-medium transition-colors duration-150 text-[#475569] hover:text-[#0F172A]">新方案</button>
+          <button data-planmode="custom" aria-pressed="false" class="plan-mode-btn px-3 py-1.5 rounded-lg text-[13px] font-medium transition-colors duration-150 text-[#475569] hover:text-[#0F172A]">自訂混搭</button>
+        </div>
+      </div>
+
       <!-- Day Selector Pills -->
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="day-selector"></div>
 
@@ -720,6 +733,7 @@
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
 
+  <script src="./data/plan-alt.js?v=20261208-1"></script>
   <script>
     const HOTEL_HOME = {
       name: "麻浦樂天城市飯店（孔德站）",
@@ -1564,7 +1578,90 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
+    // Plan mix state (seoul_2027_plan_mix)
+    const PLAN_MIX_KEY = "seoul_2027_plan_mix";
+    const DEFAULT_PLAN_MIX = { "1": "original", "2": "original", "3": "original", "4": "original", "5": "original", "6": "original" };
+    let planMix = { ...DEFAULT_PLAN_MIX };
+
+    try {
+      const savedMix = localStorage.getItem(PLAN_MIX_KEY);
+      if (savedMix) {
+        const parsed = JSON.parse(savedMix);
+        if (parsed && typeof parsed === "object") {
+          ["1", "2", "3", "4", "5", "6"].forEach(k => {
+            if (parsed[k] === "alt" || parsed[k] === "original") planMix[k] = parsed[k];
+          });
+        }
+      }
+    } catch (e) {}
+
+    function savePlanMix() {
+      try { localStorage.setItem(PLAN_MIX_KEY, JSON.stringify(planMix)); } catch (e) {}
+    }
+
+    function getDayPlanSource(dayNum) {
+      return planMix[String(dayNum)] === "alt" ? "alt" : "original";
+    }
+
+    function getGlobalPlanMode() {
+      const vals = ["1", "2", "3", "4", "5", "6"].map(k => getDayPlanSource(k));
+      if (vals.every(v => v === "original")) return "original";
+      if (vals.every(v => v === "alt")) return "alt";
+      return "custom";
+    }
+
+    function getSpotCoords(id) {
+      return (window.ALT_SPOT_COORDS && window.ALT_SPOT_COORDS[id]) || SPOT_COORDS[id];
+    }
+
+    function renderPlanModeBar() {
+      const mode = getGlobalPlanMode();
+      document.querySelectorAll(".plan-mode-btn").forEach(btn => {
+        const active = btn.dataset.planmode === mode;
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        btn.classList.toggle("bg-[#B8332A]", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("text-[#475569]", !active);
+        btn.classList.toggle("hover:text-[#0F172A]", !active);
+      });
+      const sum = document.getElementById("plan-mode-summary");
+      if (sum) {
+        if (mode === "original") {
+          sum.textContent = "目前：全部原版（Day 1–6）";
+        } else if (mode === "alt") {
+          sum.textContent = "目前：全部新方案（Day 1–6）";
+        } else {
+          const altDays = ["1", "2", "3", "4", "5", "6"].filter(k => getDayPlanSource(k) === "alt").map(k => "D" + k);
+          sum.textContent = `目前：自訂混搭（新方案：${altDays.join("、")}）`;
+        }
+      }
+    }
+
+    function applyGlobalPlanMode(mode) {
+      if (mode === "original" || mode === "alt") {
+        ["1", "2", "3", "4", "5", "6"].forEach(k => { planMix[k] = mode; });
+        savePlanMix();
+        renderPlanModeBar();
+        renderDayPlan();
+        renderA4Sheet();
+        renderPrintDuplexSheet();
+        renderBudget();
+        showToast(mode === "original" ? "已切換為：全 6 天原版行程" : "已切換為：全 6 天新方案行程");
+      } else {
+        renderPlanModeBar();
+        showToast("請於下方每日卡片獨立切換「原版 / 新方案」即可自訂混搭");
+      }
+    }
+
+    document.querySelectorAll(".plan-mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyGlobalPlanMode(btn.dataset.planmode));
+    });
+
     function getDayObj(d) {
+      if (getDayPlanSource(d.day) === "alt" && Array.isArray(window.ALT_DAYS_DATA)) {
+        const altDay = window.ALT_DAYS_DATA.find(x => x.day === d.day);
+        if (altDay) return altDay;
+      }
       if (d.day === 2 && state.day2Mode === "relaxed") return { ...d, ...DAY2_RELAXED_DATA };
       if (d.day === 3 && state.day3Mode === "facial") return { ...d, ...DAY3_FACIAL_DATA };
       return d;
@@ -1741,7 +1838,7 @@
       }
 
       itemsToPlot.forEach((item, idx) => {
-        const coords = SPOT_COORDS[item.id];
+        const coords = getSpotCoords(item.id);
         if (!coords) return;
         routeCoords.push(coords);
         bounds.push(coords);
@@ -1790,7 +1887,7 @@
         } else {
           // shortcut: OSRM 公共伺服器以道路路徑估算視覺軌跡（實際搭地鐵／公車請點各站 NAVER Map），限流或離線時自動保留虛線
           const fallbackLine = L.polyline(routeCoords, { color: "#B8332A", weight: 3, dashArray: "6, 6", opacity: 0.55 }).addTo(mapLayerGroup);
-          const cacheKey = `${currentDayObj.day}-${state.day2Mode}-${state.day3Mode}-${routeCoords.map(c => c.join(",")).join("|")}`;
+          const cacheKey = `${currentDayObj.day}-${getDayPlanSource(currentDayObj.day)}-${state.day2Mode}-${state.day3Mode}-${routeCoords.map(c => c.join(",")).join("|")}`;
           const seq = ++routeReqSeq;
 
           const drawRealRoute = (data) => {
@@ -1869,12 +1966,14 @@
     // Render Day Plan
     function renderDayPlan() {
       if (state.activeDay > DAYS_DATA.length) state.activeDay = 1;
+      renderPlanModeBar();
 
       const selector = document.getElementById("day-selector");
       selector.innerHTML = DAYS_DATA.map(d => {
         const active = d.day === state.activeDay;
         const itemsForCount = getDayObj(d).items;
         const doneCount = itemsForCount.filter(i => state.doneSpots[i.id]).length;
+        const src = getDayPlanSource(d.day);
         return `
           <button data-day="${d.day}" class="day-pill shrink-0 px-3.5 py-2 rounded-xl border text-left transition-colors duration-150 tabular-nums ${
             active
@@ -1882,7 +1981,10 @@
               : "bg-white text-[#0F172A] border-[#E2E8F0] hover:bg-[#EEF1F4]"
           }">
             <div class="text-[13px] font-medium ${active ? "text-slate-300" : "text-[#475569]"}">Day 0${d.day} · ${d.date}</div>
-            <div class="text-[13px] font-semibold mt-0.5">${doneCount}/${itemsForCount.length} 完成</div>
+            <div class="text-[13px] font-semibold mt-0.5 flex items-center justify-between gap-2">
+              <span>${doneCount}/${itemsForCount.length} 完成</span>
+              <span class="text-[11px] font-medium ${src === "alt" ? (active ? "text-[#FCA5A5]" : "text-[#B8332A]") : (active ? "text-slate-400" : "text-[#64748B]")}">${src === "alt" ? "新方案" : "原版"}</span>
+            </div>
           </button>
         `;
       }).join("");
@@ -1896,11 +1998,19 @@
       });
 
       const baseDay = DAYS_DATA.find(d => d.day === state.activeDay) || DAYS_DATA[0];
+      const daySource = getDayPlanSource(baseDay.day);
       const current = getDayObj(baseDay);
 
       const summary = document.getElementById("day-summary-card");
       summary.innerHTML = `
-        ${baseDay.day === 2 ? `
+        <div class="mb-4 pb-3.5 border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[13px] font-semibold text-[#475569]">Day 0${baseDay.day} 採用方案</span>
+          <div class="inline-flex rounded-xl bg-[#F5F6F8] p-1 border border-[#E2E8F0]" role="group" aria-label="Day 0${baseDay.day} 方案切換">
+            <button data-daysrc="original" aria-pressed="${daySource === "original"}" class="day-src-btn px-3 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 ${daySource === "original" ? "bg-[#0F172A] text-white" : "text-[#475569] hover:text-[#0F172A]"}">原版</button>
+            <button data-daysrc="alt" aria-pressed="${daySource === "alt"}" class="day-src-btn px-3 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 ${daySource === "alt" ? "bg-[#B8332A] text-white" : "text-[#475569] hover:text-[#0F172A]"}">新方案</button>
+          </div>
+        </div>
+        ${daySource === "original" && baseDay.day === 2 ? `
           <div class="mb-4 pb-3.5 border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2">
             <span class="text-[13px] font-semibold text-[#475569]">Day 02 路線模式</span>
             <div class="inline-flex rounded-xl bg-[#F5F6F8] p-1 border border-[#E2E8F0]">
@@ -1909,7 +2019,7 @@
             </div>
           </div>
         ` : ""}
-        ${baseDay.day === 3 ? `
+        ${daySource === "original" && baseDay.day === 3 ? `
           <div class="mb-4 pb-3.5 border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2">
             <span class="text-[13px] font-semibold text-[#475569]">Day 03 下午模式</span>
             <div class="inline-flex rounded-xl bg-[#F5F6F8] p-1 border border-[#E2E8F0]">
@@ -1947,6 +2057,17 @@
         ` : ""}
       `;
 
+      summary.querySelectorAll(".day-src-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          planMix[String(baseDay.day)] = btn.dataset.daysrc;
+          savePlanMix();
+          renderDayPlan();
+          renderA4Sheet();
+          renderPrintDuplexSheet();
+          renderBudget();
+        });
+      });
+
       summary.querySelectorAll(".d2-mode-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           state.day2Mode = btn.dataset.d2mode;
@@ -1964,6 +2085,28 @@
       });
 
       const list = document.getElementById("day-items-list");
+      const backupsHtml = Array.isArray(current.backups) && current.backups.length ? `
+        <details id="day-backups-details" class="bg-white rounded-2xl border border-[#E2E8F0] p-4 sm:p-5 shadow-sm">
+          <summary class="cursor-pointer select-none font-bold text-sm sm:text-base text-[#0F172A] flex items-center justify-between gap-2">
+            <span class="flex items-center gap-2">
+              <i data-lucide="layers" class="w-4 h-4 text-[#245C4B]"></i>
+              <span>同區順路備案（${current.backups.length} 處 · 點擊展開）</span>
+            </span>
+            <span class="text-[13px] font-medium text-[#475569]">Enter / 點擊展開或收合</span>
+          </summary>
+          <div class="mt-3.5 pt-3.5 border-t border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${current.backups.map(b => `
+              <div class="rounded-xl bg-[#F5F6F8] border border-[#E2E8F0] p-3 space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-bold text-[#0F172A]">${b.name}</span>
+                  ${b.riskTag ? `<span class="shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#FFF0EC] text-[#B8332A] border border-[#F0D5CE]">${b.riskTag}</span>` : ""}
+                </div>
+                <p class="text-[13px] text-[#475569] leading-relaxed">${b.note}</p>
+              </div>
+            `).join("")}
+          </div>
+        </details>
+      ` : "";
       list.innerHTML = current.items.map(item => {
         const isDone = !!state.doneSpots[item.id];
         return `
@@ -2029,7 +2172,7 @@
             ` : ""}
           </div>
         `;
-      }).join("");
+      }).join("") + backupsHtml;
 
       list.querySelectorAll(".copy-btn").forEach(b => {
         b.addEventListener("click", () => copyText(b.dataset.copy, b.dataset.label));
@@ -2045,7 +2188,7 @@
       list.querySelectorAll(".locate-btn").forEach(b => {
         b.addEventListener("click", () => {
           const id = b.dataset.locate;
-          const coords = SPOT_COORDS[id];
+          const coords = getSpotCoords(id);
           if (coords && mapInstance) {
             document.getElementById("seoul-map").scrollIntoView({ behavior: "smooth", block: "center" });
             mapInstance.setView(coords, 15, { animate: true });
@@ -2170,7 +2313,8 @@
       let totalEst = 0;
       let totalAct = 0;
 
-      tbody.innerHTML = DAYS_DATA.map(d => {
+      tbody.innerHTML = DAYS_DATA.map(base => {
+        const d = getDayObj(base);
         totalEst += d.budgetKrw;
         const actVal = state.actualSpend[d.day] !== undefined && state.actualSpend[d.day] !== "" ? Number(state.actualSpend[d.day]) : 0;
         totalAct += actVal;
@@ -2682,6 +2826,7 @@
 
     // Init
     setTab(state.activeTab || "day-plan");
+    renderPlanModeBar();
     renderDayPlan();
     renderNoBeef();
     renderFoodAreaBar();
