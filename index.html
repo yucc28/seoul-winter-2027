@@ -668,7 +668,11 @@
           <p class="text-[13px] text-[#475569] mt-0.5">點擊列印會輸出嚴格鎖定 2 頁的 A4 橫式雙面版（正面 P1 行程＋無牛卡／背面 P2 換匯行李電寶盲點＋空白手寫欄）。</p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <div class="inline-flex rounded-xl bg-[#F5F6F8] p-1 border border-[#E2E8F0]">
+          <div class="inline-flex rounded-xl bg-[#F5F6F8] p-1 border border-[#E2E8F0]" role="group" aria-label="A4 總覽方案切換">
+            <button data-a4plan="original" aria-pressed="true" class="a4-plan-btn px-2.5 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 bg-[#B8332A] text-white">原版</button>
+            <button data-a4plan="alt" aria-pressed="false" class="a4-plan-btn px-2.5 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 text-[#475569]">方案 2</button>
+          </div>
+          <div id="a4-d2-group" class="inline-flex rounded-xl bg-[#F5F6F8] p-1 border border-[#E2E8F0]">
             <button data-a4d2="relaxed" class="a4-d2-btn px-2.5 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 bg-[#B8332A] text-white">D2 從容版</button>
             <button data-a4d2="palace" class="a4-d2-btn px-2.5 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 text-[#475569]">D2 五宮版</button>
           </div>
@@ -682,7 +686,7 @@
       <article id="a4-printable-sheet" class="max-w-[210mm] mx-auto bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-5 sm:p-7 text-[#0F172A]">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2.5 border-b-2 border-[#0F172A]">
           <div>
-            <h2 class="text-lg font-bold tracking-[-0.02em] text-[#0F172A]">首爾冬季 6 天 5 夜 · 隨行一頁總覽</h2>
+            <h2 class="text-lg font-bold tracking-[-0.02em] text-[#0F172A]">首爾冬季 6 天 5 夜 · 隨行一頁總覽<span id="a4-plan-badge" class="text-sm font-semibold text-[#B8332A] ml-1.5">（原版）</span></h2>
             <p class="text-[11px] text-[#475569] mt-0.5 tabular-nums">2027.01.01 (五) – 01.06 (三) · 麻浦樂天城市飯店（孔德站 2 號出口｜마포구 마포대로 109）</p>
           </div>
           <div class="text-[11px] text-[#334155] sm:text-right tabular-nums leading-snug">
@@ -2525,6 +2529,7 @@
     function renderPrintDuplexSheet() {
       const sheet = document.getElementById("print-duplex-sheet");
       if (!sheet) return;
+      const isAlt = getDayPlanSource() === "alt" && Array.isArray(window.ALT_DAYS_DATA);
       const isRelaxed = state.day2Mode === "relaxed";
       const isFacial = state.day3Mode === "facial";
       const d2Core = isRelaxed
@@ -2537,7 +2542,33 @@
         ? "09:20 富川三校(中興小學/中學/中原高中) → 10:15 富川中央公園 → 11:15 合井 Mecenatpolis 午餐 → 望遠市場 → 16:00 弘大做臉／皮膚管理"
         : "09:20 富川三校(中興小學/中學/中原高中) → 10:15 富川中央公園 → 11:15 合井 Mecenatpolis 午餐 → 望遠市場 → 延南洞＆弘大";
 
-      const rows = [
+      const rows = isAlt ? window.ALT_DAYS_DATA.map(d => {
+        const shortTemp = d.temp.replace("首爾 ", "").replace("京畿道富川 ", "");
+        const core = d.items.map(it => {
+          const shortName = it.name.replace(/（[^）]*）/g, "").replace(/^晚餐：|^午餐：/, "");
+          const seg = it.segmentBadge ? `(${it.segmentBadge.replace("約 ", "")})` : "";
+          return `${shortName}${seg}`;
+        }).join(" → ");
+        const meal = d.meals
+          ? `午：${d.meals.lunch}／晚：${d.meals.dinner}`
+          : "";
+        const lastItem = d.items[d.items.length - 1];
+        const ret = lastItem && lastItem.returnHotel
+          ? lastItem.returnHotel.split("；")[0].replace("首選：", "")
+          : "";
+        const transit = ret ? `${d.transit}；回程：${ret}` : d.transit;
+        const backupNames = Array.isArray(d.backups) && d.backups.length
+          ? `備案：${d.backups.slice(0, 3).map(b => b.name.replace(/（[^）]*）/g, "")).join("、")}`
+          : "";
+        const alert = [d.alerts && d.alerts[0], backupNames].filter(Boolean).join(" ｜ ");
+        return {
+          day: `D${d.day} ${d.date}<br>${shortTemp}<br><span style="color:#B8332A">[方案2]</span>`,
+          core,
+          meal,
+          transit,
+          alert
+        };
+      }) : [
         {
           day: "D1 1/1(五)<br>-5~2°C",
           core: "14:40 ICN T2 入境前先辦 SeS → 17:00 麻浦樂天放行李 → 17:30 明洞先換錢/Hello Kitty → 荒謬的生肉 → NYU NYU → 南山夜景",
@@ -2588,7 +2619,7 @@
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #B8332A;padding-bottom:4px;margin-bottom:5px;">
               <div>
-                <div style="font-size:13px;font-weight:800;color:#0F172A;">首爾冬季 6 天 5 夜執行總表（A4 雙面總覽 · 正面 P1/2）</div>
+                <div style="font-size:13px;font-weight:800;color:#0F172A;">首爾冬季 6 天 5 夜執行總表${isAlt ? "【方案 2：孔德放射狀順路版】" : "【原版】"}（A4 雙面總覽 · 正面 P1/2）</div>
                 <div style="font-size:9px;color:#475569;">2027.01.01(五)–01.06(三) ｜ 住宿：LOTTE CITY HOTEL MAPO（마포구 마포대로 109，孔德站 2 號出口連通）</div>
               </div>
               <div style="text-align:right;font-size:9px;font-variant-numeric:tabular-nums;">
@@ -2729,6 +2760,21 @@
       const container = document.getElementById("a4-days-body");
       if (!container) return;
 
+      const mode = getDayPlanSource();
+      document.querySelectorAll(".a4-plan-btn").forEach(btn => {
+        const active = btn.dataset.a4plan === mode;
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        btn.classList.toggle("bg-[#B8332A]", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("text-[#475569]", !active);
+      });
+
+      const d2Group = document.getElementById("a4-d2-group");
+      if (d2Group) d2Group.classList.toggle("hidden", mode === "alt");
+
+      const badge = document.getElementById("a4-plan-badge");
+      if (badge) badge.textContent = mode === "alt" ? "（方案 2：孔德放射狀順路版）" : "（原版）";
+
       document.querySelectorAll(".a4-d2-btn").forEach(btn => {
         const active = btn.dataset.a4d2 === state.day2Mode;
         btn.classList.toggle("bg-[#B8332A]", active);
@@ -2738,31 +2784,42 @@
 
       container.innerHTML = DAYS_DATA.map(base => {
         const d = getDayObj(base);
-        const stops = d.items.map(i => i.name.replace(/（[^）]*）/g, "")).join(" → ");
+        const stops = d.items.map(i => {
+          const clean = i.name.replace(/（[^）]*）/g, "");
+          return i.segmentBadge ? `${clean}（${i.segmentBadge}）` : clean;
+        }).join(" → ");
         const lastItem = d.items[d.items.length - 1];
         const returnText = lastItem && lastItem.returnHotel
           ? lastItem.returnHotel.split("；")[0].replace("首選：", "")
-          : (d.day === 6 ? "12:00 前孔德站 AREX 直達仁川 T2（約 63 分）" : d.transit);
+          : (d.day === 6 ? "12:15–12:30 孔德站 AREX 直達仁川 T2（約 60–65 分）" : d.transit);
         const mealLine = d.meals
           ? `早：${d.meals.breakfast} ｜ 午：${d.meals.lunch} ｜ 點：${d.meals.snack} ｜ 晚：${d.meals.dinner}`
+          : "";
+        const backupLine = Array.isArray(d.backups) && d.backups.length
+          ? `<div><strong class="text-[#475569]">同區備案：</strong><span class="text-[#64748B]">${d.backups.map(b => b.name).join("、")}</span></div>`
           : "";
 
         return `
           <div class="py-2 grid grid-cols-1 sm:grid-cols-12 gap-x-3 gap-y-0.5 text-[11px] leading-snug">
             <div class="sm:col-span-3">
               <div class="font-bold text-[#0F172A] tabular-nums">Day 0${d.day} · ${d.date}</div>
-              <div class="text-[#B8332A] font-semibold tabular-nums">預估 ₩${d.budgetKrw.toLocaleString()}/人 · ${d.temp.replace("首爾 ", "")}</div>
+              <div class="text-[#B8332A] font-semibold tabular-nums">預估 ₩${d.budgetKrw.toLocaleString()}/人 · ${d.temp.replace("首爾 ", "").replace("京畿道富川 ", "")}</div>
               <div class="text-[#475569] mt-0.5">${d.transit}</div>
             </div>
             <div class="sm:col-span-9 space-y-0.5">
               <div><strong class="text-[#0F172A]">路線：</strong><span class="text-[#1E293B]">${stops}</span></div>
               <div><strong class="text-[#0F172A]">餐食：</strong><span class="text-[#475569]">${mealLine}</span></div>
               <div><strong class="text-[#245C4B]">回飯店／收尾：</strong><span class="text-[#1E3A2F]">${returnText}</span></div>
+              ${backupLine}
             </div>
           </div>
         `;
       }).join("");
     }
+
+    document.querySelectorAll(".a4-plan-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyGlobalPlanMode(btn.dataset.a4plan));
+    });
 
     document.querySelectorAll(".a4-d2-btn").forEach(btn => {
       btn.addEventListener("click", () => {
