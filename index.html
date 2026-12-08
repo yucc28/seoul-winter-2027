@@ -219,9 +219,8 @@
           <span id="plan-mode-summary" class="text-[#475569] ml-1.5">目前：原版（Day 1–6）</span>
         </div>
         <div class="inline-flex flex-wrap rounded-xl bg-[#F5F6F8] p-1 border border-[#E2E8F0] gap-1" role="group" aria-label="全域行程方案切換">
-          <button data-planmode="original" aria-pressed="true" class="plan-mode-btn px-3 py-1.5 rounded-lg text-[13px] font-medium transition-colors duration-150 bg-[#B8332A] text-white">原版</button>
-          <button data-planmode="alt" aria-pressed="false" class="plan-mode-btn px-3 py-1.5 rounded-lg text-[13px] font-medium transition-colors duration-150 text-[#475569] hover:text-[#0F172A]">新方案</button>
-          <button data-planmode="custom" aria-pressed="false" class="plan-mode-btn px-3 py-1.5 rounded-lg text-[13px] font-medium transition-colors duration-150 text-[#475569] hover:text-[#0F172A]">自訂混搭</button>
+          <button data-planmode="original" aria-pressed="true" class="plan-mode-btn px-3.5 py-1.5 rounded-lg text-[13px] font-medium transition-colors duration-150 bg-[#B8332A] text-white">原版</button>
+          <button data-planmode="alt" aria-pressed="false" class="plan-mode-btn px-3.5 py-1.5 rounded-lg text-[13px] font-medium transition-colors duration-150 text-[#475569] hover:text-[#0F172A]">方案 2</button>
         </div>
       </div>
 
@@ -733,7 +732,7 @@
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
 
-  <script src="./data/plan-alt.js?v=20261208-1"></script>
+  <script src="./data/plan-alt.js?v=20261208-2"></script>
   <script>
     const HOTEL_HOME = {
       name: "麻浦樂天城市飯店（孔德站）",
@@ -1578,36 +1577,27 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
-    // Plan mix state (seoul_2027_plan_mix)
+    // Global 2-mode plan state (seoul_2027_plan_mix: 'original' | 'alt')
     const PLAN_MIX_KEY = "seoul_2027_plan_mix";
-    const DEFAULT_PLAN_MIX = { "1": "original", "2": "original", "3": "original", "4": "original", "5": "original", "6": "original" };
-    let planMix = { ...DEFAULT_PLAN_MIX };
+    let activePlan = "original";
 
     try {
-      const savedMix = localStorage.getItem(PLAN_MIX_KEY);
-      if (savedMix) {
-        const parsed = JSON.parse(savedMix);
-        if (parsed && typeof parsed === "object") {
-          ["1", "2", "3", "4", "5", "6"].forEach(k => {
-            if (parsed[k] === "alt" || parsed[k] === "original") planMix[k] = parsed[k];
-          });
-        }
+      const savedPlan = localStorage.getItem(PLAN_MIX_KEY);
+      if (savedPlan === "alt" || savedPlan === "original") {
+        activePlan = savedPlan;
+      } else if (savedPlan !== null) {
+        // 相容清理舊版混搭物件格式，降級回預設原版
+        activePlan = "original";
+        localStorage.setItem(PLAN_MIX_KEY, activePlan);
       }
     } catch (e) {}
 
     function savePlanMix() {
-      try { localStorage.setItem(PLAN_MIX_KEY, JSON.stringify(planMix)); } catch (e) {}
+      try { localStorage.setItem(PLAN_MIX_KEY, activePlan); } catch (e) {}
     }
 
-    function getDayPlanSource(dayNum) {
-      return planMix[String(dayNum)] === "alt" ? "alt" : "original";
-    }
-
-    function getGlobalPlanMode() {
-      const vals = ["1", "2", "3", "4", "5", "6"].map(k => getDayPlanSource(k));
-      if (vals.every(v => v === "original")) return "original";
-      if (vals.every(v => v === "alt")) return "alt";
-      return "custom";
+    function getDayPlanSource() {
+      return activePlan === "alt" ? "alt" : "original";
     }
 
     function getSpotCoords(id) {
@@ -1615,7 +1605,7 @@
     }
 
     function renderPlanModeBar() {
-      const mode = getGlobalPlanMode();
+      const mode = getDayPlanSource();
       document.querySelectorAll(".plan-mode-btn").forEach(btn => {
         const active = btn.dataset.planmode === mode;
         btn.setAttribute("aria-pressed", active ? "true" : "false");
@@ -1626,31 +1616,21 @@
       });
       const sum = document.getElementById("plan-mode-summary");
       if (sum) {
-        if (mode === "original") {
-          sum.textContent = "目前：全部原版（Day 1–6）";
-        } else if (mode === "alt") {
-          sum.textContent = "目前：全部新方案（Day 1–6）";
-        } else {
-          const altDays = ["1", "2", "3", "4", "5", "6"].filter(k => getDayPlanSource(k) === "alt").map(k => "D" + k);
-          sum.textContent = `目前：自訂混搭（新方案：${altDays.join("、")}）`;
-        }
+        sum.textContent = mode === "alt"
+          ? "目前：方案 2（孔德放射狀順路 6 天）"
+          : "目前：原版（Day 1–6）";
       }
     }
 
     function applyGlobalPlanMode(mode) {
-      if (mode === "original" || mode === "alt") {
-        ["1", "2", "3", "4", "5", "6"].forEach(k => { planMix[k] = mode; });
-        savePlanMix();
-        renderPlanModeBar();
-        renderDayPlan();
-        renderA4Sheet();
-        renderPrintDuplexSheet();
-        renderBudget();
-        showToast(mode === "original" ? "已切換為：全 6 天原版行程" : "已切換為：全 6 天新方案行程");
-      } else {
-        renderPlanModeBar();
-        showToast("請於下方每日卡片獨立切換「原版 / 新方案」即可自訂混搭");
-      }
+      activePlan = mode === "alt" ? "alt" : "original";
+      savePlanMix();
+      renderPlanModeBar();
+      renderDayPlan();
+      renderA4Sheet();
+      renderPrintDuplexSheet();
+      renderBudget();
+      showToast(activePlan === "alt" ? "已切換為：方案 2（孔德放射狀順路 6 天）" : "已切換為：原版行程（Day 1–6）");
     }
 
     document.querySelectorAll(".plan-mode-btn").forEach(btn => {
@@ -1658,7 +1638,7 @@
     });
 
     function getDayObj(d) {
-      if (getDayPlanSource(d.day) === "alt" && Array.isArray(window.ALT_DAYS_DATA)) {
+      if (getDayPlanSource() === "alt" && Array.isArray(window.ALT_DAYS_DATA)) {
         const altDay = window.ALT_DAYS_DATA.find(x => x.day === d.day);
         if (altDay) return altDay;
       }
@@ -1973,7 +1953,6 @@
         const active = d.day === state.activeDay;
         const itemsForCount = getDayObj(d).items;
         const doneCount = itemsForCount.filter(i => state.doneSpots[i.id]).length;
-        const src = getDayPlanSource(d.day);
         return `
           <button data-day="${d.day}" class="day-pill shrink-0 px-3.5 py-2 rounded-xl border text-left transition-colors duration-150 tabular-nums ${
             active
@@ -1981,10 +1960,7 @@
               : "bg-white text-[#0F172A] border-[#E2E8F0] hover:bg-[#EEF1F4]"
           }">
             <div class="text-[13px] font-medium ${active ? "text-slate-300" : "text-[#475569]"}">Day 0${d.day} · ${d.date}</div>
-            <div class="text-[13px] font-semibold mt-0.5 flex items-center justify-between gap-2">
-              <span>${doneCount}/${itemsForCount.length} 完成</span>
-              <span class="text-[11px] font-medium ${src === "alt" ? (active ? "text-[#FCA5A5]" : "text-[#B8332A]") : (active ? "text-slate-400" : "text-[#64748B]")}">${src === "alt" ? "新方案" : "原版"}</span>
-            </div>
+            <div class="text-[13px] font-semibold mt-0.5">${doneCount}/${itemsForCount.length} 完成</div>
           </button>
         `;
       }).join("");
@@ -1998,18 +1974,11 @@
       });
 
       const baseDay = DAYS_DATA.find(d => d.day === state.activeDay) || DAYS_DATA[0];
-      const daySource = getDayPlanSource(baseDay.day);
+      const daySource = getDayPlanSource();
       const current = getDayObj(baseDay);
 
       const summary = document.getElementById("day-summary-card");
       summary.innerHTML = `
-        <div class="mb-4 pb-3.5 border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2">
-          <span class="text-[13px] font-semibold text-[#475569]">Day 0${baseDay.day} 採用方案</span>
-          <div class="inline-flex rounded-xl bg-[#F5F6F8] p-1 border border-[#E2E8F0]" role="group" aria-label="Day 0${baseDay.day} 方案切換">
-            <button data-daysrc="original" aria-pressed="${daySource === "original"}" class="day-src-btn px-3 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 ${daySource === "original" ? "bg-[#0F172A] text-white" : "text-[#475569] hover:text-[#0F172A]"}">原版</button>
-            <button data-daysrc="alt" aria-pressed="${daySource === "alt"}" class="day-src-btn px-3 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 ${daySource === "alt" ? "bg-[#B8332A] text-white" : "text-[#475569] hover:text-[#0F172A]"}">新方案</button>
-          </div>
-        </div>
         ${daySource === "original" && baseDay.day === 2 ? `
           <div class="mb-4 pb-3.5 border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2">
             <span class="text-[13px] font-semibold text-[#475569]">Day 02 路線模式</span>
@@ -2057,17 +2026,6 @@
         ` : ""}
       `;
 
-      summary.querySelectorAll(".day-src-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          planMix[String(baseDay.day)] = btn.dataset.daysrc;
-          savePlanMix();
-          renderDayPlan();
-          renderA4Sheet();
-          renderPrintDuplexSheet();
-          renderBudget();
-        });
-      });
-
       summary.querySelectorAll(".d2-mode-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           state.day2Mode = btn.dataset.d2mode;
@@ -2114,6 +2072,7 @@
             <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
               <div class="space-y-1.5 flex-1">
                 <h3 class="text-base font-bold text-[#0F172A] ${isDone ? "line-through text-slate-400" : ""}">${item.name}</h3>
+                ${item.segmentBadge ? `<div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#EEF4FA] border border-[#CBD5E1] text-[12px] font-semibold text-[#1E3A5F] tabular-nums"><i data-lucide="footprints" class="w-3.5 h-3.5 text-[#2563EB] shrink-0"></i><span>${item.segmentBadge}</span></div>` : ""}
                 <div class="text-[13px] text-[#475569] flex flex-wrap gap-x-3 gap-y-1 tabular-nums">
                   <span>📍 ${item.address}</span>
                   <span>🕒 ${item.hours}</span>
