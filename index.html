@@ -1379,6 +1379,43 @@
       ]
     };
 
+    const DAY3_FACIAL_DATA = {
+      title: "富川伯賢母校三校＆富川中央公園 → 合井 Mecenatpolis 午餐 → 望遠市場 → 弘大做臉／皮膚管理",
+      transit: "5/1/7 號線 → 2 號線合井 → 6 號線望遠 → 弘大做臉 → AREX 回孔德 (3分)",
+      highlight: "Day 3 做臉版（保留原計劃可隨時切回）：上午一樣走富川三校＋富川中央公園＋合井午餐＋望遠市場，16:00 改去弘大做臉／皮膚管理（1.5–2 小時），18:30 做完直接去吃豬腳小姐＋外帶橋村炸雞 3 分鐘回孔德！",
+      meals: {
+        breakfast: "孔德站超商鮪魚飯捲（참치마요）／優格 ＋ 熱咖啡",
+        lunch: "合井 Mecenatpolis／望遠洞：純豬肉湯飯、海鮮刀削麵或 Mom's Touch 雞腿堡",
+        snack: "望遠市場（炸辣椒鑲豬肉、雞丁、糖餅）＋ 弘大 MEGA coffee（純飲品）",
+        dinner: "弘大 豬腳小姐（蒜味豬腳）＋ 宵夜外帶 橋村炸雞（蜂蜜／辣味半半）"
+      },
+      alerts: [
+        "1/3 為週日，富川三校僅能於校門外拍照；弘大做臉／皮膚管理務必出發前先確認「週日有營業」並完成預約。",
+        "做完臉後請戴口罩、加強保濕防 -5°C 冷風，再步行去吃豬腳小姐（避開過辣過燙刺激，可安心吃蒜味豬腳＋橋村蜂蜜炸雞）。"
+      ],
+      items: [
+        DAYS_DATA[2].items[0],
+        DAYS_DATA[2].items[1],
+        DAYS_DATA[2].items[2],
+        DAYS_DATA[2].items[3],
+        {
+          id: "d3f-3",
+          name: "弘大 做臉／皮膚管理體驗（홍대 피부관리）",
+          koCopy: "홍대입구역 피부관리",
+          address: "弘大入口站 8、9 號出口周邊（依實際預約店家）",
+          transitNote: "望遠市場搭 6 號線至合井站轉 2 號線 1 站至「弘大入口站」（約 12 分）",
+          transitBackup: "若不想轉地鐵，從望遠市場搭社區公車 마포09 / 마포16 約 10 分直達弘大。",
+          tags: ["可選"],
+          hours: "建議 16:00–18:00（約 1.5–2 小時，需事先確認週日營業並預約）",
+          cost: "依療程約 ₩80,000–150,000／人（單筆滿 ₩15,000 帶護照可退稅）",
+          desc: "將原延南洞＆弘大逛街時段調整為韓式溫和潔面、保濕水光管理或肩頸舒壓護膚；結束後戴口罩直接步行 5 分鐘去吃豬腳小姐晚餐，完全不走回頭路。",
+          photoTip: "",
+          foodTip: "做臉後推薦溫和不刺激無牛餐食：弘大「豬腳小姐」原味／蒜味豬腳、「橋村炸雞」蜂蜜口味（外帶回麻浦樂天）。"
+        },
+        DAYS_DATA[2].items[5]
+      ]
+    };
+
     const KOREAN_CARDS = [
       {
         id: "kc-1",
@@ -1509,6 +1546,7 @@
       activeTab: "day-plan",
       activeDay: 1,
       day2Mode: "relaxed",
+      day3Mode: "standard",
       mapShowAll: false,
       routeMode: "road",
       doneSpots: {},
@@ -1524,6 +1562,12 @@
 
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function getDayObj(d) {
+      if (d.day === 2 && state.day2Mode === "relaxed") return { ...d, ...DAY2_RELAXED_DATA };
+      if (d.day === 3 && state.day3Mode === "facial") return { ...d, ...DAY3_FACIAL_DATA };
+      return d;
     }
 
     function showToast(msg) {
@@ -1574,7 +1618,7 @@
 
     document.getElementById("export-kml-btn").addEventListener("click", () => {
       const folders = DAYS_DATA.map(d => {
-        const dayObj = (d.day === 2 && state.day2Mode === "relaxed") ? { ...d, ...DAY2_RELAXED_DATA } : d;
+        const dayObj = getDayObj(d);
         const placemarks = dayObj.items
           .filter(it => SPOT_COORDS[it.id])
           .map(it => {
@@ -1627,6 +1671,7 @@
       "d3-1": [37.5494, 126.9138], // 合井 Mecenatpolis（望遠洞周邊）
       "d3-2": [37.5561, 126.9100], // 望遠市場
       "d3-3": [37.5595, 126.9245], // 延南洞 & 弘大
+      "d3f-3": [37.5568, 126.9242], // 弘大做臉／皮膚管理
       "d3-4": [37.5558, 126.9225], // 弘大豬腳小姐 & 橋村
       "d4-1": [37.5291, 127.0081], // 漢南站/讀書堂兒童公園
       "d4-2": [37.5305, 127.0075], // 伯賢豆漿麵
@@ -1686,7 +1731,7 @@
       bounds.push(HOTEL_HOME.coords);
 
       const itemsToPlot = state.mapShowAll
-        ? DAYS_DATA.flatMap(d => (d.day === 2 && state.day2Mode === "relaxed" ? DAY2_RELAXED_DATA.items : d.items).map(it => ({ ...it, dayNum: d.day })))
+        ? DAYS_DATA.flatMap(d => getDayObj(d).items.map(it => ({ ...it, dayNum: d.day })))
         : currentDayObj.items.map(it => ({ ...it, dayNum: currentDayObj.day }));
 
       const routeCoords = [];
@@ -1745,7 +1790,7 @@
         } else {
           // shortcut: OSRM 公共伺服器以道路路徑估算視覺軌跡（實際搭地鐵／公車請點各站 NAVER Map），限流或離線時自動保留虛線
           const fallbackLine = L.polyline(routeCoords, { color: "#B8332A", weight: 3, dashArray: "6, 6", opacity: 0.55 }).addTo(mapLayerGroup);
-          const cacheKey = `${currentDayObj.day}-${state.day2Mode}-${routeCoords.map(c => c.join(",")).join("|")}`;
+          const cacheKey = `${currentDayObj.day}-${state.day2Mode}-${state.day3Mode}-${routeCoords.map(c => c.join(",")).join("|")}`;
           const seq = ++routeReqSeq;
 
           const drawRealRoute = (data) => {
@@ -1828,7 +1873,7 @@
       const selector = document.getElementById("day-selector");
       selector.innerHTML = DAYS_DATA.map(d => {
         const active = d.day === state.activeDay;
-        const itemsForCount = (d.day === 2 && state.day2Mode === "relaxed") ? DAY2_RELAXED_DATA.items : d.items;
+        const itemsForCount = getDayObj(d).items;
         const doneCount = itemsForCount.filter(i => state.doneSpots[i.id]).length;
         return `
           <button data-day="${d.day}" class="day-pill shrink-0 px-3.5 py-2 rounded-xl border text-left transition-colors duration-150 tabular-nums ${
@@ -1851,8 +1896,7 @@
       });
 
       const baseDay = DAYS_DATA.find(d => d.day === state.activeDay) || DAYS_DATA[0];
-      const isDay2Relaxed = baseDay.day === 2 && state.day2Mode === "relaxed";
-      const current = isDay2Relaxed ? { ...baseDay, ...DAY2_RELAXED_DATA } : baseDay;
+      const current = getDayObj(baseDay);
 
       const summary = document.getElementById("day-summary-card");
       summary.innerHTML = `
@@ -1862,6 +1906,15 @@
             <div class="inline-flex rounded-xl bg-[#F5F6F8] p-1 border border-[#E2E8F0]">
               <button data-d2mode="relaxed" class="d2-mode-btn px-3 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 ${state.day2Mode === "relaxed" ? "bg-[#B8332A] text-white" : "text-[#475569] hover:text-[#0F172A]"}">少走從容版（預設·略過昌德宮）</button>
               <button data-d2mode="palace" class="d2-mode-btn px-3 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 ${state.day2Mode !== "relaxed" ? "bg-[#B8332A] text-white" : "text-[#475569] hover:text-[#0F172A]"}">一日五宮全制霸</button>
+            </div>
+          </div>
+        ` : ""}
+        ${baseDay.day === 3 ? `
+          <div class="mb-4 pb-3.5 border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[13px] font-semibold text-[#475569]">Day 03 下午模式</span>
+            <div class="inline-flex rounded-xl bg-[#F5F6F8] p-1 border border-[#E2E8F0]">
+              <button data-d3mode="standard" class="d3-mode-btn px-3 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 ${state.day3Mode !== "facial" ? "bg-[#B8332A] text-white" : "text-[#475569] hover:text-[#0F172A]"}">原計劃版（預設·延南洞＆弘大逛街）</button>
+              <button data-d3mode="facial" class="d3-mode-btn px-3 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 ${state.day3Mode === "facial" ? "bg-[#B8332A] text-white" : "text-[#475569] hover:text-[#0F172A]"}">弘大做臉版（16:00 皮膚管理）</button>
             </div>
           </div>
         ` : ""}
@@ -1897,6 +1950,14 @@
       summary.querySelectorAll(".d2-mode-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           state.day2Mode = btn.dataset.d2mode;
+          saveState();
+          renderDayPlan();
+        });
+      });
+
+      summary.querySelectorAll(".d3-mode-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.day3Mode = btn.dataset.d3mode;
           saveState();
           renderDayPlan();
         });
@@ -2362,12 +2423,16 @@
       const sheet = document.getElementById("print-duplex-sheet");
       if (!sheet) return;
       const isRelaxed = state.day2Mode === "relaxed";
+      const isFacial = state.day3Mode === "facial";
       const d2Core = isRelaxed
         ? "09:30 景福宮 → 11:15 土俗村 → 13:30 歷史博物館頂樓 → 北村(17:00前離) → 益善洞 → 德壽宮石牆路 → 19:00 清溪川夜景"
         : "09:30 景福宮 → 歷史博物館 → 北村(17:00前離) → 昌德宮 → 德壽宮石牆路 → 19:00 清溪川夜景";
       const d2Meal = isRelaxed
         ? "午：土俗村蔘雞湯(純雞)／晚：光化門豚壽百純豬或清溪川구도로통닭烤雞"
         : "午：光化門／安國純豬雞韓食／晚：市廳或清溪川純豬雞";
+      const d3Core = isFacial
+        ? "09:20 富川三校(中興小學/中學/中原高中) → 10:15 富川中央公園 → 11:15 合井 Mecenatpolis 午餐 → 望遠市場 → 16:00 弘大做臉／皮膚管理"
+        : "09:20 富川三校(中興小學/中學/中原高中) → 10:15 富川中央公園 → 11:15 合井 Mecenatpolis 午餐 → 望遠市場 → 延南洞＆弘大";
 
       const rows = [
         {
@@ -2385,11 +2450,11 @@
           alert: "北村紅區 17:00 管制(罰₩10萬)；視氣溫決定穿韓服；帶護照正本"
         },
         {
-          day: "D3 1/3(日)<br>-5~2°C",
-          core: "09:20 富川三校(中興小學/中學/中原高中) → 10:15 富川中央公園 → 11:15 合井 Mecenatpolis 午餐 → 望遠市場 → 延南洞＆弘大",
+          day: `D3 1/3(日)<br>-5~2°C<br><span style="color:#B8332A">[${isFacial ? "做臉" : "原計劃"}]</span>`,
+          core: d3Core,
           meal: "午：合井Mecenatpolis/豚壽百純豬／點心：望遠／晚：豬腳小姐＋橋村",
           transit: "5/1/7號線新中洞→步行5分富川中央公園→富川市廳7/2號線合井→望遠→弘大AREX回孔德",
-          alert: "全程集中首爾西邊不繞路；富川三校週日僅拍校門外觀；帶護照退稅"
+          alert: isFacial ? "週日做臉需確認營業並預約；術後戴口罩防冷風；帶護照退稅" : "全程集中首爾西邊不繞路；富川三校週日僅拍校門外觀；帶護照退稅"
         },
         {
           day: "D4 1/4(一)<br>-5~2°C",
@@ -2569,7 +2634,7 @@
       });
 
       container.innerHTML = DAYS_DATA.map(base => {
-        const d = (base.day === 2 && state.day2Mode === "relaxed") ? { ...base, ...DAY2_RELAXED_DATA } : base;
+        const d = getDayObj(base);
         const stops = d.items.map(i => i.name.replace(/（[^）]*）/g, "")).join(" → ");
         const lastItem = d.items[d.items.length - 1];
         const returnText = lastItem && lastItem.returnHotel
