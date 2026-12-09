@@ -49,30 +49,30 @@ DESCRIPTION:少走從容版（預設）。孔德站搭 5 號線直達光化門 �
 END:VEVENT
 BEGIN:VEVENT
 UID:seoul2027-day3@yucc28.github.io
-DTSTAMP:20261130T080000Z
+DTSTAMP:20261209T140000Z
 DTSTART;TZID=Asia/Seoul:20270103T084000
 DTEND;TZID=Asia/Seoul:20270103T213000
-LOCATION:부천 중원고등학교 / 부천중앙공원 / 합정 메세나폴리스 / 망원시장 / 홍대
-SUMMARY:Day 3 富川伯賢母校三校＆富川中央公園 → 合井 Mecenatpolis 午餐 → 望遠市場 → 延南洞 & 弘大
-DESCRIPTION:全程集中首爾西邊不繞路。08:40 孔德往富川拍中興小學(계남로 214)、中興中學(신흥로 245)、中原高中(도약로 111)校門外觀 → 步行 5 分進富川中央公園(소향로 162)散步拍照 → 11:15 合井站 Mecenatpolis 吹暖氣吃無牛午餐 → 望遠市場 → 延南洞＆弘大（備選：16:00 可切換弘大做臉／皮膚管理）→ 豬腳小姐＋外帶橋村炸雞 1 站回麻浦樂天。
+LOCATION:부천 중원고등학교 / 부천중앙공원 / 합정 메세나폴리스 / 연남동 / 홍대
+SUMMARY:Day 3 富川伯賢母校三校＆富川中央公園 → 合井 Mecenatpolis 午餐 → 延南洞 & 弘大
+DESCRIPTION:全程集中首爾西邊（望遠市場已改排 D4 上午）。09:20 富川拍中興小學(계남로 214)、中興中學(신흥로 245)、中原高中(도약로 111)校門外觀 → 10:15 富川中央公園(소향로 162) → 11:15 合井站 Mecenatpolis 午餐（豚壽百純豬／豬腳小姐）→ 延南洞＆弘大逛街 → 晚餐可選弘大花蟹世界（醬蟹確認醬汁無牛）或豬腳小姐＋宵夜外帶橋村 / BHC 炸雞搭 AREX 1 站回麻浦樂天。
 END:VEVENT
 BEGIN:VEVENT
 UID:seoul2027-day4@yucc28.github.io
-DTSTAMP:20261130T080000Z
-DTSTART;TZID=Asia/Seoul:20270104T100000
-DTEND;TZID=Asia/Seoul:20270104T210000
-LOCATION:한남동 / 코엑스 / 고투몰 / 반포한강공원
-SUMMARY:Day 4 漢南洞 → 伯賢豆漿麵 → 奉恩寺＆COEX → INB100 → 高速巴士地下街＆盤浦公園 → 潛水大橋
-DESCRIPTION:孔德站搭京義中央線直達漢南站 → 讀書堂公園 → 11:10 伯賢豆漿麵（한남콩콩，完全無牛）→ 奉恩寺＆COEX 星空圖書館 → 彥州站 INB100 外觀 → 15:15 高速巴士地下街 GoTo Mall → 盤浦漢江公園＆潛水大橋日落（17:31）→ 漢南洞土豆湯總店。
+DTSTAMP:20261209T140000Z
+DTSTART;TZID=Asia/Seoul:20270104T094500
+DTEND;TZID=Asia/Seoul:20270104T213000
+LOCATION:망원시장 / 국립중앙박물관 / 성수동 / 한남동
+SUMMARY:Day 4 望遠市場（早午餐）→ 二村國立中央博物館 → 聖水洞商圈 → 漢南洞夜場
+DESCRIPTION:上午早午餐：望遠市場（手工刀削麵、糖餅、草莓＆葡萄、血腸、傳統年糕＆辣炒年糕，確認無牛精粉）→ 下午室內避寒：二村國立中央博物館（週一正常開館）→ 傍晚：聖水洞商圈＆聖水洞冷麵（務必出示無牛卡確認純水梨蘿蔔湯底或拌冷麵；已移除首爾林 KWANGYA）→ 晚間漢南洞夜場（拍人生四格、DIY 做 key 圈、晚餐 24H 漢南洞土豆里脊湯＋Hannam KongKong 豆漿麵［視冬季供應］）→ 搭京義中央線 15 分直達回孔德飯店。
 END:VEVENT
 BEGIN:VEVENT
 UID:seoul2027-day5@yucc28.github.io
-DTSTAMP:20261130T080000Z
-DTSTART;TZID=Asia/Seoul:20270105T100000
-DTEND;TZID=Asia/Seoul:20270105T210000
-LOCATION:성수동 / 서울숲 / 롯데마트 제타플렉스 서울역점
-SUMMARY:Day 5 聖水洞 → 首爾林 KWANGYA → 首爾車站樂天超市 ZETTAPLEX
-DESCRIPTION:聖水洞＆Dior 概念店外觀 → 海鮮刀削麵＋煎餃 → 首爾林 KWANGYA → 首爾車站樂天超市 ZETTAPLEX（10:00–24:00，帶護照滿 ₩15,000 即時退稅）→ 搭 AREX 1 站（4 分）直回麻浦樂天。
+DTSTAMP:20261209T140000Z
+DTSTART;TZID=Asia/Seoul:20270105T093000
+DTEND;TZID=Asia/Seoul:20270105T203000
+LOCATION:봉은사 / 코엑스 / 압구정 제주집 / INB100 / 카몽 / 고투몰 / 반포 잠수교 남단
+SUMMARY:Day 5 奉恩寺＆COEX → 12:00 伯賢五花肉(狎鷗亭濟州家) → INB100 → Kamong → GoTo Mall → 盤浦潛水橋南端
+DESCRIPTION:09:30 三成洞奉恩寺＆COEX 星空圖書館 → 12:00 午餐：伯賢五花肉（狎鷗亭濟州家，新沙洞 588-12，純豬無牛；已刪除元祖奶奶）→ 14:00 INB100 驛三洞外觀打卡 → 15:00 Kamong Cafe 下午茶休息 → 16:30 GoTo Mall 高速巴士地下街避寒逛街 → 18:00 盤浦漢江公園＆潛水橋南端伯賢打卡位（僅南端拍照，不走完整座 795m 潛水橋；彩虹噴泉 1 月冬季停噴）→ 約 20:00 回孔德飯店整理行李打包（已移除首爾車站樂天超市 ZETTAPLEX）。
 END:VEVENT
 BEGIN:VEVENT
 UID:seoul2027-day6-prep@yucc28.github.io
