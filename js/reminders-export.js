@@ -1,0 +1,367 @@
+(function () {
+  "use strict";
+
+  const SHORTCUT_NAME = "匯入首爾2027提醒事項";
+  const SHOPPING_KEYWORDS = [
+    "Olive Young",
+    "NYU NYU",
+    "뉴뉴",
+    "樂天超市",
+    "ZETTAPLEX",
+    "Lotte Super",
+    "KWANGYA",
+    "GoTo Mall",
+    "高速巴士地下街",
+    "OFF pharmacy",
+    "hetras",
+    "SW19",
+    "OIMU",
+    "BLUEELEPHANT",
+    "C.T RECORD",
+    "Buruttrak",
+    "大創",
+    "DAISO",
+    "藥妝",
+    "伴手禮",
+    "唱片行",
+    "購物"
+  ];
+
+  let previewFormat = "json";
+  let lastFocusedEl = null;
+
+  function getCtx() {
+    return window.SEOUL_EXPORT_CTX || {};
+  }
+
+  function isAltPlan(ctx) {
+    return (
+      typeof ctx.getDayPlanSource === "function" &&
+      ctx.getDayPlanSource() === "alt" &&
+      Array.isArray(window.ALT_DAYS_DATA)
+    );
+  }
+
+  function shortDayTitle(title) {
+    const clean = String(title || "").split("→")[0].trim();
+    return clean.length > 14 ? clean.slice(0, 14) + "…" : clean;
+  }
+
+  function matchesShopping(text) {
+    const hay = String(text || "").toLowerCase();
+    return SHOPPING_KEYWORDS.some((kw) => hay.includes(kw.toLowerCase()));
+  }
+
+  function buildDaySections(ctx) {
+    const days = Array.isArray(ctx.DAYS_DATA) ? ctx.DAYS_DATA : [];
+    return days.map((base) => {
+      const d = typeof ctx.getDayObj === "function" ? ctx.getDayObj(base) : base;
+      const group = `DAY ${d.day}｜${d.date} ${shortDayTitle(d.title)}`;
+      const items = (d.items || []).map((it) => {
+        const parts = [
+          it.segmentBadge,
+          it.address,
+          it.hours,
+          it.transitNote,
+          it.foodTip ? `無牛美食：${it.foodTip}` : ""
+        ].filter(Boolean);
+        return {
+          title: it.name,
+          notes: parts.join("｜")
+        };
+      });
+
+      if (Array.isArray(d.alerts) && d.alerts.length) {
+        items.push({
+          title: `⚠️ Day ${d.day} 關鍵提醒`,
+          notes: d.alerts.join("｜")
+        });
+      }
+
+      return { group, items };
+    });
+  }
+
+  function buildChecklistSection(ctx) {
+    const groups = Array.isArray(ctx.CHECKLIST_GROUPS) ? ctx.CHECKLIST_GROUPS : [];
+    const items = [];
+    groups.forEach((g) => {
+      (g.items || []).forEach((it) => {
+        items.push({
+          title: it.text,
+          notes: [g.title, it.link || ""].filter(Boolean).join("｜")
+        });
+      });
+    });
+
+    items.push({
+      title: "換匯與現鈔配置（預估 ₩323,000／人）",
+      notes: "台灣先換 ₩50,000–100,000／人；其餘帶 NT$ 3,000–5,000／人至明洞換錢所或飯店大廳 24H WOWPASS"
+    });
+
+    return {
+      group: "行前必備清單",
+      items
+    };
+  }
+
+  function buildShoppingSection(ctx) {
+    const days = Array.isArray(ctx.DAYS_DATA) ? ctx.DAYS_DATA : [];
+    const items = [];
+    const seen = new Set();
+
+    days.forEach((base) => {
+      const d = typeof ctx.getDayObj === "function" ? ctx.getDayObj(base) : base;
+      const candidates = [...(d.items || []), ...(Array.isArray(d.backups) ? d.backups : [])];
+      candidates.forEach((it) => {
+        const blob = `${it.name || ""} ${it.desc || ""} ${it.note || ""} ${it.address || ""}`;
+        if (!matchesShopping(blob)) return;
+        const key = `${d.day}:${it.name}`;
+        if (seen.has(key)) return;
+        seen.add(key);
+
+        const notes = [
+          it.segmentBadge,
+          it.address,
+          it.hours,
+          it.desc || it.note
+        ]
+          .filter(Boolean)
+          .join("｜");
+
+        items.push({
+          title: `[D${d.day}] ${it.name}`,
+          notes
+        });
+      });
+    });
+
+    return {
+      group: "韓國採買・藥妝清單",
+      items
+    };
+  }
+
+  function buildPayload(opts) {
+    const ctx = getCtx();
+    const alt = isAltPlan(ctx);
+    const sections = [];
+
+    if (opts.includeDays) {
+      sections.push(...buildDaySections(ctx));
+    }
+    if (opts.includeChecklist) {
+      sections.push(buildChecklistSection(ctx));
+    }
+    if (opts.includeShopping) {
+      const shopSec = buildShoppingSection(ctx);
+      if (shopSec.items.length) sections.push(shopSec);
+    }
+
+    return {
+      listName: alt ? "首爾 2027（方案 2）" : "首爾 2027（原版）",
+      exportedAt: new Date().toISOString().slice(0, 10),
+      sections
+    };
+  }
+
+  function buildPlainText(payload) {
+    const lines = [`【${payload.listName}】`];
+    payload.sections.forEach((sec) => {
+      lines.push("", `■ ${sec.group}`);
+      sec.items.forEach((it) => {
+        lines.push(`- ${it.title}${it.notes ? `\n  備註：${it.notes}` : ""}`);
+      });
+    });
+    return lines.join("\n");
+  }
+
+  function copyWithFallback(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(() => execCommandCopy(text));
+    }
+    return execCommandCopy(text);
+  }
+
+  function execCommandCopy(text) {
+    return new Promise((resolve, reject) => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) resolve();
+        else reject(new Error("execCommand copy failed"));
+      } catch (err) {
+        document.body.removeChild(ta);
+        reject(err);
+      }
+    });
+  }
+
+  function getSelectedOptions() {
+    const incDays = document.getElementById("rem-opt-days");
+    const incCheck = document.getElementById("rem-opt-checklist");
+    const incShop = document.getElementById("rem-opt-shopping");
+    return {
+      includeDays: incDays ? incDays.checked : true,
+      includeChecklist: incCheck ? incCheck.checked : true,
+      includeShopping: incShop ? incShop.checked : true
+    };
+  }
+
+  function renderPreview() {
+    const ctx = getCtx();
+    const alt = isAltPlan(ctx);
+    const badge = document.getElementById("rem-plan-badge");
+    const stats = document.getElementById("rem-stats");
+    const previewEl = document.getElementById("rem-preview-box");
+    const statusEl = document.getElementById("rem-copy-status");
+    if (!previewEl) return;
+
+    if (badge) {
+      badge.textContent = alt ? "目前版本：方案 2（孔德放射狀順路）" : "目前版本：原版行程（Day 1–6）";
+    }
+
+    const payload = buildPayload(getSelectedOptions());
+    const totalItems = payload.sections.reduce((sum, s) => sum + s.items.length, 0);
+    if (stats) {
+      stats.textContent = `共 ${payload.sections.length} 個直欄分組 · ${totalItems} 筆提醒`;
+    }
+
+    previewEl.textContent =
+      previewFormat === "text" ? buildPlainText(payload) : JSON.stringify(payload, null, 2);
+
+    if (statusEl && totalItems === 0) {
+      statusEl.textContent = "請至少勾選 1 個匯出分類。";
+    } else if (statusEl && statusEl.textContent === "請至少勾選 1 個匯出分類。") {
+      statusEl.textContent = "";
+    }
+  }
+
+  function openModal() {
+    const modal = document.getElementById("reminders-export-modal");
+    if (!modal) return;
+    lastFocusedEl = document.activeElement;
+    renderPreview();
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+    const closeBtn = document.getElementById("close-reminders-modal-btn");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeModal() {
+    const modal = document.getElementById("reminders-export-modal");
+    if (!modal) return;
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+      lastFocusedEl.focus();
+    }
+  }
+
+  function init() {
+    const openBtn = document.getElementById("open-reminders-export-btn");
+    const modal = document.getElementById("reminders-export-modal");
+    const closeBtn = document.getElementById("close-reminders-modal-btn");
+    const copyJsonBtn = document.getElementById("rem-copy-json-btn");
+    const copyTextBtn = document.getElementById("rem-copy-text-btn");
+    const statusEl = document.getElementById("rem-copy-status");
+
+    if (!openBtn || !modal) return;
+
+    openBtn.addEventListener("click", openModal);
+    if (closeBtn) closeBtn.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+        closeModal();
+      }
+    });
+
+    ["rem-opt-days", "rem-opt-checklist", "rem-opt-shopping"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("change", renderPreview);
+    });
+
+    document.querySelectorAll(".rem-fmt-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        previewFormat = btn.dataset.remfmt || "json";
+        document.querySelectorAll(".rem-fmt-btn").forEach((b) => {
+          const active = b.dataset.remfmt === previewFormat;
+          b.classList.toggle("bg-[#B8332A]", active);
+          b.classList.toggle("text-white", active);
+          b.classList.toggle("text-[#475569]", !active);
+        });
+        renderPreview();
+      });
+    });
+
+    if (copyJsonBtn) {
+      copyJsonBtn.addEventListener("click", () => {
+        const payload = buildPayload(getSelectedOptions());
+        if (!payload.sections.length) {
+          if (statusEl) statusEl.textContent = "請至少勾選 1 個匯出分類。";
+          return;
+        }
+        const jsonStr = JSON.stringify(payload, null, 2);
+        copyWithFallback(jsonStr)
+          .then(() => {
+            const msg = `已複製結構化 JSON（${payload.listName}），正在嘗試喚起 iOS 捷徑「${SHORTCUT_NAME}」`;
+            if (statusEl) statusEl.textContent = msg + "；若未安裝請展開下方 4 步教學。";
+            const ctx = getCtx();
+            if (typeof ctx.showToast === "function") ctx.showToast(msg);
+            window.location.href = `shortcuts://run-shortcut?name=${encodeURIComponent(SHORTCUT_NAME)}`;
+          })
+          .catch(() => {
+            if (statusEl) statusEl.textContent = "剪貼簿權限受限，請手動選取下方預覽框複製。";
+          });
+      });
+    }
+
+    if (copyTextBtn) {
+      copyTextBtn.addEventListener("click", () => {
+        const payload = buildPayload(getSelectedOptions());
+        if (!payload.sections.length) {
+          if (statusEl) statusEl.textContent = "請至少勾選 1 個匯出分類。";
+          return;
+        }
+        const txt = buildPlainText(payload);
+        copyWithFallback(txt)
+          .then(() => {
+            const msg = `已複製純文字清單（${payload.listName}），可直接貼入 Apple 提醒事項或備忘錄`;
+            if (statusEl) statusEl.textContent = msg;
+            const ctx = getCtx();
+            if (typeof ctx.showToast === "function") ctx.showToast(msg);
+          })
+          .catch(() => {
+            if (statusEl) statusEl.textContent = "剪貼簿權限受限，請手動選取下方預覽框複製。";
+          });
+      });
+    }
+
+    window.SEOUL_REMINDERS_EXPORT = {
+      buildPayload,
+      buildPlainText,
+      openModal,
+      closeModal,
+      renderPreview
+    };
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

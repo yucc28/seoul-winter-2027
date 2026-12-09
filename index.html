@@ -209,6 +209,10 @@
             <i data-lucide="printer" class="w-3.5 h-3.5 text-[#475569]"></i>
             <span>A4 雙面列印總覽</span>
           </button>
+          <button id="open-reminders-export-btn" class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#F2D2CF] bg-[#FDF7F6] hover:bg-[#FCECE9] text-[#9B2820] font-medium transition-colors duration-150">
+            <i data-lucide="list-checks" class="w-3.5 h-3.5 text-[#B8332A]"></i>
+            <span>匯出 Apple 提醒事項</span>
+          </button>
         </div>
       </div>
 
@@ -730,6 +734,79 @@
         <i data-lucide="copy" class="w-4 h-4"></i>
         <span>複製韓文</span>
       </button>
+    </div>
+  </div>
+
+  <!-- Apple Reminders Export Modal (Plan A) -->
+  <div id="reminders-export-modal" role="dialog" aria-modal="true" aria-labelledby="rem-modal-title" class="no-print fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-[#E2E8F0] overflow-hidden">
+      <div class="flex items-start justify-between gap-3 px-4 sm:px-6 py-4 border-b border-[#E2E8F0] bg-[#FDFBF9]">
+        <div>
+          <h2 id="rem-modal-title" class="text-base sm:text-lg font-bold text-[#0F172A]">匯出至 Apple 提醒事項（方案 A）</h2>
+          <p class="text-xs text-[#475569] mt-0.5">支援 iOS 捷徑批次建立與提醒事項「顯示直欄」橫向看板檢視</p>
+        </div>
+        <button id="close-reminders-modal-btn" type="button" class="p-2 rounded-lg hover:bg-[#EEF1F4] text-[#475569] shrink-0" aria-label="關閉匯出視窗">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-4 text-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="rem-plan-badge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FDF7F6] text-[#9B2820] border border-[#F2D2CF]">目前版本：原版行程</span>
+          <span id="rem-stats" class="text-xs font-medium text-[#475569] tabular-nums"></span>
+        </div>
+
+        <fieldset class="space-y-2">
+          <legend class="text-xs font-semibold text-[#475569] mb-1">勾選匯出分類（預設全選，即時過濾）</legend>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-[#E2E8F0] bg-[#F5F6F8] cursor-pointer text-xs font-medium text-[#0F172A]">
+              <input id="rem-opt-days" type="checkbox" checked class="w-4 h-4 accent-[#B8332A] rounded" />
+              <span>Day 1–6 每日行程</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-[#E2E8F0] bg-[#F5F6F8] cursor-pointer text-xs font-medium text-[#0F172A]">
+              <input id="rem-opt-checklist" type="checkbox" checked class="w-4 h-4 accent-[#B8332A] rounded" />
+              <span>行前必備清單</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-[#E2E8F0] bg-[#F5F6F8] cursor-pointer text-xs font-medium text-[#0F172A]">
+              <input id="rem-opt-shopping" type="checkbox" checked class="w-4 h-4 accent-[#B8332A] rounded" />
+              <span>韓國採買・藥妝</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-[#475569]">輸出內容預覽</span>
+            <div class="inline-flex rounded-lg bg-[#F5F6F8] p-0.5 border border-[#E2E8F0]">
+              <button type="button" data-remfmt="json" class="rem-fmt-btn px-2.5 py-1 rounded-md text-xs font-medium bg-[#B8332A] text-white transition-colors duration-150">iOS 捷徑 JSON</button>
+              <button type="button" data-remfmt="text" class="rem-fmt-btn px-2.5 py-1 rounded-md text-xs font-medium text-[#475569] transition-colors duration-150">純文字清單</button>
+            </div>
+          </div>
+          <pre id="rem-preview-box" class="w-full max-h-48 overflow-auto rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-[11px] leading-relaxed text-[#1E293B] font-mono whitespace-pre-wrap break-words"></pre>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <button id="rem-copy-json-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#B8332A] hover:bg-[#9B2820] text-white text-xs sm:text-sm font-semibold transition-colors duration-150">
+            <i data-lucide="smartphone" class="w-4 h-4"></i>
+            <span>複製 JSON 並開啟捷徑</span>
+          </button>
+          <button id="rem-copy-text-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#CBD5E1] bg-[#F5F6F8] hover:bg-[#EEF1F4] text-[#0F172A] text-xs sm:text-sm font-semibold transition-colors duration-150">
+            <i data-lucide="copy" class="w-4 h-4 text-[#475569]"></i>
+            <span>複製純文字版</span>
+          </button>
+        </div>
+        <div id="rem-copy-status" role="status" aria-live="polite" class="text-xs font-medium text-[#245C4B] min-h-[1rem]"></div>
+
+        <details class="rounded-xl border border-[#E2E8F0] bg-[#FDFBF9] p-3.5 text-xs text-[#334155]">
+          <summary class="font-bold text-[#0F172A] cursor-pointer select-none">第一次使用？查看 iOS 捷徑 4 步一次性設定與直欄看板教學</summary>
+          <ol class="mt-2.5 space-y-1.5 list-decimal pl-4 leading-relaxed">
+            <li>打開 iPhone 內建「捷徑」App，點右上角 <strong>+</strong> 新增捷徑，命名為 <code class="px-1.5 py-0.5 rounded bg-[#EEF1F4] text-[#9B2820] font-semibold">匯入首爾2027提醒事項</code>。</li>
+            <li>依序加入 4 個動作積木：<strong>取得剪貼簿</strong> → <strong>從輸入取得辭典</strong>（輸入選「剪貼簿」）→ <strong>重複每一個項目</strong>（目標選辭典的 <code class="px-1 rounded bg-[#EEF1F4]">sections</code>），在迴圈內再放一層 <strong>重複每一個項目</strong>（目標選重複項目的 <code class="px-1 rounded bg-[#EEF1F4]">items</code>），裡面加入 <strong>加入新提醒事項</strong>（標題設為 <code class="px-1 rounded bg-[#EEF1F4]">重複項目 2</code> 的 <code class="px-1 rounded bg-[#EEF1F4]">title</code>、清單設為「首爾 2027」、展開更多將「附註」設為 <code class="px-1 rounded bg-[#EEF1F4]">重複項目 2</code> 的 <code class="px-1 rounded bg-[#EEF1F4]">notes</code>）。</li>
+            <li>回到本網頁點「複製 JSON 並開啟捷徑」即可一鍵批次寫入。</li>
+            <li>打開 Apple 提醒事項「首爾 2027」清單 → 點右上角 <strong>•••</strong> → <strong>「顯示直欄」</strong>，即可切換成橫向看板檢視。</li>
+          </ol>
+        </details>
+      </div>
     </div>
   </div>
 
@@ -2852,7 +2929,15 @@
     renderBudget();
     renderPrintDuplexSheet();
     renderA4Sheet();
+    window.SEOUL_EXPORT_CTX = {
+      DAYS_DATA,
+      CHECKLIST_GROUPS,
+      getDayObj,
+      getDayPlanSource,
+      showToast
+    };
     if (window.lucide) lucide.createIcons();
   </script>
+  <script src="./js/reminders-export.js?v=20261209-1"></script>
 </body>
 </html>
