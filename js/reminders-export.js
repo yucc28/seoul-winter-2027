@@ -21,6 +21,16 @@
     "Buruttrak",
     "大創",
     "DAISO",
+    "人生四格",
+    "key 圈",
+    "鑰匙圈",
+    "護照套",
+    "鍵盤",
+    "拖鞋",
+    "飯碗",
+    "軍隊",
+    "筷子",
+    "DIY",
     "藥妝",
     "伴手禮",
     "唱片行",
@@ -133,6 +143,17 @@
           title: `[D${d.day}] ${it.name}`,
           notes
         });
+      });
+    });
+
+    const mustBuy = Array.isArray(ctx.MUST_BUY_LIST) ? ctx.MUST_BUY_LIST : [];
+    mustBuy.forEach((mb) => {
+      const key = `must-buy:${mb.name}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      items.push({
+        title: `[必買榜] ${mb.name}`,
+        notes: [mb.day ? `建議時段：${mb.day}` : "", mb.note].filter(Boolean).join("｜")
       });
     });
 
