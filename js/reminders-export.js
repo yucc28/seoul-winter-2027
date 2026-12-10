@@ -81,6 +81,24 @@
         };
       });
 
+      const mealLabels = [
+        ["breakfast", "早餐"],
+        ["lunch", "午餐"],
+        ["snack", "點心"],
+        ["dinner", "晚餐"]
+      ];
+      if (d.meals && typeof d.meals === "object") {
+        mealLabels.forEach(([key, label]) => {
+          const val = (d.meals[key] || "").trim();
+          if (val) {
+            items.push({
+              title: `【${label}】${val}`,
+              notes: `Day ${d.day}（${d.date}）餐食安排`
+            });
+          }
+        });
+      }
+
       if (Array.isArray(d.alerts) && d.alerts.length) {
         items.push({
           title: `⚠️ Day ${d.day} 關鍵提醒`,
@@ -163,6 +181,23 @@
     };
   }
 
+  function buildMustEatSection(ctx) {
+    const list = Array.isArray(ctx.MUST_EAT_LIST) ? ctx.MUST_EAT_LIST : [];
+    const items = list.map((it) => {
+      const notes = [];
+      if (it.day) notes.push(`建議安排：${it.day}`);
+      if (it.note) notes.push(it.note);
+      return {
+        title: it.name,
+        notes: notes.join("｜")
+      };
+    });
+    return {
+      group: `首爾必吃榜（${items.length} 項）`,
+      items
+    };
+  }
+
   function buildPayload(opts) {
     const ctx = getCtx();
     const alt = isAltPlan(ctx);
@@ -173,6 +208,10 @@
     }
     if (opts.includeChecklist) {
       sections.push(buildChecklistSection(ctx));
+    }
+    if (opts.includeMustEat) {
+      const eatSec = buildMustEatSection(ctx);
+      if (eatSec.items.length) sections.push(eatSec);
     }
     if (opts.includeShopping) {
       const shopSec = buildShoppingSection(ctx);
@@ -229,10 +268,12 @@
   function getSelectedOptions() {
     const incDays = document.getElementById("rem-opt-days");
     const incCheck = document.getElementById("rem-opt-checklist");
+    const incEat = document.getElementById("rem-opt-must-eat");
     const incShop = document.getElementById("rem-opt-shopping");
     return {
       includeDays: incDays ? incDays.checked : true,
       includeChecklist: incCheck ? incCheck.checked : true,
+      includeMustEat: incEat ? incEat.checked : true,
       includeShopping: incShop ? incShop.checked : true
     };
   }
@@ -310,7 +351,7 @@
       }
     });
 
-    ["rem-opt-days", "rem-opt-checklist", "rem-opt-shopping"].forEach((id) => {
+    ["rem-opt-days", "rem-opt-checklist", "rem-opt-must-eat", "rem-opt-shopping"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.addEventListener("change", renderPreview);
     });

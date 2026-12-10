@@ -680,8 +680,8 @@
             <button data-a4plan="alt" aria-pressed="false" class="a4-plan-btn px-2.5 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 text-[#475569]">方案 2</button>
           </div>
           <div id="a4-d2-group" class="inline-flex rounded-xl bg-[#F5F6F8] p-1 border border-[#E2E8F0]">
-            <button data-a4d2="relaxed" class="a4-d2-btn px-2.5 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 bg-[#B8332A] text-white">D2 從容版</button>
-            <button data-a4d2="palace" class="a4-d2-btn px-2.5 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 text-[#475569]">D2 五宮版</button>
+            <button data-a4d2="relaxed" class="a4-d2-btn px-2.5 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 bg-[#B8332A] text-white">D2 雙宮從容</button>
+            <button data-a4d2="palace" class="a4-d2-btn px-2.5 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 text-[#475569]">D2 三宮經典</button>
           </div>
           <button id="print-a4-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-[13px] font-medium transition-colors duration-150">
             <i data-lucide="printer" class="w-4 h-4"></i>
@@ -763,18 +763,22 @@
 
         <fieldset class="space-y-2">
           <legend class="text-xs font-semibold text-[#475569] mb-1">勾選匯出分類（預設全選，即時過濾）</legend>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <label class="flex items-center gap-2 p-2.5 rounded-xl border border-[#E2E8F0] bg-[#F5F6F8] cursor-pointer text-xs font-medium text-[#0F172A]">
               <input id="rem-opt-days" type="checkbox" checked class="w-4 h-4 accent-[#B8332A] rounded" />
-              <span>Day 1–6 每日行程</span>
+              <span>Day 1–6 每日行程（含每日三餐）</span>
             </label>
             <label class="flex items-center gap-2 p-2.5 rounded-xl border border-[#E2E8F0] bg-[#F5F6F8] cursor-pointer text-xs font-medium text-[#0F172A]">
               <input id="rem-opt-checklist" type="checkbox" checked class="w-4 h-4 accent-[#B8332A] rounded" />
               <span>行前必備清單</span>
             </label>
             <label class="flex items-center gap-2 p-2.5 rounded-xl border border-[#E2E8F0] bg-[#F5F6F8] cursor-pointer text-xs font-medium text-[#0F172A]">
+              <input id="rem-opt-must-eat" type="checkbox" checked class="w-4 h-4 accent-[#B8332A] rounded" />
+              <span>首爾必吃榜（14 項）</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-[#E2E8F0] bg-[#F5F6F8] cursor-pointer text-xs font-medium text-[#0F172A]">
               <input id="rem-opt-shopping" type="checkbox" checked class="w-4 h-4 accent-[#B8332A] rounded" />
-              <span>韓國採買・藥妝</span>
+              <span>韓國採買・藥妝（含 9 項必買榜）</span>
             </label>
           </div>
         </fieldset>
@@ -884,7 +888,7 @@
             tags: ["可選", "拍照機位"],
             hours: "10:00–22:00（免預約，現場多語系點餐機；12 月底建議 NAVER Map 複查元旦營業）",
             cost: "飲品／造型蛋糕約 ₩7,000–12,000（3F 逛街免費）",
-            desc: "紅磚與蘋果主題的 3 層樓 Hello Kitty 旗艦咖啡廳，1–2 樓為咖啡甜點與滿滿粉紅拍照區，3 樓為周邊商品店，剛好與明洞晚餐順路串聯。",
+            desc: "紅磚與蘋果主題的 3 層樓 Hello Kitty 旗艦咖啡廳，1–2 樓為咖啡甜點與滿滿粉紅拍照區，3 樓為周邊商品店。換錢（17:30）與晚餐（荒謬的生肉）間彈性空檔，元旦晚間人潮多可視排隊狀況取捨。",
             photoTip: "紅磚外觀與 2 樓蘋果造型座位區最出片，傍晚點燈後門口也很好拍。",
             foodTip: "同街區甜點／正餐：Hello Kitty 蘋果造型慕斯蛋糕、對街「荒謬的生肉」純豬五花、附近「柳氏家辣炒雞排（유가네）」純雞肉。"
           },
@@ -912,7 +916,7 @@
             tags: ["可選", "Notion 願望"],
             hours: "09:00–22:45（單筆滿 ₩15,000 出示護照正本現場退稅，1/1 出發前再複查）",
             cost: "平價耳環／髮飾／帽圍／包款依個人",
-            desc: "超高人氣平價飾品與雜貨 4 層樓旗艦店，就在荒謬的生肉明洞店正對面！1–3 樓為飾品、冬帽圍巾與包款，4 樓為 Gift Shop 伴手禮區。",
+            desc: "超高人氣平價飾品與雜貨 4 層樓旗艦店，就在荒謬的生肉明洞店正對面！1–3 樓為飾品、冬帽圍巾與包款，4 樓為 Gift Shop 伴手禮區（必買護照套 DIY 貼飾）。換錢（17:30）與晚餐（荒謬的生肉）間彈性空檔，元旦晚間人潮多可視排隊狀況取捨。",
             photoTip: "",
             foodTip: "逛完可順路買明洞街邊熱糖餅（호떡）、烤起司年糕串或 MEGA coffee 熱飲暖手。"
           },
@@ -936,7 +940,7 @@
       {
         day: 2,
         date: "1/2 (六)",
-        title: "一日五宮＋清溪川夜景（景福宮→歷史博物館→北村→昌德宮→德壽宮→清溪川）",
+        title: "景福宮・北村・三宮經典＋清溪川夜景（景福宮→歷史博物館→北村→昌德宮→德壽宮→清溪川）",
         transit: "5 號線直達光化門 (11分)＋步行",
         temp: "首爾 -6°C ~ 1°C",
         budgetKrw: 60000,
@@ -1046,10 +1050,10 @@
         transit: "5/1/7 號線 → 2 號線合井 → 弘大 → AREX 回孔德 (3分)",
         temp: "首爾 -5°C ~ 2°C",
         budgetKrw: 68000,
-        highlight: "全程集中首爾西半部不繞路（望遠市場已改排 D4 上午）！09:20 富川伯賢母校三校（僅拍校門外觀）→ 10:15 富川中央公園 → 11:15 合井 Mecenatpolis 午餐（豚壽百純豬肉湯飯，可併點血腸）→ 15:00 延南洞＆弘大逛街（Mega / Compose Coffee）→ 18:30 晚餐弘大花蟹世界醬蟹（出示無牛卡確認醬汁無牛精粉）＋ 橋村／BHC 炸雞（無牛口味，可內用或外帶回飯店宵夜），3 分鐘回孔德！",
+        highlight: "全程集中首爾西半部不繞路（望遠市場已改排 D4 上午）！09:20 富川伯賢母校三校（僅拍校門外觀）→ 10:15 富川中央公園 → 11:25 合井 Mecenatpolis 午餐（豚壽百純豬肉湯飯，可併點血腸）→ 15:00 延南洞＆弘大逛街（Mega / Compose Coffee）→ 18:30 晚餐弘大花蟹世界醬蟹（出示無牛卡確認醬汁無牛精粉）＋ 橋村／BHC 炸雞（無牛口味，可內用或外帶回飯店宵夜），3 分鐘回孔德！",
         meals: {
           breakfast: "孔德站超商鮪魚飯捲（참치마요）／優格 ＋ Mega / Compose Coffee",
-          lunch: "11:15 合井 Mecenatpolis：豚壽百純豬肉湯飯（돈수백，純豬肉白切肉片＋豚骨湯頭，可併點必吃榜血腸）",
+          lunch: "11:25 合井 Mecenatpolis：豚壽百純豬肉湯飯（돈수백，純豬肉白切肉片＋豚骨湯頭，可併點必吃榜血腸）",
           snack: "15:00 延南洞＆弘大下午茶：必吃榜 Mega Coffee 或 Compose Coffee（純飲品）",
           dinner: "18:30 弘大：必吃榜 弘大花蟹世界（醬蟹，出示無牛卡確認醬汁無牛精粉）＋ 必吃榜 橋村（Kyochon）或 BHC 炸雞（無牛口味，可內用或外帶回飯店宵夜）"
         },
@@ -1094,11 +1098,11 @@
             transitNote: "從富川市廳站搭 7 號線至大林站轉 2 號線直達「合井站」（約 32 分）；午餐後搭 2 號線 1 站（2 分）或步行約 15 分直往延南洞＆弘大",
             transitBackup: "若不想進商場，合井站周邊步行 5 分內有多間純豬肉湯飯與無牛韓食，吃完直接進地鐵 2 號線 1 站到弘大入口站。",
             tags: ["必停", "拍照機位"],
-            hours: "11:15–13:30（商場餐廳 11:00 起營業，全室內暖氣休息超舒服）",
+            hours: "11:25–13:30（商場餐廳 11:00 起營業，全室內暖氣休息超舒服）",
             cost: "免費逛街；午餐人均約 ₩10,000–18,000",
-            desc: "複合式室內商場（有雨傘天空造景、無印良品、SPAO、Homeplus 超市與多間餐廳），11:15 吹暖氣吃「豚壽百純豬肉湯飯（돈수백，純豬肉白切肉片＋豚骨湯頭，可併點必吃榜血腸）」，不用再趕望遠市場（已改至 D4 上午），午後從容逛延南洞與弘大！",
+            desc: "複合式室內商場（有雨傘天空造景、無印良品、SPAO、Homeplus 超市與多間餐廳），11:25 吹暖氣吃「豚壽百純豬肉湯飯（돈수백，純豬肉白切肉片＋豚骨湯頭，可併點必吃榜血腸）」，不用再趕望遠市場（已改至 D4 上午），午後從容逛延南洞與弘大！",
             photoTip: "Mecenatpolis 中庭彩色雨傘天空造景與玻璃廊道非常好拍。",
-            foodTip: "11:15 合井無牛午餐：豚壽百（돈수백）純豬肉湯飯（純豬肉白切肉片＋豚骨湯頭，確認無牛骨粉；可併點必吃榜血腸）。"
+            foodTip: "11:25 合井無牛午餐：豚壽百（돈수백）純豬肉湯飯（純豬肉白切肉片＋豚骨湯頭，確認無牛骨粉；可併點必吃榜血腸）。"
           },
           {
             id: "d3-3",
@@ -1172,7 +1176,7 @@
             transitNote: "望遠站搭 6 號線至孔德站轉京義中央線至「二村站」（約 22 分），出 2 號出口走地下連通道直入館區",
             transitBackup: "亦可由望遠站搭 6 號線至三角地站轉 4 號線 2 站至二村站，全程室內少吹風。",
             tags: ["必停", "拍照機位"],
-            hours: "建議 12:45–15:15（週一正常開館 10:00–18:00，常設展免費）",
+            hours: "建議 12:45–15:15（週一正常開館 09:30–17:30，17:00 止入，常設展免費）",
             cost: "常設展免費入場（館內文創商品另計）",
             desc: "週一正常開館的超大型室內避寒聖地！常設展免費參觀（推薦 2F 思惟之室、1F 新羅金冠與高麗青瓷），館內暖氣充足且文創商店（MU:DS）極好逛，廣場水池還能遠拍南山首爾塔同框。",
             photoTip: "博物館正門大階梯與鏡池廣場可拍到建築框架與遠方南山首爾塔同框經典構圖。",
@@ -1202,7 +1206,7 @@
             tags: ["伯賢打卡", "無牛美食", "Notion 願望"],
             hours: "建議 19:00–21:30（土豆湯 24H 營業；Hannam KongKong 豆漿麵營業至 20:00）",
             cost: "土豆湯小鍋約 ₩30,000–35,000；豆漿麵約 ₩10,000–13,000；拍貼與 DIY 鑰匙圈依個人",
-            desc: "漢南洞夜場一次完成必買與必吃：① 拍韓式人生四格＋DIY 做人生四格鑰匙圈（key 圈）；② 晚餐吃 24H 漢南洞馬鈴薯排骨湯（土豆里脊湯，確認無牛精粉 다시다，最後加海苔炒飯）＋ Hannam KongKong 豆漿麵（註：若冬季無供應豆漿麵或已逾 20:00 則主攻土豆湯）。",
+            desc: "漢南洞夜場一次完成必買與必吃：① 拍韓式人生四格＋DIY 做人生四格鑰匙圈（key 圈）；② 晚餐吃 24H 漢南洞馬鈴薯排骨湯（土豆里脊湯，確認無牛精粉 다시다，最後加海苔炒飯）＋ Hannam KongKong 豆漿麵（註：營業至 20:00，若 20:00 後抵達或冬季無供應，直接改吃 24H 漢南洞馬鈴薯排骨湯）。",
             photoTip: "漢南洞街區燈光與人生四格拍貼機、DIY 鑰匙圈成品拍照留念。",
             foodTip: "必吃結合：24H 漢南洞土豆里脊湯、Hannam KongKong 豆漿麵（視冬季供應）；必買結合：人生四格鑰匙圈 DIY。",
             returnHotel: "首選：步行至「漢南站」搭京義中央線約 15 分鐘直達「孔德站」2 號出口（免轉車）；備案：步行至「漢江鎮站」搭 6 號線約 14 分直達孔德站。"
@@ -1322,7 +1326,7 @@
         transit: "孔德站 AREX 普通車直達仁川 T2（首選）",
         temp: "首爾 / 18:10 抵桃機",
         budgetKrw: 40000,
-        highlight: "11:00 前退房，大韓航空 KE2029 16:20 仁川 T2 起飛！採「飯店 B1 樂天超市買完塞行李 → 12:00 前孔德站 AREX 普通車直達仁川 T2」為首選，方便處理 3F 海關退稅查驗並走 SMARTPASS＋SeS 快速通關出境。",
+        highlight: "09:30–10:45 飯店 B1 樂天超市買完 → 10:45–11:00 回房裝箱與退房 → 12:00 前孔德站 AREX 普通車直達仁川 T2！大韓航空 KE2029 16:20 起飛，方便處理 3F 海關退稅查驗並走 SMARTPASS＋SeS 快速通關出境。",
         meals: {
           breakfast: "孔德周邊輕食 ／ MEGA coffee（純喝飲品）",
           lunch: "孔德站 豬肉湯飯（確認無牛骨）或 Mom's Touch 雞腿堡 ／ 仁川 T2 鮑魚粥",
@@ -1330,22 +1334,22 @@
           dinner: "KE2029 機上餐（16:20 起飛 → 18:10 抵桃園 T1）"
         },
         alerts: [
-          "1/6 為 1 月第 1 個週三，飯店 B1 樂天超市（Lotte Super）正常營業；退房前把伴手禮與超過 100ml 保養品／醬料全數塞入托運行李。",
+          "1/6 為 1 月第 1 個週三，飯店 B1 樂天超市（Lotte Super）正常營業；務必於 09:30–10:45 買完，10:45–11:00 回房將伴手禮與逾 100ml 保養品／醬料全數塞入托運行李並準時退房。",
           "16:20 起飛，請於 12:00 前於孔德站搭 AREX 普通車直達仁川 T2（約 63 分），13:15 前抵達；若有事後退稅單累計逾 ₩75,000 或螢幕提示海關查驗，須於 T2 3F F/G 櫃檯旁查驗後再托運。",
           "2026 行動電源安檢：每人限 2 顆（建議 ≤100Wh）、單獨裝夾鏈袋／貼絕緣膠帶隨身帶、禁放頭頂置物櫃且機上禁用；嚴禁攜帶肉乾、香腸、肉鬆與含肉塊調理包泡麵回台！"
         ],
         items: [
           {
             id: "d6-1",
-            name: "飯店 B1 樂天超市採買 & 11:00 前退房 & MEGA coffee",
+            name: "09:30–10:45 飯店 B1 樂天超市採買 → 10:45–11:00 回房裝箱退房",
             koCopy: "롯데슈퍼 공덕점",
-            address: "麻浦樂天城市飯店 B1 Lotte Super（10:00–23:00）",
-            transitNote: "直接搭飯店電梯下 B1 採買，買完回房把伴手禮與逾 100ml 液體裝箱後退房（最省力）",
+            address: "麻浦樂天城市飯店 B1 Lotte Super（10:00 起營業；09:30 可先整理行李下樓候場）",
+            transitNote: "搭飯店電梯下 B1 採買，10:45 回房把伴手禮與逾 100ml 液體裝箱後於 11:00 前退房（最省力）",
             transitBackup: "僅當無須海關查驗退稅品且想逛大包裝時，才改由孔德站搭 AREX 1 站（4 分）至首爾站逛樂天超市 ZETTAPLEX。",
             tags: ["必停", "Notion 願望"],
-            hours: "09:30–11:45",
+            hours: "09:30–10:45 採買 ｜ 10:45–11:00 回房裝箱與退房（12:00 前搭 AREX）",
             cost: "依伴手禮採買",
-            desc: "把行李箱剩餘空間裝滿海苔酥、蜂蜜奶油杏仁果、餅乾與無肉塊粉包泡麵，確認行動電源（每人限 2 顆）已取出放隨身包並單獨裝袋，再喝一杯告別首爾的 MEGA coffee！",
+            desc: "09:30–10:45 把行李箱剩餘空間裝滿海苔酥、蜂蜜奶油杏仁果、餅乾與無肉塊粉包泡麵；10:45–11:00 回房裝箱退房（確認行動電源每人限 2 顆取出放隨身包並單獨裝袋），再喝一杯告別首爾的 MEGA coffee，12:00 搭 AREX 赴機場！",
             photoTip: "",
             foodTip: "孔德站午餐（搭 AREX 前）：孔德站 5 號出口周邊「豬肉湯飯（돼지국밥，確認無牛骨）」或超商飯捲／飯糰。"
           },
@@ -1368,12 +1372,12 @@
     ];
 
     const DAY2_RELAXED_DATA = {
-      title: "景福宮 → 土俗村 → 歷史博物館 → 北村＆益善洞 → 德壽宮 → 清溪川夜景（少走從容版·預設）",
+      title: "景福宮・北村・雙宮漫步 → 清溪川夜景（少走從容版·預設）",
       transit: "5 號線直達光化門 (11分)＋步行",
       highlight: "已設為預設模式！不硬排早起穿韓服（視現場氣溫彈性決定），略過昌德宮少走 6,000 步；中午喝滾燙土俗村蔘雞湯、下午逛北村與益善洞暖氣咖啡廳，傍晚夜遊德壽宮後順路看清溪川夜間點燈，11 分鐘直達回飯店。",
       alerts: [
         "北村紅區 17:00 管制（罰款 ₩100,000），務必 16:00 前拍完轉往益善洞或德壽宮。",
-        "此模式約比五宮全制霸少走 6,000 步，不強制穿韓服，留出更多咖啡廳暖身與拍照從容度。"
+        "此模式約比三宮經典版少走 6,000 步，不強制穿韓服，留出更多咖啡廳暖身與拍照從容度。"
       ],
       items: [
         {
@@ -1382,7 +1386,7 @@
           koCopy: "서울 종로구 사직로 161",
           address: "서울 종로구 사직로 161",
           transitNote: "孔德站搭 5 號線直達「光化門站」2 號出口（11 分），步行 8 分",
-          transitBackup: "同五宮版：孔德站搭 5 號線至鐘路三街站轉 3 號線至「景福宮站」5 號出口少走冷風。",
+          transitBackup: "同三宮經典版：孔德站搭 5 號線至鐘路三街站轉 3 號線至「景福宮站」5 號出口少走冷風。",
           tags: ["必停", "Notion 願望", "拍照機位"],
           hours: "09:30–11:30",
           cost: "一般門票 ₩3,000（若現場氣溫許可改穿韓服則免費）",
@@ -1453,10 +1457,10 @@
     const DAY3_FACIAL_DATA = {
       title: "富川伯賢母校三校＆富川中央公園 → 合井 Mecenatpolis 午餐 → 弘大做臉／皮膚管理",
       transit: "5/1/7 號線 → 2 號線合井 → 弘大做臉 → AREX 回孔德 (3分)",
-      highlight: "Day 3 做臉版（已同步移除望遠市場）：上午走富川三校＋富川中央公園＋11:15 合井豚壽百純豬肉湯飯（可併點血腸），下午 15:00 弘大做臉／皮膚管理（順喝 Mega / Compose Coffee），18:30 晚餐吃弘大花蟹世界醬蟹（確認醬汁無牛精粉）＋橋村／BHC 炸雞 3 分鐘回孔德！",
+      highlight: "Day 3 做臉版（已同步移除望遠市場）：上午走富川三校＋富川中央公園＋11:25 合井豚壽百純豬肉湯飯（可併點血腸），下午 15:00 弘大做臉／皮膚管理（順喝 Mega / Compose Coffee），18:30 晚餐吃弘大花蟹世界醬蟹（確認醬汁無牛精粉）＋橋村／BHC 炸雞 3 分鐘回孔德！",
       meals: {
         breakfast: "孔德站超商鮪魚飯捲（참치마요）／優格 ＋ Mega / Compose Coffee",
-        lunch: "11:15 合井 Mecenatpolis：豚壽百純豬肉湯飯（돈수백，純豬肉白切肉片＋豚骨湯頭，可併點必吃榜血腸）",
+        lunch: "11:25 合井 Mecenatpolis：豚壽百純豬肉湯飯（돈수백，純豬肉白切肉片＋豚骨湯頭，可併點必吃榜血腸）",
         snack: "15:00 弘大下午茶：必吃榜 Mega Coffee 或 Compose Coffee（純飲品）",
         dinner: "18:30 弘大：必吃榜 弘大花蟹世界（醬蟹，出示無牛卡確認醬汁無牛精粉）＋ 必吃榜 橋村（Kyochon）或 BHC 炸雞（無牛口味，可內用或外帶）"
       },
@@ -1568,7 +1572,7 @@
     const SAFE_FOODS = [
       { day: "Day 01", name: "荒謬的生肉 明洞店", note: "純豬五花與梅花肉吃到飽；順喝 MEGA coffee 純飲品" },
       { day: "Day 02", name: "土俗村蔘雞湯／安國純豬辣雞食／鐘路三街布帳馬車", note: "純雞肉蔘雞湯、無牛下酒菜；順喝 Compose Coffee" },
-      { day: "Day 03", name: "合井 豚壽百純豬肉湯飯（併點血腸）＆ 弘大 花蟹世界醬蟹＋橋村／BHC 炸雞", note: "11:15 純豬白切肉片豚骨湯飯（併點血腸）、15:00 Mega/Compose Coffee、18:30 醬蟹（無牛醬汁）＋無牛口味炸雞" },
+      { day: "Day 03", name: "合井 豚壽百純豬肉湯飯（併點血腸）＆ 弘大 花蟹世界醬蟹＋橋村／BHC 炸雞", note: "11:25 純豬白切肉片豚骨湯飯（併點血腸）、15:00 Mega/Compose Coffee、18:30 醬蟹（無牛醬汁）＋無牛口味炸雞" },
       { day: "Day 04", name: "望遠市場早午餐 & 聖水洞無牛冷麵", note: "手工刀削麵、糖餅、草莓葡萄、血腸、年糕（確認無牛精粉）＆聖水冷麵（純水梨蘿蔔湯底／拌冷麵）" },
       { day: "Day 04", name: "漢南洞 24H 土豆里脊湯 & Hannam KongKong 豆漿麵", note: "豬脊骨馬鈴薯湯（確認無牛精粉）＋ 豆漿麵（視冬季供應）" },
       { day: "Day 05", name: "12:00 伯賢五花肉（狎鷗亭濟州家）& Kamong Cafe", note: "新沙洞 588-12 濟州厚切純豬五花（原元祖奶奶已刪）＋ 午後華夫餅咖啡" },
@@ -2066,7 +2070,7 @@
             <span class="text-[13px] font-semibold text-[#475569]">Day 02 路線模式</span>
             <div class="inline-flex rounded-xl bg-[#F5F6F8] p-1 border border-[#E2E8F0]">
               <button data-d2mode="relaxed" class="d2-mode-btn px-3 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 ${state.day2Mode === "relaxed" ? "bg-[#B8332A] text-white" : "text-[#475569] hover:text-[#0F172A]"}">少走從容版（預設·略過昌德宮）</button>
-              <button data-d2mode="palace" class="d2-mode-btn px-3 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 ${state.day2Mode !== "relaxed" ? "bg-[#B8332A] text-white" : "text-[#475569] hover:text-[#0F172A]"}">一日五宮全制霸</button>
+              <button data-d2mode="palace" class="d2-mode-btn px-3 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 ${state.day2Mode !== "relaxed" ? "bg-[#B8332A] text-white" : "text-[#475569] hover:text-[#0F172A]"}">景福宮・北村・三宮經典</button>
             </div>
           </div>
         ` : ""}
@@ -2075,7 +2079,7 @@
             <span class="text-[13px] font-semibold text-[#475569]">Day 03 下午模式</span>
             <div class="inline-flex rounded-xl bg-[#F5F6F8] p-1 border border-[#E2E8F0]">
               <button data-d3mode="standard" class="d3-mode-btn px-3 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 ${state.day3Mode !== "facial" ? "bg-[#B8332A] text-white" : "text-[#475569] hover:text-[#0F172A]"}">原計劃版（預設·延南洞＆弘大逛街）</button>
-              <button data-d3mode="facial" class="d3-mode-btn px-3 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 ${state.day3Mode === "facial" ? "bg-[#B8332A] text-white" : "text-[#475569] hover:text-[#0F172A]"}">弘大做臉版（16:00 皮膚管理）</button>
+              <button data-d3mode="facial" class="d3-mode-btn px-3 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 ${state.day3Mode === "facial" ? "bg-[#B8332A] text-white" : "text-[#475569] hover:text-[#0F172A]"}">弘大做臉版（15:00 皮膚管理）</button>
             </div>
           </div>
         ` : ""}
@@ -2655,8 +2659,8 @@
         ? "午：土俗村蔘雞湯(純雞)／晚：光化門豚壽百純豬或清溪川구도로통닭烤雞"
         : "午：光化門／安國純豬雞韓食／晚：市廳或清溪川純豬雞";
       const d3Core = isFacial
-        ? "09:20 富川三校(中興小學/中學/中原高中) → 10:15 富川中央公園 → 11:15 合井 Mecenatpolis 午餐 → 15:00 弘大做臉／皮膚管理"
-        : "09:20 富川三校(中興小學/中學/中原高中，僅拍外觀) → 10:15 富川中央公園 → 11:15 合井 Mecenatpolis 午餐 → 延南洞＆弘大逛街";
+        ? "09:20 富川三校(中興小學/中學/中原高中) → 10:15 富川中央公園 → 11:25 合井 Mecenatpolis 午餐 → 15:00 弘大做臉／皮膚管理"
+        : "09:20 富川三校(中興小學/中學/中原高中，僅拍外觀) → 10:15 富川中央公園 → 11:25 合井 Mecenatpolis 午餐 → 延南洞＆弘大逛街";
 
       const rows = isAlt ? window.ALT_DAYS_DATA.map(d => {
         const shortTemp = d.temp.replace("首爾 ", "").replace("京畿道富川 ", "");
@@ -2693,7 +2697,7 @@
           alert: "1/1 換錢所恐縮短營業(備案飯店24H WOWPASS)；N首爾塔展望台1/1–3/31閉館"
         },
         {
-          day: `D2 1/2(六)<br>-5~2°C<br><span style="color:#B8332A">[${isRelaxed ? "從容" : "五宮"}]</span>`,
+          day: `D2 1/2(六)<br>-5~2°C<br><span style="color:#B8332A">[${isRelaxed ? "雙宮從容" : "三宮經典"}]</span>`,
           core: d2Core,
           meal: `${d2Meal}／飲：Compose／晚可順訪鐘路三街布帳馬車(無牛)`,
           transit: "孔德5號線→光化門(11分)／德壽宮步行4分清溪川／光化門5號線直回孔德",
@@ -2711,7 +2715,7 @@
           core: "09:45 望遠市場(早午餐) → 12:45 二村國立中央博物館(室內避寒) → 15:45 聖水洞商圈(移除KWANGYA) → 19:00 漢南洞夜場(人生四格/DIY key圈/晚餐)",
           meal: "早午：望遠刀削麵/糖餅/草莓葡萄/血腸/年糕(無牛粉)／點：聖水冷麵(無牛湯)／晚：24H漢南土豆里脊湯＋豆漿麵",
           transit: "孔德6號線望遠→京義中央線二村→2號線聖水→京義中央線漢南→15分直回孔德",
-          alert: "博物館週一正常開館；年糕與聖水冷麵必確認無牛湯底；豆漿麵視冬季供應"
+          alert: "博物館週一(09:30–17:30)開館；年糕與聖水冷麵確認無牛；豆漿麵至20:00"
         },
         {
           day: "D5 1/5(二)<br>-5~2°C",
@@ -2722,7 +2726,7 @@
         },
         {
           day: "D6 1/6(三)<br>18:10返台",
-          core: "09:30 飯店 B1 Lotte Super 補貨裝箱 → 11:00 前退房 → 12:00 孔德 AREX 直達 ICN T2 → 3F 退稅/SMARTPASS/SeS → 16:20 KE2029 起飛",
+          core: "09:30–10:45 飯店 B1 Lotte Super 採買 → 10:45–11:00 回房裝箱退房 → 12:00 孔德 AREX 直達 ICN T2 → 16:20 KE2029 起飛",
           meal: "早：MEGA／午：孔德豬肉湯飯(可併點血腸)或機場鮑魚粥／晚：KE2029 機上餐",
           transit: "孔德站 AREX 普通車直達 ICN T2 (約63分，13:15 前抵機場)",
           alert: "退稅：掛行李條→F/G海關查驗蓋章→托運→250/253領款；禁帶肉品回台"
