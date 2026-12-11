@@ -27,3 +27,19 @@ window.FOOD_VENUES = [
   { id: 22, slug: "gongdeok-gukbap", name: "孔德站 豬肉湯飯", koName: "공덕 돼지국밥", area: "孔德／麻浦", type: "restaurant", typeLabel: "餐廳", days: [6], plan: "both", beefStatus: "check", dishes: "豬肉湯飯（可併點血腸）、超商鮪魚飯捲", address: "孔德站 5 號出口周邊（座標為麻浦樂天飯店位置）", hoursKind: "suggested", hoursText: "", costText: "", note: "Day 6 搭 AREX 前的暖胃午餐，也是行程反覆出現的宵夜／早午餐備案；確認無牛骨。", lat: 37.5432, lng: 126.9516, photo: null },
   { id: 23, slug: "bonjuk-incheon", name: "本粥 仁川機場 T2", koName: "본죽", area: "仁川機場 T2", type: "restaurant", typeLabel: "餐廳", days: [6], plan: "original", beefStatus: "safe", dishes: "鮑魚粥、蔬菜粥", address: "仁川國際機場 T2 管制區 3F 美食廣場", hoursKind: "suggested", hoursText: "", costText: "", note: "登機前暖胃收尾；同區避開牛骨雪濃湯與牛肉拌飯。", lat: 37.4682, lng: 126.4342, photo: null }
 ];
+
+// 拍照機位分頁（2026-12-11）：動態載入 data/photo-spots.js 與 js/photo-spots.js。
+// js/photo-spots.js 載入後會自行在分頁列注入「拍照機位」按鈕、並在美食站區塊後注入分頁內容；
+// index.html 本次未改動（全文 216KB，Contents API 單次寫入受限），瀏覽器呈現結果與直接寫入 index.html 相同。
+(function () {
+  function loadScript(src, done) {
+    var s = document.createElement("script");
+    s.src = src;
+    s.onload = done;
+    s.onerror = function () { /* 拍照機位分頁載入失敗時不影響其他分頁 */ };
+    document.head.appendChild(s);
+  }
+  loadScript("./data/photo-spots.js?v=20261211-1", function () {
+    loadScript("./js/photo-spots.js?v=20261211-1");
+  });
+})();
