@@ -1,9 +1,13 @@
 // js/photo-spots.js — 首爾拍照機位分頁渲染（資料見 data/photo-spots.js；快照日期 2026-12-11）
 // 只渲染 17 個行程沿線機位：Day 1-6／原版／方案 2 篩選、Leaflet 編號圖釘、機位卡片。
 // 照片為可驗證來源的實景照；photo 為 null 者卡片顯示「尚無實景照片・待補」。
+// 注入方式：本檔由 data/food-venues.js 末尾的載入器動態載入；載入後自行在分頁列注入
+// 「拍照機位」按鈕、並在美食站區塊後注入分頁內容（index.html 本次未改動，主程式的
+// setTab／state 不在全域可及範圍，注入的按鈕因此自帶一份與 setTab 等效的切換邏輯）。
 (function () {
   if (!window.PHOTO_SPOTS) return;
 
+  var STORAGE_KEY = "seoul_winter_2027_mapo_v5";
   var spotDayFilter = "all";
   var spotPlanFilter = "all";
   var photoMapInstance = null;
@@ -82,8 +86,7 @@
       photoMapLayer = L.layerGroup().addTo(photoMapInstance);
     }
     photoMapLayer.clearLayers();
-    var hotel = { lat: 37.5432, lng: 126.9516 };
-    L.marker([hotel.lat, hotel.lng]).bindPopup("<strong>麻浦樂天城市飯店（孔德站）</strong><br><span style=\"font-size:12px;color:#555;\">行程基地</span>").addTo(photoMapLayer);
+    L.marker([37.5432, 126.9516]).bindPopup("<strong>麻浦樂天城市飯店（孔德站）</strong><br><span style=\"font-size:12px;color:#555;\">行程基地</span>").addTo(photoMapLayer);
     filteredSpots().forEach(function (s) {
       var icon = L.divIcon({
         className: "",
@@ -104,21 +107,82 @@
     }, 60);
   }
 
+  // 與主程式 setTab 等效的切換邏輯（主程式的 setTab 不在全域可及範圍）。
+  function switchToPhotoTab() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      saved.activeTab = "photo-spots";
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+    } catch (e) {}
+    document.body.classList.remove("printing-a4");
+    document.querySelectorAll(".tab-panel").forEach(function (p) {
+      p.classList.toggle("hidden", p.id !== "tab-photo-spots");
+    });
+    document.querySelectorAll(".tab-btn").forEach(function (btn) {
+      var active = btn.dataset.tab === "photo-spots";
+      btn.classList.toggle("bg-[#B8332A]", active);
+      btn.classList.toggle("text-white", active);
+      btn.classList.toggle("text-[#475569]", !active);
+      btn.classList.toggle("hover:bg-[#EEF1F4]", !active);
+    });
+    setTimeout(renderPhotoMap, 80);
+  }
+
+  function injectPhotoSpotsUI() {
+    if (document.getElementById("tab-photo-spots")) return;
+    var foodBtn = document.querySelector('.tab-btn[data-tab="food-station"]');
+    if (foodBtn) {
+      var btn = document.createElement("button");
+      btn.setAttribute("data-tab", "photo-spots");
+      btn.className = "tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EEF1F4]";
+      btn.innerHTML = '<i data-lucide="camera" class="w-4 h-4"></i><span>拍照機位</span>';
+      btn.addEventListener("click", switchToPhotoTab);
+      foodBtn.insertAdjacentElement("afterend", btn);
+      if (window.lucide) lucide.createIcons();
+    }
+    var foodSection = document.getElementById("tab-food-station");
+    if (foodSection) {
+      var section = document.createElement("section");
+      section.id = "tab-photo-spots";
+      section.className = "tab-panel hidden space-y-4";
+      section.innerHTML =
+        '<div class="bg-white rounded-2xl border border-[#E2E8F0] p-4 sm:p-5 shadow-sm">' +
+          '<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">' +
+            '<div><h2 class="text-lg font-bold text-gray-900">首爾拍照機位 · 17 個行程沿線機位</h2>' +
+            '<p class="text-xs sm:text-sm text-gray-600 mt-0.5">只收行程裡實際會經過的拍照點：最佳時間、光線方向與適合鏡頭都寫在卡片上；圖釘已標在下方地圖（紅色編號圖釘，飯店基地為預設圖釘）。照片為可驗證來源的實景照；標「尚無實景照片・待補」者代表查無可驗證的實景照。</p></div>' +
+            '<span id="photo-spot-count" class="text-xs font-semibold text-[#B8332A] whitespace-nowrap"></span>' +
+          "</div>" +
+          '<div class="flex flex-wrap gap-1.5 mt-3" id="photo-spot-day-bar"></div>' +
+          '<div class="flex flex-wrap gap-1.5 mt-2" id="photo-spot-plan-bar"></div>' +
+        "</div>" +
+        '<div class="bg-white rounded-2xl border border-[#E2E8F0] p-4 sm:p-5 shadow-sm">' +
+          '<div class="flex items-center justify-between gap-2 mb-2"><div class="text-sm font-semibold text-gray-900">機位地圖</div>' +
+          '<button id="photo-map-reset" class="px-2.5 py-1 rounded-lg text-xs font-medium border border-[#E2E8F0] bg-[#F5F6F8] hover:bg-[#EEF1F4] text-gray-700">首爾全覽</button></div>' +
+          '<div id="photo-map" class="w-full rounded-xl overflow-hidden border border-[#E2E8F0]" style="height: 280px;"></div>' +
+        "</div>" +
+        '<div id="photo-spot-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>';
+      foodSection.insertAdjacentElement("afterend", section);
+    }
+  }
+
+  function savedActiveTab() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      return saved.activeTab || null;
+    } catch (e) { return null; }
+  }
+
   function initPhotoSpots() {
+    injectPhotoSpotsUI();
     renderPhotoSpotBars();
     renderPhotoSpots();
-    var tabBtn = document.querySelector('.tab-btn[data-tab="photo-spots"]');
-    if (tabBtn) {
-      tabBtn.addEventListener("click", function () { setTimeout(renderPhotoMap, 80); });
-    }
     var resetBtn = document.getElementById("photo-map-reset");
     if (resetBtn) {
       resetBtn.addEventListener("click", function () {
         if (photoMapInstance) photoMapInstance.setView([37.5450, 126.9850], 11, { animate: true });
       });
     }
-    var panel = document.getElementById("tab-photo-spots");
-    if (panel && !panel.classList.contains("hidden")) renderPhotoMap();
+    if (savedActiveTab() === "photo-spots") switchToPhotoTab();
   }
 
   if (document.readyState === "loading") {
