@@ -326,6 +326,22 @@
         <div id="food-map" class="w-full rounded-xl overflow-hidden border border-[#E2E8F0]" style="height: 280px;"></div>
       </div>
 
+      <!-- 行程店家 · 23 間（首爾冬季美食整理空間快照，2026-12-11；後續新增不自動同步） -->
+      <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-gray-900">行程店家 · 23 間</h3>
+            <p class="text-xs sm:text-sm text-gray-600 mt-0.5">行程裡實際會去的餐廳、咖啡店與市場，圖釘已標在上方地圖（綠色編號圖釘）。照片為店面實景；標「尚無實景照片・待補」者代表查無可驗證的店面照。</p>
+          </div>
+          <span id="food-venue-count" class="text-xs font-semibold text-[#B8332A] whitespace-nowrap"></span>
+        </div>
+        <div class="flex flex-wrap gap-1.5 mt-3" id="food-venue-day-bar"></div>
+        <div class="flex flex-wrap gap-1.5 mt-2" id="food-venue-plan-bar"></div>
+        <div class="flex flex-wrap gap-1.5 mt-2" id="food-venue-type-bar"></div>
+      </div>
+
+      <div id="food-venue-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+
       <div id="food-station-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
     </section>
 
@@ -823,6 +839,7 @@
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
 
   <script src="./data/plan-alt.js?v=20261208-2"></script>
+  <script src="./data/food-venues.js?v=20261211-1"></script>
   <script>
     const HOTEL_HOME = {
       name: "麻浦樂天城市飯店（孔德站）",
@@ -1530,43 +1547,43 @@
     ];
 
     const FOOD_STATION_ITEMS = [
-      { ko: "떡볶이", zh: "炒年糕", status: "check", note: "部分高湯加牛肉粉 다시다", cat: "韓式小吃" },
-      { ko: "김밥", zh: "紫菜包飯", status: "check", note: "避開牛肉口味", cat: "韓式小吃" },
+      { ko: "떡볶이", zh: "炒年糕", status: "check", note: "部分高湯加牛肉粉 다시다", cat: "韓式小吃", img: "https://upload.wikimedia.org/wikipedia/commons/5/56/Korean.snacks-Tteokbokki-08.jpg" },
+      { ko: "김밥", zh: "紫菜包飯", status: "check", note: "避開牛肉口味", cat: "韓式小吃", img: "https://upload.wikimedia.org/wikipedia/commons/7/71/Gimbap_02.jpg" },
       { ko: "튀김", zh: "炸物", status: "safe", cat: "韓式小吃" },
-      { ko: "순대국밥", zh: "血腸湯飯", status: "check", note: "確認純豬骨湯無牛骨", cat: "韓式湯飯" },
-      { ko: "돼지국밥", zh: "豬肉湯飯", status: "check", note: "部分店家湯底混牛骨", cat: "韓式湯飯" },
-      { ko: "삼계탕", zh: "蔘雞湯", status: "safe", cat: "韓式湯飯" },
-      { ko: "뼈해장국", zh: "脊骨湯", status: "check", note: "確認不含牛肉粉 다시다", cat: "韓式湯飯" },
-      { ko: "순두부찌개", zh: "嫩豆腐湯", status: "check", note: "確認海鮮／豬肉底", cat: "韓式湯飯" },
+      { ko: "순대국밥", zh: "血腸湯飯", status: "check", note: "確認純豬骨湯無牛骨", cat: "韓式湯飯", img: "https://upload.wikimedia.org/wikipedia/commons/1/14/Korean_soup_Sundae_gukbap_01.jpg" },
+      { ko: "돼지국밥", zh: "豬肉湯飯", status: "check", note: "部分店家湯底混牛骨", cat: "韓式湯飯", img: "https://upload.wikimedia.org/wikipedia/commons/2/2e/Dwaeji-gukbap_1.jpg" },
+      { ko: "삼계탕", zh: "蔘雞湯", status: "safe", cat: "韓式湯飯", img: "https://upload.wikimedia.org/wikipedia/commons/9/9e/Korean_soup-Samgyetang-13.jpg" },
+      { ko: "뼈해장국", zh: "脊骨湯", status: "check", note: "確認不含牛肉粉 다시다", cat: "韓式湯飯", img: "https://upload.wikimedia.org/wikipedia/commons/4/45/Ppyeohaejangguk_20240929_001.jpg" },
+      { ko: "순두부찌개", zh: "嫩豆腐湯", status: "check", note: "確認海鮮／豬肉底", cat: "韓式湯飯", img: "https://upload.wikimedia.org/wikipedia/commons/3/33/Korean_stew-Sundubu_jjigae-05.jpg" },
       { ko: "한우국밥", zh: "韓牛湯飯", status: "beef", note: "含牛肉", cat: "韓式湯飯" },
-      { ko: "설렁탕", zh: "雪濃湯（牛骨湯）", status: "beef", note: "牛骨熬湯", cat: "韓式湯飯" },
-      { ko: "칼국수", zh: "刀削麵", status: "safe", cat: "麵食" },
-      { ko: "닭칼국수", zh: "雞湯刀削麵", status: "safe", cat: "麵食" },
-      { ko: "물냉면", zh: "湯冷麵", status: "check", note: "湯底常含牛骨高湯", cat: "麵食" },
+      { ko: "설렁탕", zh: "雪濃湯（牛骨湯）", status: "beef", note: "牛骨熬湯", cat: "韓式湯飯", img: "https://upload.wikimedia.org/wikipedia/commons/3/3d/Seolleongtang.jpg" },
+      { ko: "칼국수", zh: "刀削麵", status: "safe", cat: "麵食", img: "https://upload.wikimedia.org/wikipedia/commons/f/fc/Kal-guksu_1.jpg" },
+      { ko: "닭칼국수", zh: "雞湯刀削麵", status: "safe", cat: "麵食", img: "https://upload.wikimedia.org/wikipedia/commons/9/99/%EB%8B%AD%EC%B9%BC%EA%B5%AD%EC%88%98.jpg" },
+      { ko: "물냉면", zh: "湯冷麵", status: "check", note: "湯底常含牛骨高湯", cat: "麵食", img: "https://upload.wikimedia.org/wikipedia/commons/1/18/Mulnaengmyeon_20221210_001.jpg" },
       { ko: "메밀냉면", zh: "蕎麥冷麵", status: "check", note: "湯底常含牛骨高湯", cat: "麵食" },
-      { ko: "비빔냉면", zh: "拌冷麵", status: "check", note: "部分配肉片為牛肉", cat: "麵食" },
-      { ko: "라멘", zh: "日式拉麵", status: "safe", cat: "日式麵食" },
-      { ko: "소바", zh: "蕎麥麵 SOBA", status: "safe", cat: "日式麵食" },
-      { ko: "우동", zh: "烏龍麵", status: "safe", cat: "日式麵食" },
-      { ko: "츠케멘", zh: "日式沾麵", status: "safe", cat: "日式麵食" },
-      { ko: "생연어덮밥", zh: "生鮭魚蓋飯", status: "safe", cat: "蓋飯／粥品" },
+      { ko: "비빔냉면", zh: "拌冷麵", status: "check", note: "部分配肉片為牛肉", cat: "麵食", img: "https://upload.wikimedia.org/wikipedia/commons/9/9f/KOCIS_Bibim-naengmyeon_Spicy_Mixed_Buckwheat_Noodles_%284594769498%29.jpg" },
+      { ko: "라멘", zh: "日式拉麵", status: "safe", cat: "日式麵食", img: "https://upload.wikimedia.org/wikipedia/commons/5/54/Ramen_Bowl.jpg" },
+      { ko: "소바", zh: "蕎麥麵 SOBA", status: "safe", cat: "日式麵食", img: "https://upload.wikimedia.org/wikipedia/commons/7/73/Two_bowls_of_soba_noodles_with_chopsticks.jpg" },
+      { ko: "우동", zh: "烏龍麵", status: "safe", cat: "日式麵食", img: "https://upload.wikimedia.org/wikipedia/commons/b/ba/Udon_by_udono.jpg" },
+      { ko: "츠케멘", zh: "日式沾麵", status: "safe", cat: "日式麵食", img: "https://upload.wikimedia.org/wikipedia/commons/7/7e/Tsukemen_bowls.jpg" },
+      { ko: "생연어덮밥", zh: "生鮭魚蓋飯", status: "safe", cat: "蓋飯／粥品", img: "https://upload.wikimedia.org/wikipedia/commons/a/a8/Salmon_don_of_Nakau.jpg" },
       { ko: "간장새우덮밥", zh: "醬油蝦蓋飯", status: "safe", cat: "蓋飯／粥品" },
-      { ko: "카이센동", zh: "日式生魚海鮮丼飯", status: "safe", cat: "蓋飯／粥品" },
-      { ko: "덮밥", zh: "蓋飯", status: "check", note: "依主菜確認無牛", cat: "蓋飯／粥品" },
-      { ko: "규동", zh: "日式肥牛蓋飯", status: "beef", note: "含牛肉", cat: "蓋飯／粥品" },
+      { ko: "카이센동", zh: "日式生魚海鮮丼飯", status: "safe", cat: "蓋飯／粥品", img: "https://upload.wikimedia.org/wikipedia/commons/a/a9/Kaisen-don_in_Busan.jpg" },
+      { ko: "덮밥", zh: "蓋飯", status: "check", note: "依主菜確認無牛", cat: "蓋飯／粥品", img: "https://upload.wikimedia.org/wikipedia/commons/9/9b/Jangeo-deopbap.jpg" },
+      { ko: "규동", zh: "日式肥牛蓋飯", status: "beef", note: "含牛肉", cat: "蓋飯／粥品", img: "https://upload.wikimedia.org/wikipedia/commons/4/45/Gyuu-don_001.jpg" },
       { ko: "곱창덮밥", zh: "肥腸蓋飯", status: "beef", note: "多為牛腸", cat: "蓋飯／粥品" },
-      { ko: "전복죽", zh: "鮑魚粥", status: "safe", cat: "蓋飯／粥品" },
-      { ko: "텐동", zh: "日式天婦羅蓋飯", status: "safe", cat: "蓋飯／粥品" },
-      { ko: "돈카츠", zh: "炸豬排", status: "safe", cat: "日式／西式" },
-      { ko: "초밥", zh: "壽司", status: "safe", cat: "日式／西式" },
-      { ko: "샐러드", zh: "沙拉", status: "safe", cat: "輕食／西式" },
-      { ko: "샌드위치", zh: "三明治", status: "safe", cat: "輕食／西式" },
-      { ko: "햄버거", zh: "漢堡", status: "check", note: "確認改選雞肉／魚排", cat: "輕食／西式" },
-      { ko: "한식뷔페", zh: "韓式自助餐", status: "check", note: "夾菜時留意牛肉料理", cat: "其他料理" },
-      { ko: "만두", zh: "餃子", status: "check", note: "確認豬肉／泡菜餡", cat: "其他料理" },
-      { ko: "베트남 쌀국수", zh: "越南河粉", status: "check", note: "傳統湯底多為牛骨", cat: "異國料理" },
-      { ko: "피시볼 누들", zh: "魚丸麵", status: "safe", cat: "異國料理" },
-      { ko: "팟카파오", zh: "泰國打拋飯", status: "safe", note: "點豬／雞肉口味", cat: "異國料理" }
+      { ko: "전복죽", zh: "鮑魚粥", status: "safe", cat: "蓋飯／粥品", img: "https://upload.wikimedia.org/wikipedia/commons/4/42/Korean_abalone_porridge-Jeonbokjuk-01A.jpg" },
+      { ko: "텐동", zh: "日式天婦羅蓋飯", status: "safe", cat: "蓋飯／粥品", img: "https://upload.wikimedia.org/wikipedia/commons/2/25/Tendon_one_meal.jpg" },
+      { ko: "돈카츠", zh: "炸豬排", status: "safe", cat: "日式／西式", img: "https://upload.wikimedia.org/wikipedia/commons/6/62/Tonkatsu_by_ayustety_in_Tokyo.jpg" },
+      { ko: "초밥", zh: "壽司", status: "safe", cat: "日式／西式", img: "https://upload.wikimedia.org/wikipedia/commons/7/7a/Various_sushi%2C_beautiful_October_night_at_midnight.jpg" },
+      { ko: "샐러드", zh: "沙拉", status: "safe", cat: "輕食／西式", img: "https://upload.wikimedia.org/wikipedia/commons/9/94/Salad_platter.jpg" },
+      { ko: "샌드위치", zh: "三明治", status: "safe", cat: "輕食／西式", img: "https://upload.wikimedia.org/wikipedia/commons/f/f8/Sandwich_on_a_cutting_board.jpg" },
+      { ko: "햄버거", zh: "漢堡", status: "check", note: "確認改選雞肉／魚排", cat: "輕食／西式", img: "https://upload.wikimedia.org/wikipedia/commons/6/62/NCI_Visuals_Food_Hamburger.jpg" },
+      { ko: "한식뷔페", zh: "韓式自助餐", status: "check", note: "夾菜時留意牛肉料理", cat: "其他料理", img: "https://upload.wikimedia.org/wikipedia/commons/a/a4/KOREAN_BUFFET_AT_MOUNT_CHILBO_DPRK_NORTH_KOREA_OCT_2012_%288647543485%29.jpg" },
+      { ko: "만두", zh: "餃子", status: "check", note: "確認豬肉／泡菜餡", cat: "其他料理", img: "https://upload.wikimedia.org/wikipedia/commons/6/63/Korean_mandu_dumplings.jpg" },
+      { ko: "베트남 쌀국수", zh: "越南河粉", status: "check", note: "傳統湯底多為牛骨", cat: "異國料理", img: "https://upload.wikimedia.org/wikipedia/commons/5/53/Pho-Beef-Noodles-2008.jpg" },
+      { ko: "피시볼 누들", zh: "魚丸麵", status: "safe", cat: "異國料理", img: "https://upload.wikimedia.org/wikipedia/commons/b/bf/Fish_Ball_Noodle.JPG" },
+      { ko: "팟카파오", zh: "泰國打拋飯", status: "safe", note: "點豬／雞肉口味", cat: "異國料理", img: "https://upload.wikimedia.org/wikipedia/commons/a/a4/Kraphao_mu_khai_dao.jpg" },
     ];
 
     const SAFE_FOODS = [
@@ -2542,6 +2559,22 @@
         if (isSel) m.openPopup();
       });
 
+      if (window.FOOD_VENUES) {
+        FOOD_VENUES.forEach((v, idx) => {
+          const vIcon = L.divIcon({
+            className: "",
+            html: `<div class="custom-pin" style="background:#245C4B;">${idx + 1}</div>`,
+            iconSize: [28, 28],
+            iconAnchor: [14, 14]
+          });
+          const vNaver = `https://map.naver.com/p/search/${encodeURIComponent(v.koName)}`;
+          const vGoogle = `https://www.google.com/maps/search/?api=1&query=${v.lat},${v.lng}`;
+          L.marker([v.lat, v.lng], { icon: vIcon })
+            .bindPopup(`<strong>${idx + 1}. ${v.name}</strong><br><span style="font-size:12px;color:#555;">${v.koName} · ${v.area}<br>${v.dishes}</span><br><a href="${vNaver}" target="_blank" rel="noopener">NAVER 搜店</a> · <a href="${vGoogle}" target="_blank" rel="noopener">Google 導航</a>`)
+            .addTo(foodMapLayer);
+        });
+      }
+
       setTimeout(() => {
         if (!foodMapInstance) return;
         foodMapInstance.invalidateSize();
@@ -2587,6 +2620,7 @@
         return `
           <div class="bg-white rounded-2xl border ${item.status === "beef" ? "border-[#F0D5CE] bg-[#FFFDFC]" : "border-[#E2E8F0]"} p-4 shadow-sm flex flex-col justify-between gap-3">
             <div>
+              ${item.img ? `<img src="${item.img}" alt="${item.zh}實景照片" loading="lazy" class="w-full h-28 object-cover rounded-xl mb-2" onerror="this.style.display='none'">` : `<div class="w-full h-10 rounded-xl bg-[#F5F6F8] text-[11px] text-gray-400 flex items-center justify-center mb-2">尚無實景照片・待補</div>`}
               <div class="flex items-center justify-between gap-2">
                 <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-gray-100 text-gray-600">${item.cat}</span>
                 <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md ${b.cls}">${b.text}</span>
@@ -2640,6 +2674,88 @@
         renderFoodStation();
       });
     });
+
+    // 行程店家 (23 間，資料見 data/food-venues.js；快照日期 2026-12-11)
+    let venueDayFilter = "all";
+    let venuePlanFilter = "all";
+    let venueTypeFilter = "all";
+    const VENUE_TYPE_LABELS = { restaurant: "餐廳", cafe: "咖啡甜點", market: "市場", street: "街頭小吃" };
+    function venueBeefBadge(s) {
+      return s === "safe" ? { text: "無牛安心", cls: "bg-[#EBF3F0] text-[#245C4B]" }
+        : s === "check" ? { text: "需確認", cls: "bg-[#FEF7E6] text-[#9A6700]" }
+        : { text: "含牛避雷", cls: "bg-[#FFF0EC] text-[#A83820]" };
+    }
+    function renderFoodVenueBars() {
+      const dayBar = document.getElementById("food-venue-day-bar");
+      const planBar = document.getElementById("food-venue-plan-bar");
+      const typeBar = document.getElementById("food-venue-type-bar");
+      if (!dayBar || !window.FOOD_VENUES) return;
+      const mkBtn = (label, active, onclick) => `<button class="px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${active ? "bg-[#B8332A] text-white border-[#B8332A]" : "bg-[#F5F6F8] text-gray-700 border-[#E2E8F0] hover:bg-[#EEF1F4]"}">${label}</button>`;
+      dayBar.innerHTML = ["all", 1, 2, 3, 4, 5, 6].map(d => {
+        const label = d === "all" ? "全部天數" : `Day ${d}`;
+        return `<span data-vday="${d}">${mkBtn(label, String(venueDayFilter) === String(d))}</span>`;
+      }).join("");
+      planBar.innerHTML = [["all", "原版＋方案 2"], ["original", "原版"], ["alt", "方案 2"], ["both", "兩版共通"]].map(([v, l]) =>
+        `<span data-vplan="${v}">${mkBtn(l, venuePlanFilter === v)}</span>`).join("");
+      typeBar.innerHTML = [["all", "全部類型"], ["restaurant", "餐廳"], ["cafe", "咖啡甜點"], ["market", "市場"], ["street", "街頭小吃"]].map(([v, l]) =>
+        `<span data-vtype="${v}">${mkBtn(l, venueTypeFilter === v)}</span>`).join("");
+      dayBar.querySelectorAll("[data-vday]").forEach(el => el.addEventListener("click", () => { venueDayFilter = el.dataset.vday === "all" ? "all" : Number(el.dataset.vday); renderFoodVenueBars(); renderFoodVenues(); }));
+      planBar.querySelectorAll("[data-vplan]").forEach(el => el.addEventListener("click", () => { venuePlanFilter = el.dataset.vplan; renderFoodVenueBars(); renderFoodVenues(); }));
+      typeBar.querySelectorAll("[data-vtype]").forEach(el => el.addEventListener("click", () => { venueTypeFilter = el.dataset.vtype; renderFoodVenueBars(); renderFoodVenues(); }));
+    }
+    function renderFoodVenues() {
+      const grid = document.getElementById("food-venue-grid");
+      const countEl = document.getElementById("food-venue-count");
+      if (!grid || !window.FOOD_VENUES) return;
+      const filtered = FOOD_VENUES.filter(v => {
+        const okDay = venueDayFilter === "all" || v.days.includes(venueDayFilter);
+        const okPlan = venuePlanFilter === "all" || v.plan === venuePlanFilter || v.plan === "both";
+        const okType = venueTypeFilter === "all" || v.type === venueTypeFilter;
+        return okDay && okPlan && okType;
+      });
+      if (countEl) countEl.textContent = `顯示 ${filtered.length} / ${FOOD_VENUES.length} 間`;
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="col-span-full text-center text-sm text-gray-500 py-8 bg-white rounded-2xl border border-[#E2E8F0]">找不到符合條件的店家</div>';
+        return;
+      }
+      grid.innerHTML = filtered.map(v => {
+        const b = venueBeefBadge(v.beefStatus);
+        const naverUrl = `https://map.naver.com/p/search/${encodeURIComponent(v.koName)}`;
+        const googleUrl = `https://www.google.com/maps/search/?api=1&query=${v.lat},${v.lng}`;
+        const hoursLabel = v.hoursKind === "business" ? "營業時間" : "行程時段";
+        const planLabel = v.plan === "original" ? "原版" : v.plan === "alt" ? "方案 2" : "兩版共通";
+        const dayLabel = v.days.map(d => `Day ${d}`).join("・");
+        const photoHtml = v.photo
+          ? `<img src="${v.photo}" alt="${v.name}實景照片" loading="lazy" class="w-full h-36 object-cover rounded-xl mb-2" onerror="this.style.display='none'">${v.photoNote ? `<div class="text-[11px] text-gray-400 mb-1">${v.photoNote}</div>` : ""}`
+          : `<div class="w-full h-16 rounded-xl bg-[#F5F6F8] text-[11px] text-gray-400 flex items-center justify-center mb-2">尚無實景照片・待補</div>`;
+        return `
+          <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4 shadow-sm flex flex-col justify-between gap-3">
+            <div>
+              ${photoHtml}
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-gray-100 text-gray-600">${VENUE_TYPE_LABELS[v.type] || v.type} · ${v.area}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md ${b.cls}">${b.text}</span>
+              </div>
+              <div class="text-base font-bold text-gray-900 mt-2">${FOOD_VENUES.indexOf(v) + 1}. ${v.name}</div>
+              <div class="text-sm text-gray-700">${v.koName}</div>
+              <div class="text-xs text-gray-500 mt-1">${dayLabel} · ${planLabel}${v.hoursText ? ` · ${hoursLabel} ${v.hoursText}` : ""}${v.costText ? ` · ${v.costText}` : ""}</div>
+              <div class="text-xs text-gray-600 mt-1.5">菜色：${v.dishes}</div>
+              <div class="text-xs text-gray-500 mt-1">${v.address}</div>
+              ${v.note ? `<div class="text-xs text-gray-500 mt-1">※ ${v.note}</div>` : ""}
+            </div>
+            <div class="flex items-center gap-1.5 pt-2 border-t border-gray-100">
+              <a href="${naverUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#03C75A] hover:bg-[#02B150] text-white text-xs font-medium">
+                <i data-lucide="navigation" class="w-3.5 h-3.5"></i><span>NAVER 搜店</span>
+              </a>
+              <a href="${googleUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#F5F6F8] text-xs font-medium text-gray-700">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i><span>Google 導航</span>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join("");
+      if (window.lucide) lucide.createIcons();
+    }
 
     document.getElementById("food-search-input").addEventListener("input", (e) => {
       foodQuery = e.target.value;
@@ -2994,6 +3110,8 @@
     renderNoBeef();
     renderFoodAreaBar();
     renderFoodStation();
+    renderFoodVenueBars();
+    renderFoodVenues();
     if (state.activeTab === "food-station") renderFoodMap();
     renderChecklist();
     renderBudget();
