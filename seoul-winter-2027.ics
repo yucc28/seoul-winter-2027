@@ -18,8 +18,8 @@ UID:seoul2027-t72h@yucc28.github.io
 DTSTAMP:20261130T080000Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
-SUMMARY:[首爾行前 T-72h] 免費填寫 e-Arrival Card（台灣已免 K-ETA）& 查天氣
-DESCRIPTION:1. 韓國法務部已公告延長台灣免 K-ETA 至 2027/12/31，無須申辦 K-ETA。\n2. 抵達前 72 小時內（12/29–12/31）至 https://www.e-arrivalcard.go.kr/ 免費填寫電子入境卡並截圖保存。\n3. 複查 1/1–1/6 首爾氣溫預報調整保暖裝備。
+SUMMARY:[首爾行前 T-72h] 12/29 09:00 統一查核點・免費填寫 e-Arrival Card・在台完成叫車綁卡
+DESCRIPTION:1. [12/29 09:00 統一查核] 一次確認：宮殿通票 2027 續辦公告（現行 2026/12/31 到期）、中信 uniopen 與國泰 CUBE 2027 權益、SKT 官網 6 天版 eSIM 最終價格。\n2. [出發前在台完成] 下載並完成叫車 App k.ride（主力）與 TABA（備援）註冊、收簡訊 OTP 與綁卡（另備 Kakao T 現場付款）；中信 App 完成 uniopen 會員連結。\n3. 韓國台灣免 K-ETA 至 2027/12/31，於 12/29–12/31 至 https://www.e-arrivalcard.go.kr/ 免費填寫電子入境卡並截圖。
 END:VEVENT
 BEGIN:VEVENT
 UID:seoul2027-t24h@yucc28.github.io
@@ -36,7 +36,7 @@ DTSTART;TZID=Asia/Seoul:20270101T144000
 DTEND;TZID=Asia/Seoul:20270101T220000
 LOCATION:LOTTE CITY HOTEL MAPO, 서울 마포구 마포대로 109
 SUMMARY:Day 1 仁川 T2 (14:40 辦 SeS) → 麻浦樂天放行李 → 明洞先換錢（Hello Kitty/荒謬的生肉/NYU NYU）
-DESCRIPTION:14:40 抵仁川 T2 → 入境前先至 SeS 登記專用櫃檯辦快速通關＋同步入境 → AREX 普通車直達孔德站（麻浦樂天放行李）→ 立即去明洞優先換錢、Hello Kitty Apple Cafe、荒謬的生肉明洞店（純豬無牛）、對面 NYU NYU、南山戶外夜景（展望台 1/1-3/31 閉館）。
+DESCRIPTION:14:40 抵仁川 T2 → 入境前先至 SeS 登記專用櫃檯辦快速通關＋同步入境 → AREX 普通車直達孔德站（麻浦樂天放行李）→ 立即去明洞優先換錢（首選 SKY 換錢所 南大門路 52-13，比價大使館／一品香，元旦備案飯店 24H WOWPASS）、Hello Kitty Apple Cafe、荒謬的生肉明洞店（純豬無牛）、對面 NYU NYU、南山戶外夜景（展望台 1/1-3/31 閉館）。
 END:VEVENT
 BEGIN:VEVENT
 UID:seoul2027-day2@yucc28.github.io
@@ -45,7 +45,7 @@ DTSTART;TZID=Asia/Seoul:20270102T093000
 DTEND;TZID=Asia/Seoul:20270102T193000
 LOCATION:경복궁 / 덕수궁 / 청계천, 서울 종로구 사직로 161
 SUMMARY:Day 2 景福宮 → 土俗村 → 歷史博物館 → 北村(17:00管制) → 益善洞 → 德壽宮 → 清溪川夜景
-DESCRIPTION:少走從容版（預設）。孔德站搭 5 號線直達光化門 → 景福宮 → 土俗村蔘雞湯（純雞無牛）→ 歷史博物館頂樓 → 北村（17:00 紅區管制前離開）→ 益善洞韓屋咖啡 → 德壽宮石牆路 → 步行 4 分看清溪川夜間點燈 → 光化門 5 號線直回孔德。
+DESCRIPTION:少走從容版（預設）。孔德站搭 5 號線直達光化門 → 景福宮 → 土俗村蔘雞湯（純雞無牛）→ 歷史博物館頂樓 → 北村（17:00 紅區管制前離開）→ 益善洞韓屋咖啡 → 德壽宮石牆路 → 步行 4 分順訪清溪川燈節（若人潮過多改拍清溪川夜景＋順路體驗首爾廣場溜冰場 ₩1,000／小時，週五六開至 00:30）→ 光化門 5 號線直回孔德。
 END:VEVENT
 BEGIN:VEVENT
 UID:seoul2027-day3@yucc28.github.io
@@ -67,21 +67,21 @@ DESCRIPTION:上午早午餐：望遠市場（手工刀削麵、糖餅、草莓�
 END:VEVENT
 BEGIN:VEVENT
 UID:seoul2027-day5@yucc28.github.io
-DTSTAMP:20261209T140000Z
+DTSTAMP:20261214T125000Z
 DTSTART;TZID=Asia/Seoul:20270105T093000
-DTEND;TZID=Asia/Seoul:20270105T203000
-LOCATION:봉은사 / 코엑스 / 압구정 제주집 / INB100 / 카몽 / 고투몰 / 반포 잠수교 남단
-SUMMARY:Day 5 奉恩寺＆COEX → 12:00 伯賢五花肉(狎鷗亭濟州家) → INB100 → Kamong → GoTo Mall → 盤浦潛水橋南端
-DESCRIPTION:09:30 三成洞奉恩寺＆COEX 星空圖書館 → 12:00 午餐：伯賢五花肉（狎鷗亭濟州家，新沙洞 588-12，純豬無牛；已刪除元祖奶奶）→ 14:00 INB100 驛三洞外觀打卡 → 15:00 Kamong Cafe 下午茶休息 → 16:30 GoTo Mall 高速巴士地下街避寒逛街 → 18:00 盤浦漢江公園＆潛水橋南端伯賢打卡位（僅南端拍照，不走完整座 795m 潛水橋；彩虹噴泉 1 月冬季停噴）→ 約 20:00 回孔德飯店整理行李打包（已移除首爾車站樂天超市 ZETTAPLEX）。
+DTEND;TZID=Asia/Seoul:20270105T223000
+LOCATION:봉은사 / 코엑스 / 압구정 제주집 / INB100 / 카몽 / 고투몰 / 반포 잠수교 남단 / 롯데슈퍼 공덕점
+SUMMARY:Day 5 奉恩寺＆COEX → 伯賢五花肉 → INB100 → Kamong → GoTo Mall → 盤浦南端(19:00離) → B1 樂天超市主力採買
+DESCRIPTION:09:30 三成洞奉恩寺＆COEX 星空圖書館 → 12:00 午餐：伯賢五花肉（狎鷗亭濟州家，新沙洞 588-12，純豬無牛）→ 14:00 INB100 驛三洞外觀打卡 → 15:00 Kamong Cafe 下午茶休息 → 16:30 GoTo Mall 高速巴士地下街避寒逛街 → 18:00 盤浦漢江公園＆潛水橋南端伯賢打卡位（僅南端拍照，不走完 795m；硬性停損：最晚 19:00 離開盤浦回孔德，約 19:30 抵飯店）→ 19:30–22:00 飯店 B1 樂天超市孔德店（Lotte Super，10:00–23:00）主力採買（帶護照辦退稅、逐一核對成分表避開 소고기）並當晚回房裝箱秤重（23 kg 上限）。
 END:VEVENT
 BEGIN:VEVENT
 UID:seoul2027-day6-prep@yucc28.github.io
-DTSTAMP:20261130T080000Z
+DTSTAMP:20261214T125000Z
 DTSTART;TZID=Asia/Seoul:20270106T093000
 DTEND;TZID=Asia/Seoul:20270106T120000
 LOCATION:롯데시티호텔 마포 B1 롯데슈퍼
-SUMMARY:Day 6 飯店 B1 樂天超市採買 → 11:00 退房 → 12:00 前孔德站 AREX 直達仁川 T2
-DESCRIPTION:1/6 為第 1 個週三，飯店 B1 樂天超市（10:00–23:00）正常營業。09:30–10:45 飯店 B1 樂天超市採買 → 10:45–11:00 回房裝箱（塞入逾 100ml 液體）與退房，12:00 前從孔德站搭 AREX 普通車直達仁川 T2（若有逾 ₩75,000 退稅品須先掛行李條再拖至 T2 3F F/G 櫃檯旁海關查驗後托運）。
+SUMMARY:Day 6 09:30 B1 樂天超市零星補買 → 10:30 最後打包退房 → 12:00 孔德 AREX 直達仁川 T2
+DESCRIPTION:1/6 為第 1 個週三，飯店 B1 樂天超市（10:00–23:00）正常營業。09:30–10:30 飯店 B1 樂天超市零星補買（備案首爾站樂天超市 ZETTAPLEX）→ 10:30–11:00 最後打包（塞入逾 100ml 液體並複秤 ≤23 kg）與退房 → 12:00 孔德站搭 AREX 普通車直達仁川 T2 → 13:15 辦理事後退稅（사후환급／Tax Free 留單未開封，逾 ₩75,000 先掛行李條至 3F F/G 旁海關查驗後託運）→ 16:20 KE2029 起飛。
 END:VEVENT
 BEGIN:VEVENT
 UID:seoul2027-day6-flight@yucc28.github.io
