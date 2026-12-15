@@ -220,7 +220,9 @@
       });
     });
 
-    const mustBuy = Array.isArray(ctx.MUST_BUY_LIST) ? ctx.MUST_BUY_LIST : [];
+    const mustBuy = typeof ctx.getMustBuyList === "function"
+      ? ctx.getMustBuyList()
+      : (Array.isArray(ctx.MUST_BUY_LIST) ? ctx.MUST_BUY_LIST : []);
     mustBuy.forEach((mb) => {
       const key = `must-buy:${mb.name}`;
       if (seen.has(key)) return;

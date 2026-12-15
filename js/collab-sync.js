@@ -421,7 +421,7 @@
     const existing = state.customItems.find((x) => x.id === id);
     const clean = {
       id,
-      type: item.type === "photo" || item.type === "shop" ? item.type : "food",
+      type: ["photo", "shop", "must_buy"].includes(item.type) ? item.type : "food",
       title: String(item.title).trim(),
       day: item.day || "ALL",
       note: String(item.note || "").trim(),
