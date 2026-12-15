@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>首爾冬季 6 天 5 夜 · 隨行執行儀表板 (2027.01.01–01.06)</title>
+  <script>
+    window.ASSET_VERSION = "20261215-1";
+    // 部署至雲端同步時，請複製 js/firebase-config.example.js 為 js/firebase-config.js 並改為 true
+    window.ENABLE_CLOUD_CONFIG = false;
+  </script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -65,6 +70,12 @@
       font-size: 11px;
       white-space: nowrap;
     }
+    .custom-pin.food-pin {
+      background: #D97706;
+    }
+    .custom-pin.photo-pin {
+      background: #2563EB;
+    }
     .leaflet-container { font-family: inherit; z-index: 10; }
     @page {
       size: A4 landscape;
@@ -80,7 +91,7 @@
         margin: 0 !important;
         padding: 0 !important;
       }
-      header, main, footer, #toast, #flashcard-modal, .no-print {
+      header, main, footer, #toast, #flashcard-modal, #l2-auth-overlay, #l2-add-modal, .no-print {
         display: none !important;
       }
       #print-duplex-sheet {
@@ -142,6 +153,19 @@
           <span>回程 <strong class="font-semibold text-[#0F172A]">KE2029</strong> 16:20→18:10</span>
           <span class="font-semibold text-[#245C4B]">嚴格無牛</span>
         </div>
+      </div>
+
+      <!-- L2 Collab Sync Status Bar -->
+      <div id="l2-status-bar" class="mt-2.5 pt-2.5 border-t border-[#F1F5F9] flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="l2-sync-badge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-semibold bg-[#FEF9C3] text-[#854D0E] border border-[#FDE047]">🟡 本機離線預覽模式</span>
+          <span id="l2-user-label" class="text-[#475569] font-medium">身分：未登入</span>
+          <button id="l2-switch-name-btn" type="button" class="px-2 py-0.5 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-[#EEF1F4] text-[#0F172A] font-medium">切換稱呼</button>
+          <button id="l2-logout-btn" type="button" class="px-2 py-0.5 rounded-md border border-[#E2E8F0] bg-white hover:bg-[#FDF2F2] text-[#9B2820] font-medium">登出</button>
+        </div>
+        <button id="l2-open-add-btn" type="button" class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-[#245C4B] hover:bg-[#1B4739] text-white font-semibold transition-colors">
+          <span>＋ 新增美食／機位／購買</span>
+        </button>
       </div>
 
       <!-- Main Navigation Tabs -->
@@ -253,6 +277,9 @@
 
       <!-- Day Items List -->
       <div id="day-items-list" class="space-y-3.5"></div>
+
+      <!-- Custom Food & Photo Spots (Shared L2) -->
+      <div id="day-custom-items-panel" class="space-y-3.5"></div>
     </section>
 
     <!-- TAB 2: NO-BEEF DINING CARD -->
@@ -367,6 +394,9 @@
 
       <!-- 首爾必吃榜 (14) & 必買榜 (9) -->
       <div id="must-lists-panel" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+
+      <!-- 共用動態購買清單 (L2) -->
+      <div id="custom-shopping-panel"></div>
 
       <!-- Seoul Field Survival Guide -->
       <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm">
@@ -833,6 +863,147 @@
         </details>
       </div>
     </div>
+  </div>
+
+  <!-- L2 Plan B Auth Overlay -->
+  <div id="l2-auth-overlay" role="dialog" aria-modal="true" aria-labelledby="l2-auth-title" class="no-print fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <form id="l2-auth-form" class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-[#E2E8F0] space-y-4">
+      <div class="space-y-1">
+        <h2 id="l2-auth-title" class="text-lg font-bold text-[#0F172A]">雙人共用儀表板 · 暗號登入</h2>
+        <p class="text-xs text-[#475569]">輸入雙人約定暗號與您的稱呼即可進入。系統僅以 SHA-256 雜湊隔離雲端房間，不儲存手機或證件個資。</p>
+      </div>
+      <div class="space-y-3 text-sm">
+        <div>
+          <label for="l2-passcode-input" class="block text-xs font-semibold text-[#334155] mb-1">共用暗號（至少 4 碼）</label>
+          <input id="l2-passcode-input" type="password" minlength="4" required autocomplete="off" placeholder="請輸入共用暗號..." class="w-full px-3 py-2 rounded-xl border border-[#CBD5E1] focus:outline-none focus:ring-2 focus:ring-[#B8332A]" />
+        </div>
+        <div>
+          <label for="l2-name-input" class="block text-xs font-semibold text-[#334155] mb-1">您的稱呼（顯示於同步紀錄）</label>
+          <input id="l2-name-input" type="text" maxlength="20" required autocomplete="off" placeholder="例如：小陳 / 旅伴B" class="w-full px-3 py-2 rounded-xl border border-[#CBD5E1] focus:outline-none focus:ring-2 focus:ring-[#B8332A]" />
+        </div>
+      </div>
+      <div id="l2-auth-error" class="text-xs text-[#B8332A] font-medium min-h-[1rem]"></div>
+      <button type="submit" class="w-full py-2.5 rounded-xl bg-[#B8332A] hover:bg-[#9B2820] text-white text-sm font-semibold transition-colors">進入共用儀表板</button>
+    </form>
+  </div>
+
+  <!-- L2 Dynamic Add / Edit Modal (Food / Photo / Shop) -->
+  <div id="l2-add-modal" role="dialog" aria-modal="true" aria-labelledby="l2-add-title" class="no-print fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-3 sm:p-4">
+    <form id="l2-add-form" class="bg-white rounded-2xl max-w-lg w-full max-h-[92vh] flex flex-col shadow-2xl border border-[#E2E8F0] overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#E2E8F0] bg-[#FDFBF9]">
+        <h2 id="l2-add-title" class="text-base font-bold text-[#0F172A]">＋ 新增共用自訂項目</h2>
+        <button id="l2-close-add-btn" type="button" class="p-1.5 rounded-lg hover:bg-[#EEF1F4] text-[#475569]" aria-label="關閉">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-3.5 text-sm">
+        <input id="l2-edit-id" type="hidden" value="" />
+        <div class="grid grid-cols-3 gap-1.5 bg-[#F5F6F8] p-1 rounded-xl border border-[#E2E8F0]" role="tablist">
+          <button type="button" data-addtype="food" class="l2-type-btn py-1.5 rounded-lg text-xs font-semibold bg-[#B8332A] text-white">🍽️ 美食地圖</button>
+          <button type="button" data-addtype="photo" class="l2-type-btn py-1.5 rounded-lg text-xs font-semibold text-[#475569]">📷 攝影機位</button>
+          <button type="button" data-addtype="shop" class="l2-type-btn py-1.5 rounded-lg text-xs font-semibold text-[#475569]">🛍️ 購買清單</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="sm:col-span-2">
+            <label for="l2-item-title" class="block text-xs font-semibold text-[#334155] mb-1">項目名稱 *</label>
+            <input id="l2-item-title" type="text" required placeholder="例如：延南洞鹽麵包 / 盤浦夜景機位 / 護手霜" class="w-full px-3 py-2 rounded-xl border border-[#CBD5E1] text-sm" />
+          </div>
+          <div>
+            <label for="l2-item-day" class="block text-xs font-semibold text-[#334155] mb-1">歸屬天數</label>
+            <select id="l2-item-day" class="w-full px-2.5 py-2 rounded-xl border border-[#CBD5E1] text-sm bg-white">
+              <option value="ALL">未排程 / 彈性</option>
+              <option value="D1">Day 1 (1/1)</option>
+              <option value="D2">Day 2 (1/2)</option>
+              <option value="D3">Day 3 (1/3)</option>
+              <option value="D4">Day 4 (1/4)</option>
+              <option value="D5">Day 5 (1/5)</option>
+              <option value="D6">Day 6 (1/6)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Food / Photo Location Fields -->
+        <div id="l2-geo-fields" class="space-y-2.5 p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-[#0F172A]">定位座標（選填，有座標會同步上地圖）</span>
+            <button id="l2-gps-btn" type="button" class="px-2.5 py-1 rounded-lg bg-[#245C4B] hover:bg-[#1B4739] text-white text-xs font-semibold">📍 一鍵抓取目前 GPS 座標</button>
+          </div>
+          <div>
+            <label for="l2-map-url" class="block text-xs text-[#475569] mb-1">貼上 Google Maps / NAVER Map 連結（自動解析經緯度）</label>
+            <input id="l2-map-url" type="text" placeholder="貼上含 @lat,lng 或 ?q=lat,lng 的分享網址..." class="w-full px-3 py-1.5 rounded-lg border border-[#CBD5E1] text-xs bg-white" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="l2-lat" class="block text-[11px] text-[#475569] mb-0.5">緯度 Lat</label>
+              <input id="l2-lat" type="number" step="any" placeholder="例：37.5567" class="w-full px-2.5 py-1.5 rounded-lg border border-[#CBD5E1] text-xs bg-white" />
+            </div>
+            <div>
+              <label for="l2-lng" class="block text-[11px] text-[#475569] mb-0.5">經度 Lng</label>
+              <input id="l2-lng" type="number" step="any" placeholder="例：126.9236" class="w-full px-2.5 py-1.5 rounded-lg border border-[#CBD5E1] text-xs bg-white" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Food Specific -->
+        <div id="l2-food-fields">
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-[#245C4B] cursor-pointer">
+            <input id="l2-no-beef" type="checkbox" checked class="w-4 h-4 accent-[#245C4B] rounded" />
+            <span>已確認無牛／無牛骨高湯（소고기 제외）</span>
+          </label>
+        </div>
+
+        <!-- Photo Specific -->
+        <div id="l2-photo-fields" class="hidden grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="l2-best-time" class="block text-xs font-semibold text-[#334155] mb-1">建議時段</label>
+            <input id="l2-best-time" type="text" placeholder="例如：日落 / 夜景 / 白天" class="w-full px-2.5 py-1.5 rounded-lg border border-[#CBD5E1] text-xs" />
+          </div>
+          <div>
+            <label for="l2-focal" class="block text-xs font-semibold text-[#334155] mb-1">推薦焦段</label>
+            <input id="l2-focal" type="text" placeholder="例如：25mm / 56mm / 手機廣角" class="w-full px-2.5 py-1.5 rounded-lg border border-[#CBD5E1] text-xs" />
+          </div>
+        </div>
+
+        <!-- Shop Specific -->
+        <div id="l2-shop-fields" class="hidden space-y-2.5">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="l2-shop-cat" class="block text-xs font-semibold text-[#334155] mb-1">分類</label>
+              <select id="l2-shop-cat" class="w-full px-2.5 py-1.5 rounded-lg border border-[#CBD5E1] text-xs bg-white">
+                <option value="伴手禮">伴手禮</option>
+                <option value="藥妝美妝">藥妝美妝</option>
+                <option value="服飾配件">服飾配件</option>
+                <option value="代購">代購</option>
+                <option value="其他">其他</option>
+              </select>
+            </div>
+            <div>
+              <label for="l2-shop-qty" class="block text-xs font-semibold text-[#334155] mb-1">數量</label>
+              <input id="l2-shop-qty" type="text" value="1" placeholder="例：2 盒" class="w-full px-2.5 py-1.5 rounded-lg border border-[#CBD5E1] text-xs" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="l2-shop-price" class="block text-xs font-semibold text-[#334155] mb-1">預估預算</label>
+              <input id="l2-shop-price" type="text" placeholder="例：₩15,000 或 NT$500" class="w-full px-2.5 py-1.5 rounded-lg border border-[#CBD5E1] text-xs" />
+            </div>
+            <div>
+              <label for="l2-shop-loc" class="block text-xs font-semibold text-[#334155] mb-1">購買地點提示</label>
+              <input id="l2-shop-loc" type="text" placeholder="例：樂天超市 / Olive Young" class="w-full px-2.5 py-1.5 rounded-lg border border-[#CBD5E1] text-xs" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label for="l2-item-note" class="block text-xs font-semibold text-[#334155] mb-1">備註／構圖或規格說明</label>
+          <textarea id="l2-item-note" rows="2" placeholder="輸入補充備註..." class="w-full px-3 py-1.5 rounded-xl border border-[#CBD5E1] text-xs"></textarea>
+        </div>
+      </div>
+      <div class="px-5 py-3 border-t border-[#E2E8F0] bg-[#F8FAFC] flex justify-end gap-2">
+        <button id="l2-cancel-add-btn" type="button" class="px-4 py-2 rounded-xl border border-[#CBD5E1] text-xs font-semibold text-[#475569]">取消</button>
+        <button type="submit" class="px-5 py-2 rounded-xl bg-[#B8332A] hover:bg-[#9B2820] text-white text-xs font-semibold">儲存並同步</button>
+      </div>
+    </form>
   </div>
 
   <!-- Toast Notification -->
@@ -1988,6 +2159,38 @@
         markersById[item.id] = marker;
       });
 
+      // Plot shared custom food & photo pins
+      const customPins = (window.SEOUL_COLLAB ? window.SEOUL_COLLAB.getCustomItems() : []).filter(it => {
+        if (it.type !== "food" && it.type !== "photo") return false;
+        if (typeof it.lat !== "number" || typeof it.lng !== "number") return false;
+        return state.mapShowAll || it.day === "ALL" || it.day === `D${currentDayObj.day}`;
+      });
+      customPins.forEach(it => {
+        const coords = [it.lat, it.lng];
+        bounds.push(coords);
+        const isPhoto = it.type === "photo";
+        const pinIcon = L.divIcon({
+          className: "",
+          html: `<div class="custom-pin ${isPhoto ? "photo-pin" : "food-pin"}">${isPhoto ? "📷" : "🍽️"}</div>`,
+          iconSize: [28, 28],
+          iconAnchor: [14, 14]
+        });
+        const navUrl = it.mapUrl || `https://www.google.com/maps/search/?api=1&query=${it.lat},${it.lng}`;
+        const marker = L.marker(coords, { icon: pinIcon })
+          .bindPopup(`
+            <div style="min-width:180px;">
+              <div style="font-size:11px;color:${isPhoto ? "#2563EB" : "#D97706"};font-weight:700;">${isPhoto ? "自訂攝影機位" : "自訂美食地圖"} · ${it.day}</div>
+              <div style="font-size:13px;font-weight:700;margin-top:2px;">${it.title}</div>
+              ${isPhoto && (it.bestTime || it.focalLength) ? `<div style="font-size:11px;color:#475569;margin-top:2px;">${[it.bestTime, it.focalLength].filter(Boolean).join(" · ")}</div>` : ""}
+              ${!isPhoto && it.noBeefConfirmed ? `<div style="font-size:11px;color:#245C4B;margin-top:2px;">✓ 已確認無牛</div>` : ""}
+              ${it.note ? `<div style="font-size:11px;color:#555;margin-top:2px;">${it.note}</div>` : ""}
+              <a href="${navUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:6px;padding:3px 8px;border-radius:6px;background:${isPhoto ? "#2563EB" : "#D97706"};color:#fff;font-size:11px;font-weight:600;text-decoration:none;">開啟外部導航 ↗</a>
+            </div>
+          `)
+          .addTo(mapLayerGroup);
+        markersById[it.id] = marker;
+      });
+
       const sub = document.getElementById("map-subtitle");
       const stopCount = currentDayObj.items.length;
       const startPrefix = currentDayObj.day >= 2 ? "孔德站飯店出發 · " : "";
@@ -2096,7 +2299,7 @@
       selector.innerHTML = DAYS_DATA.map(d => {
         const active = d.day === state.activeDay;
         const itemsForCount = getDayObj(d).items;
-        const doneCount = itemsForCount.filter(i => state.doneSpots[i.id]).length;
+        const doneCount = itemsForCount.filter(i => isSharedChecked(i.id, state.doneSpots[i.id])).length;
         return `
           <button data-day="${d.day}" class="day-pill shrink-0 px-3.5 py-2 rounded-xl border text-left transition-colors duration-150 tabular-nums ${
             active
@@ -2210,12 +2413,13 @@
         </details>
       ` : "";
       list.innerHTML = current.items.map(item => {
-        const isDone = !!state.doneSpots[item.id];
+        const isDone = isSharedChecked(item.id, state.doneSpots[item.id]);
+        const doneBadge = isDone ? formatCheckBadge(item.id) : "";
         return `
           <div class="bg-white rounded-2xl border ${isDone ? "border-[#245C4B]/40 bg-[#F7FAF9]" : "border-[#E2E8F0]"} p-4 sm:p-5 shadow-sm transition-colors duration-150">
             <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
               <div class="space-y-1.5 flex-1">
-                <h3 class="text-base font-bold text-[#0F172A] ${isDone ? "line-through text-slate-400" : ""}">${item.name}</h3>
+                <h3 class="text-base font-bold text-[#0F172A] ${isDone ? "line-through text-slate-400" : ""}">${item.name}${doneBadge}</h3>
                 ${item.segmentBadge ? `<div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#EEF4FA] border border-[#CBD5E1] text-[12px] font-semibold text-[#1E3A5F] tabular-nums"><i data-lucide="footprints" class="w-3.5 h-3.5 text-[#2563EB] shrink-0"></i><span>${item.segmentBadge}</span></div>` : ""}
                 <div class="text-[13px] text-[#475569] flex flex-wrap gap-x-3 gap-y-1 tabular-nums">
                   <span>📍 ${item.address}</span>
@@ -2283,7 +2487,11 @@
       list.querySelectorAll(".done-btn").forEach(b => {
         b.addEventListener("click", () => {
           const id = b.dataset.done;
-          state.doneSpots[id] = !state.doneSpots[id];
+          const next = !isSharedChecked(id, state.doneSpots[id]);
+          state.doneSpots[id] = next;
+          if (window.SEOUL_COLLAB && window.SEOUL_COLLAB.isAuthenticated()) {
+            window.SEOUL_COLLAB.setCheck(id, next);
+          }
           saveState();
           renderDayPlan();
         });
@@ -2300,6 +2508,7 @@
         });
       });
 
+      renderCustomDayItems(current.day);
       renderMap(current);
       if (window.lucide) lucide.createIcons();
     }
@@ -2356,6 +2565,162 @@
       }
     });
 
+    function escHtml(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function isSharedChecked(id, localFallback) {
+      if (window.SEOUL_COLLAB && window.SEOUL_COLLAB.isAuthenticated()) {
+        const meta = window.SEOUL_COLLAB.getCheckMeta(id);
+        if (meta && typeof meta.checked === "boolean") return meta.checked;
+      }
+      return Boolean(localFallback);
+    }
+
+    function formatCheckBadge(id) {
+      if (!window.SEOUL_COLLAB || !window.SEOUL_COLLAB.isAuthenticated()) return "";
+      const meta = window.SEOUL_COLLAB.getCheckMeta(id);
+      if (!meta || !meta.checked || !meta.updatedBy) return "";
+      const tm = window.SEOUL_COLLAB.formatTimeHHMM(meta.updatedAt);
+      return `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-[#EBF3F0] text-[#245C4B] text-[11px] font-semibold ml-1.5 align-middle">✓ ${escHtml(meta.updatedBy)}${tm ? " " + tm : ""}</span>`;
+    }
+
+    function renderCustomDayItems(dayNum) {
+      const panel = document.getElementById("day-custom-items-panel");
+      if (!panel || !window.SEOUL_COLLAB) return;
+      const items = window.SEOUL_COLLAB.getCustomItems().filter(it =>
+        (it.type === "food" || it.type === "photo") &&
+        (it.day === "ALL" || it.day === `D${dayNum}`)
+      );
+      if (!items.length) {
+        panel.innerHTML = "";
+        return;
+      }
+      panel.innerHTML = `
+        <div class="bg-white rounded-2xl border border-[#CBD5E1] p-4 sm:p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-bold text-[#0F172A]">✨ 雙人新增美食地圖＆攝影機位（Day 0${dayNum}／彈性 · ${items.length} 筆）</h3>
+            <button type="button" onclick="window.openL2AddModal('food')" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#245C4B] text-white hover:bg-[#1B4739]">＋ 新增</button>
+          </div>
+          <div class="space-y-2.5">
+            ${items.map(it => {
+              const isPhoto = it.type === "photo";
+              const isDone = isSharedChecked(it.id, it.checked);
+              const badge = isDone ? formatCheckBadge(it.id) : "";
+              const hasGeo = typeof it.lat === "number" && typeof it.lng === "number";
+              const navUrl = it.mapUrl || (hasGeo ? `https://www.google.com/maps/search/?api=1&query=${it.lat},${it.lng}` : "");
+              return `
+                <div class="p-3.5 rounded-xl border ${isDone ? "border-[#245C4B]/40 bg-[#F7FAF9]" : "border-[#E2E8F0] bg-[#F8FAFC]"} flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5">
+                  <div class="space-y-1 flex-1">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${isPhoto ? "bg-[#DBEAFE] text-[#1D4ED8]" : "bg-[#FEF3C7] text-[#B45309]"}">${isPhoto ? "📷 攝影機位" : "🍽️ 美食地圖"}</span>
+                      <span class="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-white border border-[#E2E8F0] text-[#475569]">${escHtml(it.day)}</span>
+                      ${!hasGeo ? `<span class="text-[11px] font-medium px-1.5 py-0.5 rounded bg-gray-100 text-gray-500">未設座標</span>` : `<span class="text-[11px] font-medium px-1.5 py-0.5 rounded bg-[#EBF3F0] text-[#245C4B]">📍 ${it.lat.toFixed(4)}, ${it.lng.toFixed(4)}</span>`}
+                      ${!isPhoto && it.noBeefConfirmed ? `<span class="text-[11px] font-semibold text-[#245C4B]">✓ 無牛確認</span>` : ""}
+                    </div>
+                    <div class="font-bold text-sm text-[#0F172A] ${isDone ? "line-through text-slate-400" : ""}">${escHtml(it.title)}${badge}</div>
+                    ${isPhoto && (it.bestTime || it.focalLength) ? `<div class="text-xs text-[#1D4ED8]">建議：${[it.bestTime, it.focalLength].filter(Boolean).map(escHtml).join(" · ")}</div>` : ""}
+                    ${it.note ? `<div class="text-xs text-[#475569]">${escHtml(it.note)}</div>` : ""}
+                    <div class="text-[11px] text-[#64748B]">新增：${escHtml(it.createdBy || "旅伴")}</div>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                    ${navUrl ? `<a href="${escHtml(navUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-[#03C75A] text-white text-xs font-medium">導航 ↗</a>` : ""}
+                    ${hasGeo ? `<button type="button" data-clocate="${escHtml(it.id)}" class="l2-locate-btn px-2.5 py-1 rounded-lg border border-[#E2E8F0] bg-white text-xs font-medium">地圖</button>` : ""}
+                    <button type="button" data-cdone="${escHtml(it.id)}" class="l2-done-btn px-2.5 py-1 rounded-lg text-xs font-medium ${isDone ? "bg-[#245C4B] text-white" : "border border-[#E2E8F0] bg-white text-[#475569]"}">${isDone ? "已完成" : "打勾"}</button>
+                    <button type="button" data-cedit="${escHtml(it.id)}" class="l2-edit-btn px-2 py-1 rounded-lg border border-[#E2E8F0] bg-white text-xs text-[#475569]">編輯</button>
+                    <button type="button" data-cdel="${escHtml(it.id)}" class="l2-del-btn px-2 py-1 rounded-lg border border-[#FECACA] bg-white text-xs text-[#B8332A]">刪除</button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+      panel.querySelectorAll(".l2-done-btn").forEach(b => {
+        b.addEventListener("click", () => {
+          const id = b.dataset.cdone;
+          window.SEOUL_COLLAB.toggleCustomItemCheck(id, !isSharedChecked(id, false));
+        });
+      });
+      panel.querySelectorAll(".l2-locate-btn").forEach(b => {
+        b.addEventListener("click", () => {
+          const id = b.dataset.clocate;
+          const it = window.SEOUL_COLLAB.getCustomItems().find(x => x.id === id);
+          if (it && typeof it.lat === "number" && mapInstance) {
+            document.getElementById("seoul-map").scrollIntoView({ behavior: "smooth", block: "center" });
+            mapInstance.setView([it.lat, it.lng], 15, { animate: true });
+            if (markersById[id]) markersById[id].openPopup();
+          }
+        });
+      });
+      panel.querySelectorAll(".l2-edit-btn").forEach(b => {
+        b.addEventListener("click", () => window.openL2AddModal(null, b.dataset.cedit));
+      });
+      panel.querySelectorAll(".l2-del-btn").forEach(b => {
+        b.addEventListener("click", () => window.SEOUL_COLLAB.deleteCustomItem(b.dataset.cdel));
+      });
+    }
+
+    function renderCustomShopping() {
+      const panel = document.getElementById("custom-shopping-panel");
+      if (!panel || !window.SEOUL_COLLAB) return;
+      const items = window.SEOUL_COLLAB.getCustomItems().filter(it => it.type === "shop");
+      panel.innerHTML = `
+        <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4 sm:p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-gray-900">共用動態購買清單（雙人即時同步）</h3>
+              <p class="text-xs text-[#475569]">支援隨時新增、編輯、刪除與即時打勾「已購買」</p>
+            </div>
+            <button type="button" onclick="window.openL2AddModal('shop')" class="px-3 py-1.5 rounded-lg bg-[#245C4B] hover:bg-[#1B4739] text-white text-xs font-semibold">＋ 新增購買項目</button>
+          </div>
+          ${items.length ? `
+            <div class="divide-y divide-gray-100">
+              ${items.map(it => {
+                const isDone = isSharedChecked(it.id, it.checked);
+                const badge = isDone ? formatCheckBadge(it.id) : "";
+                return `
+                  <div class="py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <label class="flex items-start gap-2.5 cursor-pointer flex-1">
+                      <input type="checkbox" data-sid="${escHtml(it.id)}" ${isDone ? "checked" : ""} class="l2-shop-chk mt-0.5 w-4 h-4 accent-[#245C4B] rounded shrink-0" />
+                      <div class="text-xs sm:text-sm flex-1 ${isDone ? "line-through text-gray-400" : "text-gray-800"}">
+                        <span class="font-bold text-[#0F172A]">${escHtml(it.title)}</span>${badge}
+                        <span class="ml-1 text-[11px] font-semibold px-1.5 py-0.5 rounded bg-[#EBF3F0] text-[#245C4B]">${escHtml(it.category || "其他")}</span>
+                        <span class="ml-1 text-[11px] font-semibold px-1.5 py-0.5 rounded bg-[#F1F5F9] text-[#475569]">${escHtml(it.day)}</span>
+                        ${it.quantity ? `<span class="ml-1 text-[11px] text-[#475569]">×${escHtml(it.quantity)}</span>` : ""}
+                        ${it.priceEstimate ? `<span class="ml-1 text-[11px] font-semibold text-[#B8332A]">${escHtml(it.priceEstimate)}</span>` : ""}
+                        ${it.locationHint ? `<span class="ml-1 text-[11px] text-[#475569]">📍 ${escHtml(it.locationHint)}</span>` : ""}
+                        ${it.note ? `<div class="text-xs text-gray-500 mt-0.5">${escHtml(it.note)}</div>` : ""}
+                      </div>
+                    </label>
+                    <div class="flex items-center gap-1.5 shrink-0 pl-6 sm:pl-0">
+                      <button type="button" data-sedit="${escHtml(it.id)}" class="l2-sedit-btn px-2 py-1 rounded-lg border border-[#E2E8F0] text-xs text-[#475569]">編輯</button>
+                      <button type="button" data-sdel="${escHtml(it.id)}" class="l2-sdel-btn px-2 py-1 rounded-lg border border-[#FECACA] text-xs text-[#B8332A]">刪除</button>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          ` : `<div class="text-xs text-[#64748B] py-2">尚無動態購買項目，點右上方「＋ 新增購買項目」即可立即加入並與旅伴同步。</div>`}
+        </div>
+      `;
+      panel.querySelectorAll(".l2-shop-chk").forEach(inp => {
+        inp.addEventListener("change", () => {
+          window.SEOUL_COLLAB.toggleCustomItemCheck(inp.dataset.sid, inp.checked);
+        });
+      });
+      panel.querySelectorAll(".l2-sedit-btn").forEach(b => {
+        b.addEventListener("click", () => window.openL2AddModal(null, b.dataset.sedit));
+      });
+      panel.querySelectorAll(".l2-sdel-btn").forEach(b => {
+        b.addEventListener("click", () => window.SEOUL_COLLAB.deleteCustomItem(b.dataset.sdel));
+      });
+    }
+
     // Render Checklist
     function renderChecklist() {
       const container = document.getElementById("checklist-groups");
@@ -2365,13 +2730,14 @@
       container.innerHTML = CHECKLIST_GROUPS.map(g => {
         const itemsHtml = g.items.map(it => {
           total++;
-          const isChecked = !!state.checkedItems[it.id];
+          const isChecked = isSharedChecked(it.id, state.checkedItems[it.id]);
           if (isChecked) checked++;
+          const badge = isChecked ? formatCheckBadge(it.id) : "";
           return `
             <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-[#F5F6F8] cursor-pointer transition-colors">
               <input type="checkbox" data-cid="${it.id}" ${isChecked ? "checked" : ""} class="chk-input mt-0.5 w-4 h-4 accent-[#B8332A] rounded" />
               <span class="text-sm flex-1 ${isChecked ? "line-through text-gray-400" : "text-gray-800"}">
-                ${it.text}
+                ${it.text}${badge}
                 ${it.link ? ` <a href="${it.link}" target="_blank" rel="noopener noreferrer" class="text-[#B8332A] underline font-medium ml-1" onclick="event.stopPropagation()">${it.linkText} ↗</a>` : ""}
               </span>
             </label>
@@ -2393,6 +2759,9 @@
       container.querySelectorAll(".chk-input").forEach(inp => {
         inp.addEventListener("change", () => {
           state.checkedItems[inp.dataset.cid] = inp.checked;
+          if (window.SEOUL_COLLAB && window.SEOUL_COLLAB.isAuthenticated()) {
+            window.SEOUL_COLLAB.setCheck(inp.dataset.cid, inp.checked);
+          }
           saveState();
           renderChecklist();
         });
@@ -2408,12 +2777,13 @@
             </div>
             <div class="divide-y divide-gray-100">
               ${list.map((it, idx) => {
-                const isDone = !!state.checkedItems[it.id];
+                const isDone = isSharedChecked(it.id, state.checkedItems[it.id]);
+                const badge = isDone ? formatCheckBadge(it.id) : "";
                 return `
                   <label class="flex items-start gap-2.5 py-2 px-1.5 rounded-lg hover:bg-[#F5F6F8] cursor-pointer transition-colors">
                     <input type="checkbox" data-mid="${it.id}" ${isDone ? "checked" : ""} class="must-chk mt-0.5 w-4 h-4 accent-[#B8332A] rounded shrink-0" />
                     <div class="text-xs sm:text-sm flex-1 leading-snug ${isDone ? "line-through text-gray-400" : "text-gray-800"}">
-                      <span class="font-bold text-[#0F172A] tabular-nums">${idx + 1}. ${it.name}</span>
+                      <span class="font-bold text-[#0F172A] tabular-nums">${idx + 1}. ${it.name}</span>${badge}
                       <span class="ml-1 text-[11px] font-semibold px-1.5 py-0.5 rounded bg-[#F1F5F9] text-[#475569]">${it.day}</span>
                       <div class="text-xs text-gray-500 mt-0.5">${it.note}</div>
                     </div>
@@ -2430,15 +2800,27 @@
         mustPanel.querySelectorAll(".must-chk").forEach(inp => {
           inp.addEventListener("change", () => {
             state.checkedItems[inp.dataset.mid] = inp.checked;
+            if (window.SEOUL_COLLAB && window.SEOUL_COLLAB.isAuthenticated()) {
+              window.SEOUL_COLLAB.setCheck(inp.dataset.mid, inp.checked);
+            }
             saveState();
             renderChecklist();
           });
         });
       }
+      renderCustomShopping();
     }
 
     document.getElementById("reset-checklist-btn").addEventListener("click", () => {
       state.checkedItems = {};
+      if (window.SEOUL_COLLAB && window.SEOUL_COLLAB.isAuthenticated()) {
+        const ids = [
+          ...CHECKLIST_GROUPS.flatMap(g => g.items.map(i => i.id)),
+          ...MUST_EAT_LIST.map(i => i.id),
+          ...MUST_BUY_LIST.map(i => i.id)
+        ];
+        window.SEOUL_COLLAB.clearChecksByPrefix(ids);
+      }
       saveState();
       renderChecklist();
       showToast("已重置行前檢查清單");
@@ -3167,8 +3549,221 @@
       getDayPlanSource,
       showToast
     };
+
+    function initL2CollabUI() {
+      const collab = window.SEOUL_COLLAB;
+      if (!collab) return;
+      const overlay = document.getElementById("l2-auth-overlay");
+      const authForm = document.getElementById("l2-auth-form");
+      const authErr = document.getElementById("l2-auth-error");
+      const passInput = document.getElementById("l2-passcode-input");
+      const nameInput = document.getElementById("l2-name-input");
+      const syncBadge = document.getElementById("l2-sync-badge");
+      const userLabel = document.getElementById("l2-user-label");
+      const switchBtn = document.getElementById("l2-switch-name-btn");
+      const logoutBtn = document.getElementById("l2-logout-btn");
+
+      const addModal = document.getElementById("l2-add-modal");
+      const addForm = document.getElementById("l2-add-form");
+      const openAddBtn = document.getElementById("l2-open-add-btn");
+      const closeAddBtn = document.getElementById("l2-close-add-btn");
+      const cancelAddBtn = document.getElementById("l2-cancel-add-btn");
+      let activeAddType = "food";
+
+      function setAddType(t) {
+        activeAddType = t === "photo" || t === "shop" ? t : "food";
+        document.querySelectorAll(".l2-type-btn").forEach(b => {
+          const on = b.dataset.addtype === activeAddType;
+          b.classList.toggle("bg-[#B8332A]", on);
+          b.classList.toggle("text-white", on);
+          b.classList.toggle("text-[#475569]", !on);
+        });
+        document.getElementById("l2-geo-fields").classList.toggle("hidden", activeAddType === "shop");
+        document.getElementById("l2-food-fields").classList.toggle("hidden", activeAddType !== "food");
+        document.getElementById("l2-photo-fields").classList.toggle("hidden", activeAddType !== "photo");
+        document.getElementById("l2-shop-fields").classList.toggle("hidden", activeAddType !== "shop");
+      }
+
+      window.openL2AddModal = function (presetType, editId) {
+        addForm.reset();
+        document.getElementById("l2-edit-id").value = "";
+        document.getElementById("l2-no-beef").checked = true;
+        document.getElementById("l2-shop-qty").value = "1";
+        document.getElementById("l2-add-title").textContent = "＋ 新增共用自訂項目";
+        if (editId) {
+          const item = collab.getCustomItems().find(x => x.id === editId);
+          if (item) {
+            document.getElementById("l2-edit-id").value = item.id;
+            document.getElementById("l2-add-title").textContent = "編輯共用自訂項目";
+            setAddType(item.type);
+            document.getElementById("l2-item-title").value = item.title || "";
+            document.getElementById("l2-item-day").value = item.day || "ALL";
+            document.getElementById("l2-item-note").value = item.note || "";
+            if (item.type === "food" || item.type === "photo") {
+              document.getElementById("l2-map-url").value = item.mapUrl || "";
+              document.getElementById("l2-lat").value = typeof item.lat === "number" ? item.lat : "";
+              document.getElementById("l2-lng").value = typeof item.lng === "number" ? item.lng : "";
+            }
+            if (item.type === "food") {
+              document.getElementById("l2-no-beef").checked = Boolean(item.noBeefConfirmed);
+            } else if (item.type === "photo") {
+              document.getElementById("l2-best-time").value = item.bestTime || "";
+              document.getElementById("l2-focal").value = item.focalLength || "";
+            } else if (item.type === "shop") {
+              document.getElementById("l2-shop-cat").value = item.category || "其他";
+              document.getElementById("l2-shop-qty").value = item.quantity || "1";
+              document.getElementById("l2-shop-price").value = item.priceEstimate || "";
+              document.getElementById("l2-shop-loc").value = item.locationHint || "";
+            }
+          }
+        } else {
+          setAddType(presetType || "food");
+        }
+        addModal.classList.remove("hidden");
+        addModal.classList.add("flex");
+      };
+
+      function closeAddModal() {
+        addModal.classList.add("hidden");
+        addModal.classList.remove("flex");
+      }
+
+      document.querySelectorAll(".l2-type-btn").forEach(b => {
+        b.addEventListener("click", () => setAddType(b.dataset.addtype));
+      });
+      if (openAddBtn) openAddBtn.addEventListener("click", () => window.openL2AddModal("food"));
+      if (closeAddBtn) closeAddBtn.addEventListener("click", closeAddModal);
+      if (cancelAddBtn) cancelAddBtn.addEventListener("click", closeAddModal);
+
+      document.getElementById("l2-map-url").addEventListener("input", (e) => {
+        const parsed = collab.parseCoordsFromUrl(e.target.value);
+        if (parsed) {
+          document.getElementById("l2-lat").value = parsed.lat;
+          document.getElementById("l2-lng").value = parsed.lng;
+          showToast(`已自動解析座標：${parsed.lat.toFixed(5)}, ${parsed.lng.toFixed(5)}`);
+        }
+      });
+
+      document.getElementById("l2-gps-btn").addEventListener("click", () => {
+        if (!navigator.geolocation) {
+          showToast("此瀏覽器不支援 GPS 定位");
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            document.getElementById("l2-lat").value = Number(pos.coords.latitude.toFixed(6));
+            document.getElementById("l2-lng").value = Number(pos.coords.longitude.toFixed(6));
+            showToast("已抓取目前 GPS 座標");
+          },
+          () => showToast("無法取得 GPS 定位，請改貼地圖連結或手動輸入")
+        );
+      });
+
+      addForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const latRaw = document.getElementById("l2-lat").value.trim();
+        const lngRaw = document.getElementById("l2-lng").value.trim();
+        const lat = latRaw !== "" && !Number.isNaN(Number(latRaw)) ? Number(latRaw) : null;
+        const lng = lngRaw !== "" && !Number.isNaN(Number(lngRaw)) ? Number(lngRaw) : null;
+        collab.upsertCustomItem({
+          id: document.getElementById("l2-edit-id").value || undefined,
+          type: activeAddType,
+          title: document.getElementById("l2-item-title").value.trim(),
+          day: document.getElementById("l2-item-day").value,
+          note: document.getElementById("l2-item-note").value.trim(),
+          mapUrl: document.getElementById("l2-map-url").value.trim(),
+          lat,
+          lng,
+          noBeefConfirmed: document.getElementById("l2-no-beef").checked,
+          bestTime: document.getElementById("l2-best-time").value.trim(),
+          focalLength: document.getElementById("l2-focal").value.trim(),
+          category: document.getElementById("l2-shop-cat").value,
+          quantity: document.getElementById("l2-shop-qty").value.trim() || "1",
+          priceEstimate: document.getElementById("l2-shop-price").value.trim(),
+          locationHint: document.getElementById("l2-shop-loc").value.trim()
+        });
+        closeAddModal();
+        showToast("已儲存並同步至共用清單");
+      });
+
+      function refreshSyncUI() {
+        const authed = collab.isAuthenticated();
+        overlay.classList.toggle("hidden", authed);
+        overlay.classList.toggle("flex", !authed);
+        const mode = collab.getMode();
+        const qLen = collab.getQueueLength();
+        if (mode === "cloud") {
+          syncBadge.textContent = "🟢 雲端即時同步中";
+          syncBadge.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-semibold bg-[#DCFCE7] text-[#166534] border border-[#86EFAC]";
+        } else if (mode === "offline-queued") {
+          syncBadge.textContent = `🟠 離線暫存中（待補同步 ${qLen} 筆）`;
+          syncBadge.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-semibold bg-[#FFEDD5] text-[#9A3412] border border-[#FDBA74]";
+        } else {
+          syncBadge.textContent = "🟡 本機離線預覽模式";
+          syncBadge.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-semibold bg-[#FEF9C3] text-[#854D0E] border border-[#FDE047]";
+        }
+        userLabel.textContent = authed ? `身分：${collab.getDisplayName()}` : "身分：未登入";
+      }
+
+      authForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        authErr.textContent = "";
+        try {
+          await collab.login(passInput.value, nameInput.value);
+          passInput.value = "";
+          refreshSyncUI();
+          renderDayPlan();
+          renderChecklist();
+        } catch (err) {
+          authErr.textContent = err.message || "登入失敗";
+        }
+      });
+
+      switchBtn.addEventListener("click", () => {
+        const next = window.prompt("請輸入新的稱呼：", collab.getDisplayName() || "");
+        if (next && next.trim()) {
+          collab.updateDisplayName(next.trim());
+          showToast(`已切換稱呼為「${next.trim()}」`);
+        }
+      });
+
+      logoutBtn.addEventListener("click", () => {
+        collab.logout();
+        refreshSyncUI();
+      });
+
+      collab.subscribe(() => {
+        refreshSyncUI();
+        renderDayPlan();
+        renderChecklist();
+      });
+
+      refreshSyncUI();
+      renderDayPlan();
+      renderChecklist();
+    }
+
+    window.initL2CollabUI = initL2CollabUI;
     if (window.lucide) lucide.createIcons();
   </script>
-  <script src="./js/reminders-export.js?v=20261209-2"></script>
+  <script>
+    (function loadL2Scripts(v) {
+      var q = "?v=" + encodeURIComponent(v || "dev");
+      var list = [];
+      if (window.ENABLE_CLOUD_CONFIG) list.push("./js/firebase-config.js" + q);
+      list.push("./js/collab-sync.js" + q, "./js/reminders-export.js" + q);
+      list.forEach(function (src, idx) {
+        var s = document.createElement("script");
+        s.src = src;
+        s.async = false;
+        if (idx === list.length - 1) {
+          s.onload = function () {
+            if (typeof window.initL2CollabUI === "function") window.initL2CollabUI();
+          };
+        }
+        document.body.appendChild(s);
+      });
+    })(window.ASSET_VERSION);
+  </script>
 </body>
 </html>

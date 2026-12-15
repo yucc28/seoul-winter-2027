@@ -62,9 +62,17 @@
     return SHOPPING_KEYWORDS.some((kw) => hay.includes(kw.toLowerCase()));
   }
 
+  function getCustomItemsSafe() {
+    if (window.SEOUL_COLLAB && typeof window.SEOUL_COLLAB.getCustomItems === "function") {
+      return window.SEOUL_COLLAB.getCustomItems();
+    }
+    return [];
+  }
+
   function buildDaySections(ctx) {
     const days = Array.isArray(ctx.DAYS_DATA) ? ctx.DAYS_DATA : [];
-    return days.map((base) => {
+    const customItems = getCustomItemsSafe();
+    const sections = days.map((base) => {
       const d = typeof ctx.getDayObj === "function" ? ctx.getDayObj(base) : base;
       const group = `DAY ${d.day}｜${d.date} ${shortDayTitle(d.title)}`;
       const items = (d.items || []).map((it) => {
@@ -79,6 +87,24 @@
           title: it.name,
           notes: parts.join("｜")
         };
+      });
+
+      const dayCustom = customItems.filter(
+        (c) => (c.type === "food" || c.type === "photo") && c.day === `D${d.day}`
+      );
+      dayCustom.forEach((c) => {
+        const tag = c.type === "photo" ? "[自訂機位]" : "[自訂美食]";
+        const extra =
+          c.type === "photo"
+            ? [c.bestTime, c.focalLength, c.note]
+            : [c.noBeefConfirmed ? "無牛確認" : "", c.note];
+        if (typeof c.lat === "number" && typeof c.lng === "number") {
+          extra.push(`座標：${c.lat.toFixed(5)},${c.lng.toFixed(5)}`);
+        }
+        items.push({
+          title: `${tag} ${c.title}`,
+          notes: extra.filter(Boolean).join("｜")
+        });
       });
 
       const mealLabels = [
@@ -108,6 +134,31 @@
 
       return { group, items };
     });
+
+    const flexCustom = customItems.filter(
+      (c) => (c.type === "food" || c.type === "photo") && (!c.day || c.day === "ALL")
+    );
+    if (flexCustom.length) {
+      sections.push({
+        group: "共用自訂美食＆攝影機位（彈性／未排程）",
+        items: flexCustom.map((c) => {
+          const tag = c.type === "photo" ? "[自訂機位]" : "[自訂美食]";
+          const extra =
+            c.type === "photo"
+              ? [c.bestTime, c.focalLength, c.note]
+              : [c.noBeefConfirmed ? "無牛確認" : "", c.note];
+          if (typeof c.lat === "number" && typeof c.lng === "number") {
+            extra.push(`座標：${c.lat.toFixed(5)},${c.lng.toFixed(5)}`);
+          }
+          return {
+            title: `${tag} ${c.title}`,
+            notes: extra.filter(Boolean).join("｜")
+          };
+        })
+      });
+    }
+
+    return sections;
   }
 
   function buildChecklistSection(ctx) {
@@ -177,6 +228,22 @@
       items.push({
         title: `[必買榜] ${mb.name}`,
         notes: [mb.day ? `建議時段：${mb.day}` : "", mb.note].filter(Boolean).join("｜")
+      });
+    });
+
+    const customShops = getCustomItemsSafe().filter((c) => c.type === "shop");
+    customShops.forEach((cs) => {
+      items.push({
+        title: `[自訂採買] ${cs.title}${cs.quantity ? ` ×${cs.quantity}` : ""}`,
+        notes: [
+          cs.category,
+          cs.day ? `時段：${cs.day}` : "",
+          cs.priceEstimate,
+          cs.locationHint,
+          cs.note
+        ]
+          .filter(Boolean)
+          .join("｜")
       });
     });
 
