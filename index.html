@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>首爾冬季 6 天 5 夜 · 隨行執行儀表板 (2027.01.01–01.06)</title>
   <script>
-    window.ASSET_VERSION = "20261216-2";
+    window.ASSET_VERSION = "20261216-1";
     // 部署至雲端同步時，請複製 js/firebase-config.example.js 為 js/firebase-config.js 並改為 true
     window.ENABLE_CLOUD_CONFIG = true;
   </script>
@@ -18,15 +18,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-canvas: #F6F5F2;
+      --bg-canvas: #F5F6F8;
       --bg-surface: #FFFFFF;
-      --bg-subtle: #EFEDE7;
-      --text-ink: #111827;
+      --bg-subtle: #EEF1F4;
+      --text-ink: #0F172A;
       --text-muted: #475569;
       --accent: #B8332A;
-      --accent-hover: #96261E;
-      --jade: #1F5C4A;
-      --border-hairline: #E5E2DA;
+      --accent-hover: #9B2820;
+      --jade: #245C4B;
+      --border-hairline: #E2E8F0;
     }
     body {
       font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -35,17 +35,9 @@
       font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
     }
-    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-    .export-menu[open] > summary {
-      background-color: var(--bg-subtle);
-      border-color: #CFCAC0;
-    }
     .tabular-nums { font-variant-numeric: tabular-nums; }
     /* 防長網址/長字串撐爆手機版面 */
-    html, body { overflow-x: clip; max-width: 100%; }
+    html, body { overflow-x: hidden; max-width: 100%; }
     *, *::before, *::after { box-sizing: border-box; }
     main, section, article, .tab-panel, .leaflet-container { max-width: 100%; min-width: 0; }
     p, span, div, li, td, th, label, h1, h2, h3, h4 { overflow-wrap: anywhere; word-break: break-word; }
@@ -94,14 +86,12 @@
     }
 
     /* Compact sticky header: shrink on scroll (title + tabs only) */
-    #site-header { background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1); }
-    #site-header.is-compact { box-shadow: 0 8px 24px -16px rgba(17, 24, 39, 0.22); }
-    #site-header .header-meta { max-height: 110px; opacity: 1; overflow: hidden; transition: max-height 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease-out, margin 220ms ease-out, padding 220ms ease-out; }
+    #site-header .header-meta { max-height: 90px; opacity: 1; overflow: hidden; transition: max-height .22s ease, opacity .18s ease, margin .22s ease, padding .22s ease; }
     #site-header.is-compact .header-meta { max-height: 0; opacity: 0; margin-top: 0 !important; padding-top: 0 !important; border-top-width: 0 !important; pointer-events: none; }
-    #site-header .header-inner { transition: padding 200ms cubic-bezier(0.22, 1, 0.36, 1); }
-    #site-header.is-compact .header-inner { padding-top: .45rem; padding-bottom: .45rem; }
-    #site-header nav { transition: margin 200ms cubic-bezier(0.22, 1, 0.36, 1); }
-    #site-header.is-compact nav { margin-top: .4rem; }
+    #site-header .header-inner { transition: padding .22s ease; }
+    #site-header.is-compact .header-inner { padding-top: .4rem; padding-bottom: .4rem; }
+    #site-header nav { transition: margin .22s ease; }
+    #site-header.is-compact nav { margin-top: .35rem; }
     .leaflet-container { font-family: inherit; z-index: 10; }
     @page {
       size: A4 landscape;
@@ -154,94 +144,66 @@
         font-weight: 700;
         color: #0F172A !important;
       }
-      body.print-onepage-portrait #print-duplex-sheet {
-        display: none !important;
-      }
-      body.print-onepage-portrait main,
-      body.print-onepage-portrait #tab-a4-sheet {
-        display: block !important;
-        width: 100% !important;
-        max-width: none !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-      body.print-onepage-portrait main > section:not(#tab-a4-sheet) {
-        display: none !important;
-      }
-      body.print-onepage-portrait #a4-printable-sheet {
-        max-width: none !important;
-        width: 100% !important;
-        border: none !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        zoom: 0.84;
-      }
-      body.print-onepage-portrait #a4-days-body > div {
-        padding-top: 4px !important;
-        padding-bottom: 4px !important;
-      }
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- Top Header -->
-  <header id="site-header" class="border-b border-[#E5E2DA] sticky top-0 z-30">
-    <div class="header-inner max-w-5xl mx-auto px-4 sm:px-6 py-2.5 sm:py-3.5">
+  <header id="site-header" class="bg-white border-b border-[#E2E8F0] sticky top-0 z-30">
+    <div class="header-inner max-w-5xl mx-auto px-3 sm:px-6 py-2 sm:py-3">
       <div>
-        <div class="flex items-center gap-2.5 min-w-0">
-          <svg class="w-7 h-7 sm:w-8 sm:h-8 shrink-0 text-[#B8332A]" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <rect x="2" y="2" width="32" height="32" rx="8" stroke="currentColor" stroke-width="1.75" fill="#FDF3F2"/>
+        <div class="flex items-center gap-2 min-w-0">
+          <svg class="w-6 h-6 sm:w-8 sm:h-8 shrink-0 text-[#B8332A]" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="32" height="32" rx="8" stroke="currentColor" stroke-width="1.75" fill="#FDF7F6"/>
             <path d="M18 6v5M18 11l-3 7h6l-3-7ZM12 22h12M9 27h18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="26" cy="10" r="1.75" fill="#1F5C4A"/>
+            <circle cx="26" cy="10" r="1.75" fill="#245C4B"/>
           </svg>
           <div class="min-w-0">
-            <h1 class="text-lg sm:text-[22px] truncate font-bold tracking-[-0.03em] text-[#111827] leading-tight">首爾冬季 6 天 5 夜隨行儀表板</h1>
-            <p class="header-meta text-[13px] text-[#475569] mt-0.5 truncate tabular-nums">2027.01.01–01.06 · 麻浦樂天（孔德）· KE2022 11:05→14:40 · KE2029 16:20→18:10 · <span class="font-semibold text-[#1F5C4A]">嚴格無牛</span></p>
+            <h1 class="text-base sm:text-2xl truncate font-bold tracking-[-0.025em] text-[#0F172A] leading-tight">首爾冬季 6 天 5 夜隨行儀表板</h1>
+            <p class="header-meta text-[11px] sm:text-[13px] text-[#475569] mt-0.5 truncate tabular-nums">2027.01.01–01.06 · 麻浦樂天（孔德）· KE2022 11:05→14:40 · KE2029 16:20→18:10 · <span class="font-semibold text-[#245C4B]">嚴格無牛</span></p>
           </div>
-          <button id="header-toggle-btn" type="button" aria-expanded="true" aria-label="折疊表頭資訊" class="ml-auto shrink-0 px-2.5 py-1 rounded-lg border border-[#E5E2DA] bg-white hover:bg-[#EFEDE7] text-[13px] text-[#475569] font-medium transition-colors duration-150">收合 ▴</button>
+          <button id="header-toggle-btn" type="button" aria-expanded="true" aria-label="折疊表頭資訊" class="ml-auto shrink-0 px-2 py-1 rounded-md border border-[#E2E8F0] bg-white hover:bg-[#EEF1F4] text-xs text-[#475569] font-medium">收合 ▴</button>
         </div>
       </div>
 
       <!-- L2 Collab Sync Status Bar -->
-      <div id="l2-status-bar" class="header-meta mt-2 pt-2 border-t border-[#ECEAE4] flex flex-wrap items-center justify-between gap-2 text-[13px]">
-        <div class="flex flex-wrap items-center gap-2 min-w-0">
-          <span id="l2-sync-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-semibold bg-[#FEF9C3] text-[#854D0E] border border-[#FDE047]">🟡 本機離線預覽模式</span>
+      <div id="l2-status-bar" class="header-meta mt-1.5 pt-1.5 border-t border-[#F1F5F9] flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+          <span id="l2-sync-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-semibold bg-[#FEF9C3] text-[#854D0E] border border-[#FDE047]">🟡 本機離線預覽模式</span>
           <span id="l2-user-label" class="text-[#475569] font-medium">身分：未登入</span>
-          <button id="l2-login-btn" type="button" class="px-2.5 py-0.5 rounded-lg border border-[#E5E2DA] bg-white hover:bg-[#EFEDE7] text-[#111827] font-medium transition-colors duration-150">登入同步</button>
-          <button id="l2-switch-name-btn" hidden type="button" class="px-2.5 py-0.5 rounded-lg border border-[#E5E2DA] bg-[#FAF9F6] hover:bg-[#EFEDE7] text-[#111827] font-medium transition-colors duration-150">切換稱呼</button>
-          <button id="l2-logout-btn" hidden type="button" class="px-2.5 py-0.5 rounded-lg border border-[#E5E2DA] bg-white hover:bg-[#FDF3F2] text-[#96261E] font-medium transition-colors duration-150">登出</button>
+          <button id="l2-login-btn" type="button" class="px-2 py-0.5 rounded-md border border-[#E2E8F0] bg-white hover:bg-[#EEF1F4] text-[#0F172A] font-medium">登入同步</button>
+          <button id="l2-switch-name-btn" hidden type="button" class="px-2 py-0.5 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-[#EEF1F4] text-[#0F172A] font-medium">切換稱呼</button>
+          <button id="l2-logout-btn" hidden type="button" class="px-2 py-0.5 rounded-md border border-[#E2E8F0] bg-white hover:bg-[#FDF2F2] text-[#9B2820] font-medium">登出</button>
         </div>
-        <button id="l2-open-add-btn" hidden type="button" class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-[#1F5C4A] hover:bg-[#174638] text-white font-semibold transition-colors duration-150">
+        <button id="l2-open-add-btn" hidden type="button" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-[#245C4B] hover:bg-[#1B4739] text-white font-semibold transition-colors">
           <span>＋ 新增美食／機位／購買</span>
         </button>
       </div>
 
       <!-- Main Navigation Tabs -->
-      <nav class="flex items-center gap-1.5 mt-2.5 overflow-x-auto no-scrollbar pb-0.5" aria-label="主要功能分頁">
-        <button data-tab="day-plan" class="tab-btn flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 bg-[#B8332A] text-white">
+      <nav class="flex items-center gap-1.5 mt-2 overflow-x-auto no-scrollbar pb-0.5" aria-label="主要功能分頁">
+        <button data-tab="day-plan" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 bg-[#B8332A] text-white">
           <i data-lucide="calendar-days" class="w-4 h-4"></i>
           <span>每日執行</span>
         </button>
-        <button data-tab="no-beef" class="tab-btn flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EFEDE7]">
+        <button data-tab="no-beef" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EEF1F4]">
           <i data-lucide="shield-check" class="w-4 h-4"></i>
           <span>無牛保命卡</span>
         </button>
-        <button data-tab="food-station" class="tab-btn flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EFEDE7]">
+        <button data-tab="food-station" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EEF1F4]">
           <i data-lucide="utensils" class="w-4 h-4"></i>
           <span>美食站</span>
         </button>
-        <button data-tab="checklist" class="tab-btn flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EFEDE7]">
+        <button data-tab="checklist" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EEF1F4]">
           <i data-lucide="check-square" class="w-4 h-4"></i>
           <span>行前與指南</span>
         </button>
-        <button data-tab="budget-sos" class="tab-btn flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EFEDE7]">
+        <button data-tab="budget-sos" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EEF1F4]">
           <i data-lucide="wallet" class="w-4 h-4"></i>
           <span>預算記帳 &amp; 急救</span>
         </button>
-        <button data-tab="a4-sheet" class="tab-btn flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EFEDE7]">
+        <button data-tab="a4-sheet" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EEF1F4]">
           <i data-lucide="file-text" class="w-4 h-4"></i>
           <span>A4 一頁總覽</span>
         </button>
@@ -254,60 +216,52 @@
 
     <!-- TAB 1: DAILY EXECUTION -->
     <section id="tab-day-plan" class="tab-panel space-y-5">
-      <!-- Unified Workspace Toolbar: Hotel Base + Utilities + Plan Switcher -->
-      <div class="bg-white rounded-2xl border border-[#E5E2DA] shadow-[0_1px_3px_rgba(17,24,39,0.04)] text-[13px]">
-        <div class="p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-          <div class="space-y-0.5 min-w-0">
-            <div class="font-bold text-[#111827] flex items-center gap-1.5 text-sm">
-              <i data-lucide="building-2" class="w-4 h-4 text-[#B8332A] shrink-0"></i>
-              <span>LOTTE CITY HOTEL MAPO（麻浦樂天城市飯店 · 孔德站 2 號出口）</span>
-            </div>
-            <div class="text-[#475569]">마포구 마포대로 109 · 入住 1/1 15:00 · 退房 1/6 11:00 · 四線交會</div>
+      <!-- Flight & Hotel Quick Strip -->
+      <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4 shadow-sm flex flex-col gap-3 text-[13px]">
+        <div class="space-y-1">
+          <div class="font-bold text-[#0F172A] flex items-center gap-1.5 text-sm">
+            <i data-lucide="building-2" class="w-4 h-4 text-[#B8332A] shrink-0"></i>
+            <span>LOTTE CITY HOTEL MAPO（麻浦樂天城市飯店 · 孔德站 2 號出口地下連通）</span>
           </div>
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <a href="https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EC%8B%9C%ED%8B%B0%ED%98%B8%ED%85%94%20%EB%A7%88%ED%8F%AC" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#03C75A] hover:bg-[#02B150] text-white font-semibold transition-colors duration-150">
-              <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
-              <span>飯店導航</span>
-            </a>
-            <button id="copy-hotel-addr" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E2DA] bg-[#FAF9F6] hover:bg-[#EFEDE7] text-[#111827] font-medium transition-colors duration-150">
-              <i data-lucide="copy" class="w-3.5 h-3.5 text-[#475569]"></i>
-              <span>複製韓文地址</span>
-            </button>
-            <details class="export-menu relative no-print">
-              <summary class="list-none cursor-pointer select-none inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E2DA] bg-white hover:bg-[#EFEDE7] text-[#111827] font-medium transition-colors duration-150">
-                <i data-lucide="download" class="w-3.5 h-3.5 text-[#B8332A]"></i>
-                <span>匯出與列印 ▾</span>
-              </summary>
-              <div class="absolute right-0 mt-1.5 w-56 rounded-xl bg-white border border-[#E5E2DA] shadow-lg p-1.5 z-20 flex flex-col gap-1">
-                <button id="print-card-btn" type="button" title="建議設定：A4 橫向、雙面列印（短邊翻頁）、勾選背景圖形" class="w-full text-left inline-flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-[#F6F5F2] text-[#111827] font-medium transition-colors duration-150">
-                  <i data-lucide="printer" class="w-4 h-4 text-[#475569]"></i>
-                  <span>A4 雙面列印總覽</span>
-                </button>
-                <button id="open-reminders-export-btn" type="button" class="w-full text-left inline-flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-[#FDF3F2] text-[#96261E] font-medium transition-colors duration-150">
-                  <i data-lucide="list-checks" class="w-4 h-4 text-[#B8332A]"></i>
-                  <span>匯出 Apple 提醒事項</span>
-                </button>
-                <a href="./seoul-winter-2027.ics" download="seoul-winter-2027.ics" class="w-full text-left inline-flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-[#F6F5F2] text-[#111827] font-medium transition-colors duration-150">
-                  <i data-lucide="calendar-plus" class="w-4 h-4 text-[#B8332A]"></i>
-                  <span>匯出行事曆 (.ics)</span>
-                </a>
-                <button id="export-kml-btn" type="button" class="w-full text-left inline-flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-[#F6F5F2] text-[#111827] font-medium transition-colors duration-150">
-                  <i data-lucide="map-pinned" class="w-4 h-4 text-[#1F5C4A]"></i>
-                  <span>匯出離線地圖 (.kml)</span>
-                </button>
-              </div>
-            </details>
-          </div>
+          <div class="text-[#475569]">地址: 마포구 마포대로 109｜入住 1/1 15:00 後 · 退房 1/6 11:00 前｜AREX / 5 / 6 / 京義中央線四線交會</div>
         </div>
-        <div id="plan-mode-bar" class="px-4 py-3 border-t border-[#ECEAE4] bg-[#FAF9F6] rounded-b-2xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div>
-            <span class="font-bold text-[#111827]">行程方案</span>
-            <span id="plan-mode-summary" class="text-[#475569] ml-1.5">目前：原版（Day 1–6）</span>
-          </div>
-          <div class="inline-flex rounded-xl bg-[#EFEDE7] p-0.5 border border-[#E5E2DA] gap-0.5 self-start sm:self-auto" role="group" aria-label="全域行程方案切換">
-            <button data-planmode="original" aria-pressed="true" class="plan-mode-btn px-3.5 py-1 rounded-lg text-[13px] font-semibold transition-colors duration-150 bg-[#B8332A] text-white">原版</button>
-            <button data-planmode="alt" aria-pressed="false" class="plan-mode-btn px-3.5 py-1 rounded-lg text-[13px] font-semibold transition-colors duration-150 text-[#475569] hover:text-[#111827]">方案 2</button>
-          </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <a href="https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EC%8B%9C%ED%8B%B0%ED%98%B8%ED%85%94%20%EB%A7%88%ED%8F%AC" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#03C75A] hover:bg-[#02B150] text-white font-medium transition-colors duration-150">
+            <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+            <span>飯店 NAVER Map</span>
+          </a>
+          <button id="copy-hotel-addr" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-[#F5F6F8] hover:bg-[#EEF1F4] text-[#0F172A] font-medium transition-colors duration-150">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>複製飯店韓文地址</span>
+          </button>
+          <a href="./seoul-winter-2027.ics" download="seoul-winter-2027.ics" class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-[#F5F6F8] hover:bg-[#EEF1F4] text-[#0F172A] font-medium transition-colors duration-150">
+            <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-[#B8332A]"></i>
+            <span>匯出行事曆 (.ics)</span>
+          </a>
+          <button id="export-kml-btn" class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-[#F5F6F8] hover:bg-[#EEF1F4] text-[#0F172A] font-medium transition-colors duration-150">
+            <i data-lucide="map-pinned" class="w-3.5 h-3.5 text-[#245C4B]"></i>
+            <span>匯出地圖 (.kml)</span>
+          </button>
+          <button id="print-card-btn" title="建議設定：A4 橫向、雙面列印（短邊翻頁）、勾選背景圖形" class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-[#F5F6F8] hover:bg-[#EEF1F4] text-[#0F172A] font-medium transition-colors duration-150">
+            <i data-lucide="printer" class="w-3.5 h-3.5 text-[#475569]"></i>
+            <span>A4 雙面列印總覽</span>
+          </button>
+          <button id="open-reminders-export-btn" class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#F2D2CF] bg-[#FDF7F6] hover:bg-[#FCECE9] text-[#9B2820] font-medium transition-colors duration-150">
+            <i data-lucide="list-checks" class="w-3.5 h-3.5 text-[#B8332A]"></i>
+            <span>匯出 Apple 提醒事項</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Global Plan Switcher -->
+      <div id="plan-mode-bar" class="bg-white rounded-2xl border border-[#E2E8F0] p-3.5 sm:p-4 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+        <div class="text-[13px]">
+          <span class="font-bold text-[#0F172A]">行程方案切換</span>
+          <span id="plan-mode-summary" class="text-[#475569] ml-1.5">目前：原版（Day 1–6）</span>
+        </div>
+        <div class="inline-flex flex-wrap rounded-xl bg-[#F5F6F8] p-1 border border-[#E2E8F0] gap-1" role="group" aria-label="全域行程方案切換">
+          <button data-planmode="original" aria-pressed="true" class="plan-mode-btn px-3.5 py-1.5 rounded-lg text-[13px] font-medium transition-colors duration-150 bg-[#B8332A] text-white">原版</button>
+          <button data-planmode="alt" aria-pressed="false" class="plan-mode-btn px-3.5 py-1.5 rounded-lg text-[13px] font-medium transition-colors duration-150 text-[#475569] hover:text-[#0F172A]">方案 2</button>
         </div>
       </div>
 
@@ -315,23 +269,23 @@
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="day-selector"></div>
 
       <!-- Day Summary Card -->
-      <div id="day-summary-card" class="bg-white rounded-2xl border border-[#E5E2DA] border-t-2 border-t-[#B8332A] p-4 sm:p-6 shadow-[0_1px_3px_rgba(17,24,39,0.04)]"></div>
+      <div id="day-summary-card" class="bg-white rounded-2xl border border-[#E2E8F0] p-4 sm:p-5 shadow-sm"></div>
 
       <!-- Interactive Route Map -->
-      <div class="bg-white rounded-2xl border border-[#E5E2DA] p-4 shadow-[0_1px_3px_rgba(17,24,39,0.04)]">
+      <div class="bg-white rounded-2xl border border-[#E2E8F0] p-3.5 sm:p-4 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div class="flex items-center gap-2">
             <i data-lucide="map-pin" class="w-4 h-4 text-[#B8332A]"></i>
-            <span class="text-sm font-bold text-[#111827]">當日動線地圖</span>
+            <span class="text-sm font-bold text-[#0F172A]">當日動線地圖</span>
             <span id="map-subtitle" class="text-[13px] text-[#475569]"></span>
           </div>
-          <div class="inline-flex flex-wrap items-center gap-1.5">
-            <button id="map-route-mode" class="px-2.5 py-1 rounded-lg border border-[#E5E2DA] bg-[#FAF9F6] hover:bg-[#EFEDE7] text-[13px] font-medium text-[#111827] transition-colors duration-150">路線：真實道路</button>
-            <button id="map-toggle-all" class="px-2.5 py-1 rounded-lg border border-[#E5E2DA] bg-[#FAF9F6] hover:bg-[#EFEDE7] text-[13px] font-medium text-[#111827] transition-colors duration-150">顯示 6 天全覽</button>
-            <button id="map-fit-btn" class="px-2.5 py-1 rounded-lg border border-[#E5E2DA] bg-[#FAF9F6] hover:bg-[#EFEDE7] text-[13px] font-medium text-[#111827] transition-colors duration-150">重設視野</button>
+          <div class="flex items-center gap-1.5">
+            <button id="map-route-mode" class="px-2.5 py-1 rounded-lg border border-[#E2E8F0] bg-[#F5F6F8] hover:bg-[#EEF1F4] text-[13px] font-medium text-[#0F172A] transition-colors duration-150">路線：真實道路</button>
+            <button id="map-toggle-all" class="px-2.5 py-1 rounded-lg border border-[#E2E8F0] bg-[#F5F6F8] hover:bg-[#EEF1F4] text-[13px] font-medium text-[#0F172A] transition-colors duration-150">顯示 6 天全覽</button>
+            <button id="map-fit-btn" class="px-2.5 py-1 rounded-lg border border-[#E2E8F0] bg-[#F5F6F8] hover:bg-[#EEF1F4] text-[13px] font-medium text-[#0F172A] transition-colors duration-150">重設視野</button>
           </div>
         </div>
-        <div id="seoul-map" class="w-full rounded-xl overflow-hidden border border-[#E5E2DA]" style="height: 340px;"></div>
+        <div id="seoul-map" class="w-full rounded-xl overflow-hidden border border-[#E2E8F0]" style="height: 340px;"></div>
       </div>
 
       <!-- Day Items List -->
@@ -789,10 +743,6 @@
             <button data-a4d2="relaxed" class="a4-d2-btn px-2.5 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 bg-[#B8332A] text-white">D2 雙宮從容</button>
             <button data-a4d2="palace" class="a4-d2-btn px-2.5 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 text-[#475569]">D2 三宮經典</button>
           </div>
-          <button id="print-a4-onepage-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#B8332A] hover:bg-[#96261E] text-white text-[13px] font-medium transition-colors duration-150">
-            <i data-lucide="file-down" class="w-4 h-4"></i>
-            <span>一頁直式高清 PDF</span>
-          </button>
           <button id="print-a4-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-[13px] font-medium transition-colors duration-150">
             <i data-lucide="printer" class="w-4 h-4"></i>
             <span>列印 A4 雙面版 (2 頁)</span>
@@ -800,23 +750,23 @@
         </div>
       </div>
 
-      <article id="a4-printable-sheet" class="max-w-[210mm] mx-auto bg-white rounded-2xl border border-[#CBD5E1] shadow-sm p-5 sm:p-7 text-[#0F172A]">
+      <article id="a4-printable-sheet" class="max-w-[210mm] mx-auto bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-5 sm:p-7 text-[#0F172A]">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2.5 border-b-2 border-[#0F172A]">
           <div>
             <h2 class="text-lg font-bold tracking-[-0.02em] text-[#0F172A]">首爾冬季 6 天 5 夜 · 隨行一頁總覽<span id="a4-plan-badge" class="text-sm font-semibold text-[#B8332A] ml-1.5">（原版）</span></h2>
-            <p class="text-xs text-[#334155] mt-0.5 tabular-nums font-medium">2027.01.01 (五) – 01.06 (三) · 麻浦樂天城市飯店（孔德站 2 號出口｜마포구 마포대로 109）</p>
+            <p class="text-[11px] text-[#475569] mt-0.5 tabular-nums">2027.01.01 (五) – 01.06 (三) · 麻浦樂天城市飯店（孔德站 2 號出口｜마포구 마포대로 109）</p>
           </div>
-          <div class="text-xs text-[#1E293B] sm:text-right tabular-nums leading-snug">
+          <div class="text-[11px] text-[#334155] sm:text-right tabular-nums leading-snug">
             <div>去程 <strong>KE2022</strong> 11:05 桃園 T1 → 14:40 仁川 T2</div>
             <div>回程 <strong>KE2029</strong> 16:20 仁川 T2 → 18:10 桃園 T1</div>
           </div>
         </div>
 
-        <div id="a4-days-body" class="divide-y divide-[#CBD5E1] mt-1"></div>
+        <div id="a4-days-body" class="divide-y divide-[#E2E8F0] mt-1"></div>
 
-        <div id="a4-must-lists" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2.5 pt-2 border-t border-[#94A3B8] text-[11px] leading-snug"></div>
+        <div id="a4-must-lists" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2.5 pt-2 border-t border-[#CBD5E1] text-[10.5px] leading-snug"></div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 pt-2.5 border-t-2 border-[#0F172A] text-xs leading-snug">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 pt-2.5 border-t-2 border-[#0F172A] text-[11px] leading-snug">
           <div class="border-l-2 border-[#B8332A] pl-2.5 space-y-1">
             <div class="font-bold text-[#B8332A]">嚴格無牛韓文隨身句（指給店員看）</div>
             <div class="font-semibold text-[#0F172A]">소고기, 소고기 육수, 소고기 다시다(조미료) 모두 못 먹어요.</div>
@@ -1330,19 +1280,20 @@
       {
         day: 3,
         date: "1/3 (日)",
-        title: "富川伯賢母校三校＆富川中央公園 → 合井 Mecenatpolis 午餐 → 延南洞＆弘大",
-        transit: "5/1/7 號線 → 2 號線合井 → 弘大 → AREX 回孔德 (3分)",
+        title: "富川伯賢母校三校＆富川中央公園 → 合井午餐 → 延世大學散步 → 延南洞＆弘大",
+        transit: "5/1/7 號線 → 2 號線合井 → 新村延世 → 弘大 → AREX 回孔德 (3分)",
         temp: "首爾 -5°C ~ 2°C",
         budgetKrw: 68000,
-        highlight: "全程集中首爾西半部不繞路（望遠市場已改排 D4 上午）！09:20 富川伯賢母校三校（僅拍校門外觀）→ 10:15 富川中央公園 → 11:25 合井 Mecenatpolis 午餐（豚壽百純豬肉湯飯，可併點血腸）→ 15:00 延南洞＆弘大逛街（Mega / Compose Coffee）→ 18:30 晚餐弘大花蟹世界醬蟹（出示無牛卡確認醬汁無牛精粉）＋ 橋村／BHC 炸雞（無牛口味，可內用或外帶回飯店宵夜），3 分鐘回孔德！",
+        highlight: "全程集中首爾西半部不繞路（望遠市場已改排 D4 上午）！09:20 富川伯賢母校三校（僅拍校門外觀）→ 10:15 富川中央公園 → 11:25 合井 Mecenatpolis 午餐（豚壽百純豬肉湯飯，可併點血腸）→ 13:40 延世大學戶外散步（正門、安德伍德館外觀、尹東柱詩碑，約 90 分）→ 15:30 延南洞＆弘大逛街（Mega / Compose Coffee）→ 18:30 晚餐弘大花蟹世界醬蟹（出示無牛卡確認醬汁無牛精粉）＋ 橋村／BHC 炸雞（無牛口味，可內用或外帶回飯店宵夜），3 分鐘回孔德！",
         meals: {
           breakfast: "孔德站超商鮪魚飯捲（참치마요）／優格 ＋ Mega / Compose Coffee",
           lunch: "11:25 合井 Mecenatpolis：豚壽百純豬肉湯飯（돈수백，純豬肉白切肉片＋豚骨湯頭，可併點必吃榜血腸）",
-          snack: "15:00 延南洞＆弘大下午茶：必吃榜 Mega Coffee 或 Compose Coffee（純飲品）",
+          snack: "15:30 延南洞＆弘大下午茶：必吃榜 Mega Coffee 或 Compose Coffee（純飲品）",
           dinner: "18:30 弘大：必吃榜 弘大花蟹世界（醬蟹，出示無牛卡確認醬汁無牛精粉）＋ 必吃榜 橋村（Kyochon）或 BHC 炸雞（無牛口味，可內用或外帶回飯店宵夜）"
         },
         alerts: [
           "1/3 為週日，富川三校僅能於校門外拍照（勿進入校園）；望遠市場已拆出並整合至明天 D4 上午早午餐。",
+          "延世大學 1/3 週日無導覽、三館室內不開放，只排戶外散步；安德伍德館距新村站 2 號出口約 1,200 公尺，來回加拍照抓 75–90 分鐘。",
           "單筆滿 ₩15,000 現場免稅只認「護照正本」，記得隨身攜帶；若吃弘大花蟹世界醬蟹，務必先確認醬汁完全無牛。"
         ],
         items: [
@@ -1389,18 +1340,32 @@
             foodTip: "11:25 合井無牛午餐：豚壽百（돈수백）純豬肉湯飯（純豬肉白切肉片＋豚骨湯頭，確認無牛骨粉；可併點必吃榜血腸）。"
           },
           {
+            id: "d3-2",
+            name: "延世大學新村校區戶外散步（연세대학교）",
+            koCopy: "서울 서대문구 연세로 50",
+            address: "서울 서대문구 연세로 50（2 號線新村站 2 號出口，安德伍德館距出口約 1,200 公尺）",
+            transitNote: "合井站搭 2 號線 2 站至「新村站」2 號出口，沿延世路步行進正門至安德伍德館；逛完回新村站搭 2 號線 1 站至弘大入口站",
+            transitBackup: "天候不佳可縮短為正門＋安德伍德館外觀快閃，或改搭公車往返新村站與校門。",
+            tags: ["拍照機位", "戶外散步"],
+            hours: "13:40–15:10（週日無導覽、三館室內不開放，僅戶外散步；來回加拍照約 75–90 分鐘）",
+            cost: "免費參觀",
+            desc: "就是去大學逛逛：正門、安德伍德館石造建築外觀、尹東柱詩碑戶外散步拍照。1/3 週日無校園導覽，史汀生館／安德伍德館／阿彭策爾館室內週一至六 09:00–17:00 才開放，週日不排室內；冬天常春藤枯，拍石造老建築與冬日校園氛圍。",
+            photoTip: "安德伍德館正面、中央圖書館前草坪與正門延世路軸線；教學樓勿進入。",
+            foodTip: "新村站周邊咖啡補給，15:30 回弘大下午茶。"
+          },
+          {
             id: "d3-3",
-            name: "延南洞 & 京義線林蔭道 & 弘大商圈（15:00 下午茶）",
+            name: "延南洞 & 京義線林蔭道 & 弘大商圈（15:30 下午茶）",
             koCopy: "연남동",
             address: "弘大入口站 3 號／9 號出口",
-            transitNote: "合井站搭 2 號線 1 站（約 2 分）至「弘大入口站」，3 號出口逛延南洞、9 號出口逛弘大主街",
+            transitNote: "延世大學逛完回新村站搭 2 號線 1 站至「弘大入口站」，3 號出口逛延南洞、9 號出口逛弘大主街",
             transitBackup: "若天氣晴朗，可從合井站散步經上水／西橋洞選物街約 15–18 分直達弘大商圈。",
             tags: ["必停", "拍照機位", "Notion 願望"],
-            hours: "14:00–18:30",
+            hours: "15:30–18:30",
             cost: "選物、拍貼機、MEGA / Compose Coffee 飲品依個人",
-            desc: "3 號出口從容逛延南洞選物、香氛、大創與人生四格拍貼機，15:00 下午茶順手來杯必吃榜 MEGA coffee（純喝飲品）或 Compose Coffee；傍晚走去 9 號出口弘大主街看街頭表演與逛 Olive Young。",
+            desc: "3 號出口從容逛延南洞選物、香氛、大創與人生四格拍貼機，15:30 下午茶順手來杯必吃榜 MEGA coffee（純喝飲品）或 Compose Coffee；傍晚走去 9 號出口弘大主街看街頭表演與逛 Olive Young。",
             photoTip: "延南洞紅磚洋房咖啡廳外觀、京義線林蔭道黃昏燈串，必拍一組韓式人生四格！",
-            foodTip: "15:00 延南洞／弘大下午茶：必吃榜 Mega Coffee 或 Compose Coffee（純飲品）、延南洞鹽麵包。"
+            foodTip: "15:30 延南洞／弘大下午茶：必吃榜 Mega Coffee 或 Compose Coffee（純飲品）、延南洞鹽麵包。"
           },
           {
             id: "d3-4",
@@ -1420,7 +1385,7 @@
         ],
         backups: [
           { name: "Blue Bottle 延南店（順路咖啡備選）", note: "延南洞逛街沿線順路咖啡點，不佔主行程時段。" },
-          { name: "延世大學（現場彈性備選）", note: "弘大／新村順路 45–60 分鐘快閃拍安德伍德館，到了再決定。" },
+          { name: "延世大學縮短版（天候備案）", note: "若下雪或太冷，延世只拍正門＋安德伍德館外觀約 45 分，提早回弘大室內。" },
           { name: "東廟跳蚤市場（現場彈性備選）", note: "D2/D3 空檔彈性備選，現場多數攤位僅收現金，請備小鈔。" }
         ]
       },
@@ -1787,9 +1752,9 @@
 
     const DAY3_FACIAL_DATA = {
       budgetNote: "未含做臉（做臉另計約 ₩80,000–150,000／人）",
-      title: "富川伯賢母校三校＆富川中央公園 → 合井 Mecenatpolis 午餐 → 弘大做臉／皮膚管理",
-      transit: "5/1/7 號線 → 2 號線合井 → 弘大做臉 → AREX 回孔德 (3分)",
-      highlight: "Day 3 做臉版：上午走富川三校＋富川中央公園＋11:25 合井豚壽百純豬肉湯飯（可併點血腸），14:30 先喝 Mega / Compose Coffee，下午 15:00 弘大做臉／皮膚管理，18:30 晚餐吃弘大花蟹世界醬蟹（確認醬汁無牛精粉）＋橋村／BHC 炸雞 3 分鐘回孔德！",
+      title: "富川伯賢母校三校＆富川中央公園 → 合井午餐 → 延世大學散步 → 弘大做臉／皮膚管理",
+      transit: "5/1/7 號線 → 2 號線合井 → 新村延世 → 弘大做臉 → AREX 回孔德 (3分)",
+      highlight: "Day 3 做臉版：上午走富川三校＋富川中央公園＋11:25 合井豚壽百純豬肉湯飯（可併點血腸，12:30 前吃完），12:50 延世大學戶外散步約 75 分，14:30 回弘大先喝 Mega / Compose Coffee，下午 15:00 弘大做臉／皮膚管理，18:30 晚餐吃弘大花蟹世界醬蟹（確認醬汁無牛精粉）＋橋村／BHC 炸雞 3 分鐘回孔德！",
       meals: {
         breakfast: "孔德站超商鮪魚飯捲（참치마요）／優格 ＋ Mega / Compose Coffee",
         lunch: "11:25 合井 Mecenatpolis：豚壽百純豬肉湯飯（돈수백，純豬肉白切肉片＋豚骨湯頭，可併點必吃榜血腸）",
@@ -1805,6 +1770,20 @@
         DAYS_DATA[2].items[1],
         DAYS_DATA[2].items[2],
         {
+          id: "d3f-2",
+          name: "延世大學新村校區戶外散步（연세대학교）",
+          koCopy: "서울 서대문구 연세로 50",
+          address: "서울 서대문구 연세로 50（2 號線新村站 2 號出口，安德伍德館距出口約 1,200 公尺）",
+          transitNote: "合井站搭 2 號線 2 站至「新村站」2 號出口步行進校；14:20 前離開回新村站，搭 2 號線 1 站至弘大入口站喝咖啡、15:00 做臉",
+          transitBackup: "時間吃緊可縮短為正門＋安德伍德館外觀，14:00 前離開，勿壓縮做臉預約。",
+          tags: ["拍照機位", "戶外散步"],
+          hours: "12:50–14:20（週日無導覽、三館室內不開放，僅戶外；約 75–90 分鐘）",
+          cost: "免費參觀",
+          desc: "就是去大學逛逛：正門、安德伍德館外觀、尹東柱詩碑。冬天常春藤枯，拍石造建築與校園軸線；14:20 前離開銜接弘大咖啡與 15:00 做臉。",
+          photoTip: "安德伍德館正面與正門軸線，教學樓勿進入。",
+          foodTip: "14:30 弘大 Mega / Compose Coffee，做臉前喝完。"
+        },
+        {
           id: "d3f-3",
           name: "弘大 做臉／皮膚管理體驗（홍대 피부관리）",
           koCopy: "홍대입구역 피부관리",
@@ -1818,7 +1797,7 @@
           photoTip: "",
           foodTip: "做臉後推薦溫和不刺激無牛餐食：弘大「橋村炸雞」蜂蜜口味（無牛口味，可內用或外帶回麻浦樂天）或「弘大花蟹世界」醬蟹（出示無牛卡確認醬汁無牛精粉）。"
         },
-        DAYS_DATA[2].items[4]
+        DAYS_DATA[2].items[5]
       ]
     };
 
@@ -2171,6 +2150,8 @@
       "d3-0": [37.5067, 126.7745], // 富川中原高中（中興小學/中學/中原高中學區）
       "d3-0b": [37.5023, 126.7634], // 富川中央公園
       "d3-1": [37.5494, 126.9138], // 合井 Mecenatpolis
+      "d3-2": [37.5658, 126.9386], // 延世大學安德伍德館周邊約略座標
+      "d3f-2": [37.5658, 126.9386], // 延世大學安德伍德館周邊約略座標
       "d3-3": [37.5595, 126.9245], // 延南洞 & 弘大
       "d3f-3": [37.5568, 126.9242], // 弘大做臉／皮膚管理
       "d3-4": [37.5558, 126.9225], // 弘大花蟹世界（醬蟹）& 橋村/BHC 炸雞
@@ -2425,20 +2406,14 @@
         const active = d.day === state.activeDay;
         const itemsForCount = getDayObj(d).items;
         const doneCount = itemsForCount.filter(i => isSharedChecked(i.id, state.doneSpots[i.id])).length;
-        const pct = itemsForCount.length ? Math.round((doneCount / itemsForCount.length) * 100) : 0;
         return `
-          <button data-day="${d.day}" class="day-pill shrink-0 min-w-[124px] px-3.5 py-2.5 rounded-xl border text-left transition-colors duration-150 tabular-nums ${
+          <button data-day="${d.day}" class="day-pill shrink-0 px-3.5 py-2 rounded-xl border text-left transition-colors duration-150 tabular-nums ${
             active
-              ? "bg-[#111827] text-white border-[#111827] shadow-sm"
-              : "bg-white text-[#111827] border-[#E5E2DA] hover:bg-[#EFEDE7]"
+              ? "bg-[#0F172A] text-white border-[#0F172A] shadow-sm"
+              : "bg-white text-[#0F172A] border-[#E2E8F0] hover:bg-[#EEF1F4]"
           }">
             <div class="text-[13px] font-medium ${active ? "text-slate-300" : "text-[#475569]"}">Day 0${d.day} · ${d.date}</div>
-            <div class="flex items-center justify-between gap-2 mt-1">
-              <span class="text-[13px] font-semibold">${doneCount}/${itemsForCount.length} 完成</span>
-            </div>
-            <div class="w-full h-1 rounded-full mt-1.5 overflow-hidden ${active ? "bg-white/20" : "bg-[#ECEAE4]"}">
-              <div class="h-full rounded-full ${active ? "bg-[#B8332A]" : "bg-[#1F5C4A]"}" style="width:${pct}%"></div>
-            </div>
+            <div class="text-[13px] font-semibold mt-0.5">${doneCount}/${itemsForCount.length} 完成</div>
           </button>
         `;
       }).join("");
@@ -2475,9 +2450,9 @@
             </div>
           </div>
         ` : ""}
-        <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5">
-          <h2 class="text-lg sm:text-xl font-bold tracking-[-0.02em] text-[#0F172A] min-w-[240px] flex-1">Day 0${current.day}（${current.date}）${current.title}</h2>
-          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[#475569] tabular-nums">
+        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+          <h2 class="text-lg sm:text-xl font-bold tracking-[-0.02em] text-[#0F172A]">Day 0${current.day}（${current.date}）${current.title}</h2>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[#475569] shrink-0 tabular-nums">
             <span>${current.transit}</span>
             <span>${current.temp}</span>
             <span class="font-semibold text-[#B8332A]">預估 ₩${current.budgetKrw.toLocaleString()} / 人${current.budgetNote ? `（${current.budgetNote}）` : ""}</span>
@@ -2485,11 +2460,11 @@
         </div>
         <p class="text-sm text-[#334155] mt-2.5 leading-relaxed max-w-[65ch]">${current.highlight}</p>
         ${current.meals ? `
-          <div class="mt-4 p-3.5 rounded-xl bg-[#FAF9F6] border border-[#ECEAE4] grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-[13px]">
-            <div><span class="font-semibold text-[#111827]">🌅 早餐：</span><span class="text-[#475569]">${current.meals.breakfast}</span></div>
-            <div><span class="font-semibold text-[#111827]">☀️ 午餐：</span><span class="text-[#475569]">${current.meals.lunch}</span></div>
-            <div><span class="font-semibold text-[#111827]">☕ 點心：</span><span class="text-[#475569]">${current.meals.snack}</span></div>
-            <div><span class="font-semibold text-[#111827]">🌙 晚餐：</span><span class="text-[#475569]">${current.meals.dinner}</span></div>
+          <div class="mt-4 pt-3.5 border-t border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-[13px]">
+            <div><span class="font-semibold text-[#0F172A]">🌅 早餐：</span><span class="text-[#475569]">${current.meals.breakfast}</span></div>
+            <div><span class="font-semibold text-[#0F172A]">☀️ 午餐：</span><span class="text-[#475569]">${current.meals.lunch}</span></div>
+            <div><span class="font-semibold text-[#0F172A]">☕ 點心：</span><span class="text-[#475569]">${current.meals.snack}</span></div>
+            <div><span class="font-semibold text-[#0F172A]">🌙 晚餐：</span><span class="text-[#475569]">${current.meals.dinner}</span></div>
           </div>
         ` : ""}
         ${current.alerts.length ? `
@@ -2543,17 +2518,14 @@
           </div>
         </details>
       ` : "";
-      list.innerHTML = current.items.map((item, idx) => {
+      list.innerHTML = current.items.map(item => {
         const isDone = isSharedChecked(item.id, state.doneSpots[item.id]);
         const doneBadge = isDone ? formatCheckBadge(item.id) : "";
         return `
-          <div class="bg-white rounded-2xl border ${isDone ? "border-[#1F5C4A]/35 bg-[#F6FAF8]" : "border-[#E5E2DA]"} p-4 sm:p-5 shadow-[0_1px_3px_rgba(17,24,39,0.04)] transition-colors duration-150">
+          <div class="bg-white rounded-2xl border ${isDone ? "border-[#245C4B]/40 bg-[#F7FAF9]" : "border-[#E2E8F0]"} p-4 sm:p-5 shadow-sm transition-colors duration-150">
             <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
-              <div class="space-y-1.5 flex-1 min-w-0">
-                <div class="flex items-start gap-2.5">
-                  <span class="shrink-0 mt-0.5 w-6 h-6 rounded-full inline-flex items-center justify-center text-xs font-bold tabular-nums ${isDone ? "bg-[#1F5C4A] text-white" : "bg-[#B8332A] text-white"}">${idx + 1}</span>
-                  <h3 class="text-base font-bold text-[#111827] leading-snug ${isDone ? "line-through text-slate-400" : ""}">${item.name}${doneBadge}</h3>
-                </div>
+              <div class="space-y-1.5 flex-1">
+                <h3 class="text-base font-bold text-[#0F172A] ${isDone ? "line-through text-slate-400" : ""}">${item.name}${doneBadge}</h3>
                 ${item.segmentBadge ? `<div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#EEF4FA] border border-[#CBD5E1] text-[12px] font-semibold text-[#1E3A5F] tabular-nums"><i data-lucide="footprints" class="w-3.5 h-3.5 text-[#2563EB] shrink-0"></i><span>${item.segmentBadge}</span></div>` : ""}
                 <div class="text-[13px] text-[#475569] flex flex-wrap gap-x-3 gap-y-1 tabular-nums">
                   <span>📍 ${item.address}</span>
@@ -3615,8 +3587,8 @@
         ? "午：12:00 真味食堂醬蟹定食(土俗村備案)／晚：光化門豚壽百純豬或清溪川구도로통닭烤雞"
         : "午：12:00 真味食堂醬蟹定食(土俗村備案)／晚：市廳或清溪川純豬雞";
       const d3Core = isFacial
-        ? "09:20 富川三校(中興小學/中學/中原高中) → 10:15 富川中央公園 → 11:25 合井 Mecenatpolis 午餐 → 15:00 弘大做臉／皮膚管理"
-        : "09:20 富川三校(中興小學/中學/中原高中，僅拍外觀) → 10:15 富川中央公園 → 11:25 合井 Mecenatpolis 午餐 → 延南洞＆弘大逛街";
+        ? "09:20 富川三校 → 10:15 富川中央公園 → 11:25 合井午餐 → 12:50 延世大學散步 → 15:00 弘大做臉"
+        : "09:20 富川三校(僅拍外觀) → 10:15 富川中央公園 → 11:25 合井午餐 → 13:40 延世大學散步 → 15:30 延南洞＆弘大";
 
       const rows = isAlt ? window.ALT_DAYS_DATA.map(d => {
         const shortTemp = d.temp.replace("首爾 ", "").replace("京畿道富川 ", "");
@@ -3663,7 +3635,7 @@
           day: `D3 1/3(日)<br>-5~2°C<br><span style="color:#B8332A">[${isFacial ? "做臉" : "原計劃"}]</span>`,
           core: d3Core,
           meal: "午：豚壽百純豬肉湯飯(併點血腸)／飲：Mega/Compose／晚：弘大花蟹世界醬蟹(無牛醬汁)＋橋村/BHC炸雞",
-          transit: "5/1/7號線新中洞→步行5分富川中央公園→富川市廳7/2號線合井→2號線弘大→AREX回孔德(3分)",
+          transit: "5/1/7號線新中洞→富川中央公園→7/2號線合井→2號線新村延世→弘大→AREX回孔德(3分)",
           alert: isFacial ? "望遠市場已改排D4；週日做臉需預約並戴口罩防冷風；帶護照退稅" : "望遠市場已改排D4；富川三校週日僅拍校門外觀；醬蟹確認無牛；帶護照退稅"
         },
         {
@@ -3889,16 +3861,16 @@
           : "";
 
         return `
-          <div class="py-2 grid grid-cols-1 sm:grid-cols-12 gap-x-3 gap-y-0.5 text-[11.5px] leading-snug">
+          <div class="py-2 grid grid-cols-1 sm:grid-cols-12 gap-x-3 gap-y-0.5 text-[11px] leading-snug">
             <div class="sm:col-span-3">
               <div class="font-bold text-[#0F172A] tabular-nums">Day 0${d.day} · ${d.date}</div>
               <div class="text-[#B8332A] font-semibold tabular-nums">預估 ₩${d.budgetKrw.toLocaleString()}/人 · ${d.temp.replace("首爾 ", "").replace("京畿道富川 ", "")}</div>
-              <div class="text-[#334155] mt-0.5">${d.transit}</div>
+              <div class="text-[#475569] mt-0.5">${d.transit}</div>
             </div>
             <div class="sm:col-span-9 space-y-0.5">
-              <div><strong class="text-[#0F172A]">路線：</strong><span class="text-[#0F172A]">${stops}</span></div>
-              <div><strong class="text-[#0F172A]">餐食：</strong><span class="text-[#334155]">${mealLine}</span></div>
-              <div><strong class="text-[#1F5C4A]">回飯店／收尾：</strong><span class="text-[#111827]">${returnText}</span></div>
+              <div><strong class="text-[#0F172A]">路線：</strong><span class="text-[#1E293B]">${stops}</span></div>
+              <div><strong class="text-[#0F172A]">餐食：</strong><span class="text-[#475569]">${mealLine}</span></div>
+              <div><strong class="text-[#245C4B]">回飯店／收尾：</strong><span class="text-[#1E3A2F]">${returnText}</span></div>
               ${backupLine}
             </div>
           </div>
@@ -3933,29 +3905,6 @@
         renderPrintDuplexSheet();
       });
     });
-
-    const printA4OnePageBtn = document.getElementById("print-a4-onepage-btn");
-    if (printA4OnePageBtn) {
-      printA4OnePageBtn.addEventListener("click", () => {
-        renderA4Sheet();
-        document.body.classList.add("print-onepage-portrait");
-        let st = document.getElementById("onepage-print-style");
-        if (!st) {
-          st = document.createElement("style");
-          st.id = "onepage-print-style";
-          st.textContent = "@media print { @page { size: A4 portrait; margin: 6mm 7mm; } }";
-          document.head.appendChild(st);
-        }
-        const cleanup = () => {
-          document.body.classList.remove("print-onepage-portrait");
-          if (st && st.parentNode) st.parentNode.removeChild(st);
-          window.removeEventListener("afterprint", cleanup);
-        };
-        window.addEventListener("afterprint", cleanup);
-        showToast("建議設定：A4 直式、另存為 PDF（純向量文字高清不模糊）");
-        setTimeout(() => window.print(), 120);
-      });
-    }
 
     const printA4Btn = document.getElementById("print-a4-btn");
     if (printA4Btn) {
