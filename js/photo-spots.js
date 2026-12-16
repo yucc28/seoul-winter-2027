@@ -97,7 +97,7 @@
       var naverUrl = "https://map.naver.com/p/search/" + encodeURIComponent(s.koName);
       var googleUrl = "https://www.google.com/maps/search/?api=1&query=" + s.lat + "," + s.lng;
       L.marker([s.lat, s.lng], { icon: icon })
-        .bindPopup("<strong>" + (PHOTO_SPOTS.indexOf(s) + 1) + ". " + s.name + "</strong><br><span style=\"font-size:12px;color:#555;\">" + s.koName + " · " + s.area + "<br>最佳時間：" + s.bestTime + "<br>適合鏡頭：" + s.lenses + "</span><br><a href=\"" + naverUrl + "\" target=\"_blank\" rel=\"noopener\">NAVER 搜尋</a> · <a href=\"" + googleUrl + "\" target=\"_blank\" rel=\"noopener\">Google 導航</a>", { autoPan: true, autoPanPaddingTopLeft: [16, 180] })
+        .bindPopup("<strong>" + (PHOTO_SPOTS.indexOf(s) + 1) + ". " + s.name + "</strong><br><span style=\"font-size:12px;color:#555;\">" + s.koName + " · " + s.area + "<br>最佳時間：" + s.bestTime + "<br>適合鏡頭：" + s.lenses + "</span><br><a href=\"" + naverUrl + "\" target=\"_blank\" rel=\"noopener\">NAVER 搜尋</a> · <a href=\"" + googleUrl + "\" target=\"_blank\" rel=\"noopener\">Google 導航</a>", { autoPan: true, autoPanPaddingTopLeft: [16, 96] })
         .addTo(photoMapLayer);
     });
     if (el && !el.dataset.invWatched && window.IntersectionObserver) {

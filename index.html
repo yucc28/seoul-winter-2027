@@ -76,6 +76,14 @@
     .custom-pin.photo-pin {
       background: #2563EB;
     }
+
+    /* Compact sticky header: shrink on scroll (title + tabs only) */
+    #site-header .header-meta { max-height: 90px; opacity: 1; overflow: hidden; transition: max-height .22s ease, opacity .18s ease, margin .22s ease, padding .22s ease; }
+    #site-header.is-compact .header-meta { max-height: 0; opacity: 0; margin-top: 0 !important; padding-top: 0 !important; border-top-width: 0 !important; pointer-events: none; }
+    #site-header .header-inner { transition: padding .22s ease; }
+    #site-header.is-compact .header-inner { padding-top: .4rem; padding-bottom: .4rem; }
+    #site-header nav { transition: margin .22s ease; }
+    #site-header.is-compact nav { margin-top: .35rem; }
     .leaflet-container { font-family: inherit; z-index: 10; }
     @page {
       size: A4 landscape;
@@ -134,64 +142,60 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Top Header -->
-  <header class="bg-white border-b border-[#E2E8F0] sticky top-0 z-30">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
-        <div class="flex items-center gap-3">
-          <svg class="w-8 h-8 shrink-0 text-[#B8332A]" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+  <header id="site-header" class="bg-white border-b border-[#E2E8F0] sticky top-0 z-30">
+    <div class="header-inner max-w-5xl mx-auto px-3 sm:px-6 py-2 sm:py-3">
+      <div>
+        <div class="flex items-center gap-2 min-w-0">
+          <svg class="w-6 h-6 sm:w-8 sm:h-8 shrink-0 text-[#B8332A]" viewBox="0 0 36 36" fill="none" aria-hidden="true">
             <rect x="2" y="2" width="32" height="32" rx="8" stroke="currentColor" stroke-width="1.75" fill="#FDF7F6"/>
             <path d="M18 6v5M18 11l-3 7h6l-3-7ZM12 22h12M9 27h18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
             <circle cx="26" cy="10" r="1.75" fill="#245C4B"/>
           </svg>
-          <div>
-            <h1 class="text-xl sm:text-2xl font-bold tracking-[-0.025em] text-[#0F172A] leading-tight">首爾冬季 6 天 5 夜隨行儀表板</h1>
-            <p class="text-[13px] text-[#475569] mt-0.5">2027.01.01 (五) 至 01.06 (三) · 麻浦樂天城市飯店（孔德站）</p>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-2xl truncate font-bold tracking-[-0.025em] text-[#0F172A] leading-tight">首爾冬季 6 天 5 夜隨行儀表板</h1>
+            <p class="header-meta text-[11px] sm:text-[13px] text-[#475569] mt-0.5 truncate tabular-nums">2027.01.01–01.06 · 麻浦樂天（孔德）· KE2022 11:05→14:40 · KE2029 16:20→18:10 · <span class="font-semibold text-[#245C4B]">嚴格無牛</span></p>
           </div>
-        </div>
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-[#475569] tabular-nums">
-          <span>去程 <strong class="font-semibold text-[#0F172A]">KE2022</strong> 11:05→14:40</span>
-          <span>回程 <strong class="font-semibold text-[#0F172A]">KE2029</strong> 16:20→18:10</span>
-          <span class="font-semibold text-[#245C4B]">嚴格無牛</span>
+          <button id="header-toggle-btn" type="button" aria-expanded="true" aria-label="折疊表頭資訊" class="ml-auto shrink-0 px-2 py-1 rounded-md border border-[#E2E8F0] bg-white hover:bg-[#EEF1F4] text-xs text-[#475569] font-medium">收合 ▴</button>
         </div>
       </div>
 
       <!-- L2 Collab Sync Status Bar -->
-      <div id="l2-status-bar" class="mt-2.5 pt-2.5 border-t border-[#F1F5F9] flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex flex-wrap items-center gap-2">
-          <span id="l2-sync-badge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-semibold bg-[#FEF9C3] text-[#854D0E] border border-[#FDE047]">🟡 本機離線預覽模式</span>
+      <div id="l2-status-bar" class="header-meta mt-1.5 pt-1.5 border-t border-[#F1F5F9] flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+          <span id="l2-sync-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-semibold bg-[#FEF9C3] text-[#854D0E] border border-[#FDE047]">🟡 本機離線預覽模式</span>
           <span id="l2-user-label" class="text-[#475569] font-medium">身分：未登入</span>
           <button id="l2-login-btn" type="button" class="px-2 py-0.5 rounded-md border border-[#E2E8F0] bg-white hover:bg-[#EEF1F4] text-[#0F172A] font-medium">登入同步</button>
           <button id="l2-switch-name-btn" hidden type="button" class="px-2 py-0.5 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-[#EEF1F4] text-[#0F172A] font-medium">切換稱呼</button>
           <button id="l2-logout-btn" hidden type="button" class="px-2 py-0.5 rounded-md border border-[#E2E8F0] bg-white hover:bg-[#FDF2F2] text-[#9B2820] font-medium">登出</button>
         </div>
-        <button id="l2-open-add-btn" hidden type="button" class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-[#245C4B] hover:bg-[#1B4739] text-white font-semibold transition-colors">
+        <button id="l2-open-add-btn" hidden type="button" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-[#245C4B] hover:bg-[#1B4739] text-white font-semibold transition-colors">
           <span>＋ 新增美食／機位／購買</span>
         </button>
       </div>
 
       <!-- Main Navigation Tabs -->
-      <nav class="flex items-center gap-1.5 mt-3 overflow-x-auto no-scrollbar pb-0.5" aria-label="主要功能分頁">
-        <button data-tab="day-plan" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 bg-[#B8332A] text-white">
+      <nav class="flex items-center gap-1.5 mt-2 overflow-x-auto no-scrollbar pb-0.5" aria-label="主要功能分頁">
+        <button data-tab="day-plan" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 bg-[#B8332A] text-white">
           <i data-lucide="calendar-days" class="w-4 h-4"></i>
           <span>每日執行</span>
         </button>
-        <button data-tab="no-beef" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EEF1F4]">
+        <button data-tab="no-beef" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EEF1F4]">
           <i data-lucide="shield-check" class="w-4 h-4"></i>
           <span>無牛保命卡</span>
         </button>
-        <button data-tab="food-station" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EEF1F4]">
+        <button data-tab="food-station" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EEF1F4]">
           <i data-lucide="utensils" class="w-4 h-4"></i>
           <span>美食站</span>
         </button>
-        <button data-tab="checklist" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EEF1F4]">
+        <button data-tab="checklist" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EEF1F4]">
           <i data-lucide="check-square" class="w-4 h-4"></i>
           <span>行前與指南</span>
         </button>
-        <button data-tab="budget-sos" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EEF1F4]">
+        <button data-tab="budget-sos" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EEF1F4]">
           <i data-lucide="wallet" class="w-4 h-4"></i>
           <span>預算記帳 &amp; 急救</span>
         </button>
-        <button data-tab="a4-sheet" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EEF1F4]">
+        <button data-tab="a4-sheet" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EEF1F4]">
           <i data-lucide="file-text" class="w-4 h-4"></i>
           <span>A4 一頁總覽</span>
         </button>
@@ -2096,8 +2100,8 @@
     const routeCache = {};
     let routeReqSeq = 0;
 
-    const POPUP_OPTS = { autoPan: true, autoPanPaddingTopLeft: [16, 180], autoPanPaddingBottomRight: [16, 16] };
-    if (window.L && L.Popup) { L.Popup.prototype.options.autoPan = true; L.Popup.prototype.options.autoPanPaddingTopLeft = [16, 180]; L.Popup.prototype.options.autoPanPaddingBottomRight = [16, 16]; }
+    const POPUP_OPTS = { autoPan: true, autoPanPaddingTopLeft: [16, 96], autoPanPaddingBottomRight: [16, 16] };
+    if (window.L && L.Popup) { L.Popup.prototype.options.autoPan = true; L.Popup.prototype.options.autoPanPaddingTopLeft = [16, 96]; L.Popup.prototype.options.autoPanPaddingBottomRight = [16, 16]; }
     function watchMapInvalidate(el, getMap) {
       if (!el || el.dataset.invWatched || !window.IntersectionObserver) return;
       el.dataset.invWatched = "1";
@@ -4041,6 +4045,41 @@
         document.body.appendChild(s);
       });
     })(window.ASSET_VERSION);
+  </script>
+
+  <script>
+    (function () {
+      var header = document.getElementById('site-header');
+      var btn = document.getElementById('header-toggle-btn');
+      if (!header || !btn) return;
+      var KEY = 'seoul_header_collapsed_v1';
+      var topCollapsed = false, manualOverride = false, ticking = false;
+      try { topCollapsed = localStorage.getItem(KEY) === '1'; } catch (e) {}
+      function render(collapsed) {
+        header.classList.toggle('is-compact', collapsed);
+        btn.setAttribute('aria-expanded', String(!collapsed));
+        btn.setAttribute('aria-label', collapsed ? '展開表頭資訊' : '折疊表頭資訊');
+        btn.textContent = collapsed ? '展開 ▾' : '收合 ▴';
+      }
+      function update() {
+        ticking = false;
+        var y = window.scrollY || 0;
+        if (y > 140 && !manualOverride) render(true);
+        else if (y < 40) { manualOverride = false; render(topCollapsed); }
+      }
+      btn.addEventListener('click', function () {
+        var collapsed = !header.classList.contains('is-compact');
+        topCollapsed = collapsed;
+        manualOverride = collapsed === false && (window.scrollY || 0) > 140;
+        try { localStorage.setItem(KEY, collapsed ? '1' : '0'); } catch (e) {}
+        render(collapsed);
+      });
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      render(topCollapsed);
+      update();
+    })();
   </script>
 </body>
 </html>
