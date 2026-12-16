@@ -36,6 +36,14 @@
       -webkit-font-smoothing: antialiased;
     }
     .tabular-nums { font-variant-numeric: tabular-nums; }
+    /* 防長網址/長字串撐爆手機版面 */
+    html, body { overflow-x: hidden; max-width: 100%; }
+    *, *::before, *::after { box-sizing: border-box; }
+    main, section, article, .tab-panel, .leaflet-container { max-width: 100%; min-width: 0; }
+    p, span, div, li, td, th, label, h1, h2, h3, h4 { overflow-wrap: anywhere; word-break: break-word; }
+    img, table { max-width: 100%; }
+    table { table-layout: auto; }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @keyframes panelReveal {
@@ -2622,6 +2630,20 @@
       const text = label || ("商品連結 ↗" + (host ? " " + host : ""));
       return ` <a href="${escHtml(url)}" target="_blank" rel="noopener noreferrer" title="${escHtml(host)}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-[#EBF3F0] text-[#245C4B] text-[11px] font-semibold align-middle whitespace-nowrap" onclick="event.stopPropagation()">${escHtml(text)}</a>`;
     }
+
+    // 文字中若含完整網址，轉短按鈕，不顯示長網址（防撐爆版面）
+    function linkifyTextHtml(raw) {
+      const str = String(raw || "");
+      const re = /https?:\/\/[^\s<>"'，。、）)]+/gi;
+      let out = "", last = 0, m;
+      while ((m = re.exec(str)) !== null) {
+        out += escHtml(str.slice(last, m.index));
+        out += urlButtonHtml(m[0]);
+        last = m.index + m[0].length;
+      }
+      out += escHtml(str.slice(last));
+      return out.trim();
+    }
     function truncateText(str, max) {
       const t = String(str || "");
       return t.length > max ? t.slice(0, max - 1) + "…" : t;
@@ -2765,16 +2787,16 @@
               const navUrl = it.mapUrl || (hasGeo ? `https://www.google.com/maps/search/?api=1&query=${it.lat},${it.lng}` : "");
               return `
                 <div class="p-3.5 rounded-xl border ${isDone ? "border-[#245C4B]/40 bg-[#F7FAF9]" : "border-[#E2E8F0] bg-[#F8FAFC]"} flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5">
-                  <div class="space-y-1 flex-1">
+                  <div class="space-y-1 flex-1 min-w-0">
                     <div class="flex flex-wrap items-center gap-1.5">
                       <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${isPhoto ? "bg-[#DBEAFE] text-[#1D4ED8]" : "bg-[#FEF3C7] text-[#B45309]"}">${isPhoto ? "📷 攝影機位" : "🍽️ 美食地圖"}</span>
                       <span class="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-white border border-[#E2E8F0] text-[#475569]">${escHtml(it.day)}</span>
                       ${!hasGeo ? `<span class="text-[11px] font-medium px-1.5 py-0.5 rounded bg-gray-100 text-gray-500">未設座標</span>` : `<span class="text-[11px] font-medium px-1.5 py-0.5 rounded bg-[#EBF3F0] text-[#245C4B]">📍 ${it.lat.toFixed(4)}, ${it.lng.toFixed(4)}</span>`}
                       ${!isPhoto && it.noBeefConfirmed ? `<span class="text-[11px] font-semibold text-[#245C4B]">✓ 無牛確認</span>` : ""}
                     </div>
-                    <div class="font-bold text-sm text-[#0F172A] ${isDone ? "line-through text-slate-400" : ""}">${escHtml(it.title)}${badge}</div>
+                    <div class="font-bold text-sm text-[#0F172A] break-words ${isDone ? "line-through text-slate-400" : ""}">${linkifyTextHtml(it.title)}${badge}</div>
                     ${isPhoto && (it.bestTime || it.focalLength) ? `<div class="text-xs text-[#1D4ED8]">建議：${[it.bestTime, it.focalLength].filter(Boolean).map(escHtml).join(" · ")}</div>` : ""}
-                    ${it.note ? `<div class="text-xs text-[#475569]">${escHtml(it.note)}</div>` : ""}
+                    ${it.note ? `<div class="text-xs text-[#475569] break-words">${linkifyTextHtml(it.note)}</div>` : ""}
                     <div class="text-[11px] text-[#64748B]">新增：${escHtml(it.createdBy || "旅伴")}</div>
                   </div>
                   <div class="flex flex-wrap items-center gap-1.5 shrink-0">
@@ -2835,16 +2857,16 @@
                 const badge = isDone ? formatCheckBadge(it.id) : "";
                 return `
                   <div class="py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                    <label class="flex items-start gap-2.5 cursor-pointer flex-1">
+                    <label class="flex items-start gap-2.5 cursor-pointer flex-1 min-w-0">
                       <input type="checkbox" data-sid="${escHtml(it.id)}" ${isDone ? "checked" : ""} class="l2-shop-chk mt-0.5 w-4 h-4 accent-[#245C4B] rounded shrink-0" />
-                      <div class="text-xs sm:text-sm flex-1 ${isDone ? "line-through text-gray-400" : "text-gray-800"}">
-                        <span class="font-bold text-[#0F172A] break-words">${escHtml(truncateText(it.title, 60))}</span>${badge}${urlButtonHtml(it.url)}
+                      <div class="text-xs sm:text-sm flex-1 min-w-0 break-words ${isDone ? "line-through text-gray-400" : "text-gray-800"}">
+                        <span class="font-bold text-[#0F172A] break-words">${linkifyTextHtml(truncateText(it.title, 60))}</span>${badge}${urlButtonHtml(it.url)}
                         <span class="ml-1 text-[11px] font-semibold px-1.5 py-0.5 rounded bg-[#EBF3F0] text-[#245C4B]">${escHtml(it.category || "其他")}</span>
                         <span class="ml-1 text-[11px] font-semibold px-1.5 py-0.5 rounded bg-[#F1F5F9] text-[#475569]">${escHtml(it.day)}</span>
                         ${it.quantity ? `<span class="ml-1 text-[11px] text-[#475569]">×${escHtml(it.quantity)}</span>` : ""}
                         ${it.priceEstimate ? `<span class="ml-1 text-[11px] font-semibold text-[#B8332A]">${escHtml(it.priceEstimate)}</span>` : ""}
-                        ${it.locationHint ? `<span class="ml-1 text-[11px] text-[#475569]">📍 ${escHtml(it.locationHint)}</span>` : ""}
-                        ${it.note ? `<div class="text-xs text-gray-500 mt-0.5">${escHtml(it.note)}</div>` : ""}
+                        ${it.locationHint ? `<span class="ml-1 text-[11px] text-[#475569]">📍 ${linkifyTextHtml(it.locationHint)}</span>` : ""}
+                        ${it.note ? `<div class="text-xs text-gray-500 mt-0.5 break-words">${linkifyTextHtml(it.note)}</div>` : ""}
                       </div>
                     </label>
                     <div class="flex items-center gap-1.5 shrink-0 pl-6 sm:pl-0">
@@ -2903,7 +2925,7 @@
               <label class="flex items-start gap-3 cursor-pointer flex-1 min-w-0">
                 <input type="checkbox" data-cid="${it.id}" ${isChecked ? "checked" : ""} class="chk-input mt-0.5 w-4 h-4 accent-[#B8332A] rounded shrink-0" />
                 <span class="text-sm flex-1 min-w-0 break-words ${isChecked ? "line-through text-gray-400" : "text-gray-800"}">
-                  ${escHtml(it.text)}${badge}${urlButtonHtml(it.url || it.link, it.linkText && it.linkText !== "商品連結 ↗" ? it.linkText + " ↗" : "")}
+                  ${linkifyTextHtml(it.text)}${badge}${urlButtonHtml(it.url || it.link, it.linkText && it.linkText !== "商品連結 ↗" ? it.linkText + " ↗" : "")}
                 </span>
               </label>
               <button type="button" data-ledit="checklist:${it.id}" class="list-edit-btn shrink-0 px-2 py-1 rounded-lg border border-[#E2E8F0] bg-white text-xs text-[#475569]">編輯</button>
@@ -2944,10 +2966,10 @@
                     <label class="flex items-start gap-2.5 cursor-pointer flex-1 min-w-0">
                       <input type="checkbox" data-mid="${it.id}" ${isDone ? "checked" : ""} class="must-chk mt-0.5 w-4 h-4 accent-[#B8332A] rounded shrink-0" />
                       <div class="text-xs sm:text-sm flex-1 min-w-0 leading-snug ${isDone ? "line-through text-gray-400" : "text-gray-800"}">
-                        <span class="font-bold text-[#0F172A] tabular-nums break-words">${idx + 1}. ${escHtml(truncateText(it.name, 60))}</span>${badge}
+                        <span class="font-bold text-[#0F172A] tabular-nums break-words">${idx + 1}. ${linkifyTextHtml(truncateText(it.name, 60))}</span>${badge}
                         ${it.day ? `<span class="ml-1 text-[11px] font-semibold px-1.5 py-0.5 rounded bg-[#F1F5F9] text-[#475569]">${escHtml(it.day)}</span>` : ""}
                         ${urlButtonHtml(it.url)}
-                        <div class="text-xs text-gray-500 mt-0.5 break-words">${escHtml(it.note || "")}</div>
+                        <div class="text-xs text-gray-500 mt-0.5 break-words">${linkifyTextHtml(it.note || "")}</div>
                       </div>
                     </label>
                     <span class="flex gap-1 shrink-0">
