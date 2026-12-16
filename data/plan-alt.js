@@ -323,6 +323,7 @@ window.ALT_DAYS_DATA = [
     transit: "5 轉 2 號線至聖水 (32–35分) → 2 號線直達弘大 (32分) → AREX 回孔德 (4–5分)",
     temp: "首爾 -5°C ~ 2°C",
     budgetKrw: 85000,
+    budgetNote: "未含做臉（做臉另計約 ₩80,000 起）",
     highlight: "避開 1/1 元旦與 1/3 週日診所休診！週一白天在聖水洞演武場街高效掃店（DIOR／NYUNYU／BLUEELEPHANT／hetras／拍貼機），下午搭 2 號線一車直達弘大做皮膚管理，做完搭機場鐵路 1 站（4–5 分）回孔德休息。",
     meals: {
       breakfast: "孔德站超商輕食 ＋ 熱美式",

@@ -134,7 +134,7 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Top Header -->
-  <header class="bg-white/90 backdrop-blur-md border-b border-[#E2E8F0] sticky top-0 z-30">
+  <header class="bg-white border-b border-[#E2E8F0] sticky top-0 z-30">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
         <div class="flex items-center gap-3">
@@ -160,10 +160,11 @@
         <div class="flex flex-wrap items-center gap-2">
           <span id="l2-sync-badge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-semibold bg-[#FEF9C3] text-[#854D0E] border border-[#FDE047]">🟡 本機離線預覽模式</span>
           <span id="l2-user-label" class="text-[#475569] font-medium">身分：未登入</span>
-          <button id="l2-switch-name-btn" type="button" class="px-2 py-0.5 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-[#EEF1F4] text-[#0F172A] font-medium">切換稱呼</button>
-          <button id="l2-logout-btn" type="button" class="px-2 py-0.5 rounded-md border border-[#E2E8F0] bg-white hover:bg-[#FDF2F2] text-[#9B2820] font-medium">登出</button>
+          <button id="l2-login-btn" type="button" class="px-2 py-0.5 rounded-md border border-[#E2E8F0] bg-white hover:bg-[#EEF1F4] text-[#0F172A] font-medium">登入同步</button>
+          <button id="l2-switch-name-btn" hidden type="button" class="px-2 py-0.5 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-[#EEF1F4] text-[#0F172A] font-medium">切換稱呼</button>
+          <button id="l2-logout-btn" hidden type="button" class="px-2 py-0.5 rounded-md border border-[#E2E8F0] bg-white hover:bg-[#FDF2F2] text-[#9B2820] font-medium">登出</button>
         </div>
-        <button id="l2-open-add-btn" type="button" class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-[#245C4B] hover:bg-[#1B4739] text-white font-semibold transition-colors">
+        <button id="l2-open-add-btn" hidden type="button" class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-[#245C4B] hover:bg-[#1B4739] text-white font-semibold transition-colors">
           <span>＋ 新增美食／機位／購買</span>
         </button>
       </div>
@@ -318,11 +319,11 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
             <h2 class="text-lg font-bold text-gray-900">美食站 · 韓文點餐＆地圖搜店（37 種）</h2>
-            <p class="text-xs sm:text-sm text-gray-600 mt-0.5">先點選下方區域（或依定位），再點卡片「NAVER 搜店」即刻查看附近評分與大眾運輸路線；已依嚴格不吃牛標註風險。</p>
+            <p class="text-xs sm:text-sm text-gray-600 mt-0.5">搜尋與無牛篩選同時作用於下方 37 種料理與 23 間行程店家；點卡片「NAVER 搜店」查看附近評分與路線。</p>
           </div>
           <div class="relative sm:w-56">
             <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input id="food-search-input" type="text" placeholder="搜尋韓文或中文..." class="w-full pl-9 pr-3 py-1.5 text-sm rounded-xl border border-[#E2E8F0] bg-[#F5F6F8] focus:bg-white focus:outline-none focus:border-[#B8332A]" />
+            <input id="food-search-input" type="text" placeholder="搜尋料理或店家（如：醬蟹）..." class="w-full pl-9 pr-3 py-1.5 text-sm rounded-xl border border-[#E2E8F0] bg-[#F5F6F8] focus:bg-white focus:outline-none focus:border-[#B8332A]" />
           </div>
         </div>
 
@@ -382,7 +383,8 @@
           </div>
           <div class="flex items-center gap-3">
             <span id="checklist-progress-text" class="text-sm font-semibold text-[#B8332A]">0 / 0 完成</span>
-            <button id="reset-checklist-btn" class="text-xs px-3 py-1.5 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50">重置清單</button>
+            <button id="reset-checklist-btn" class="text-xs px-3 py-1.5 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50">重置勾選</button>
+            <button id="restore-list-defaults-btn" class="text-xs px-3 py-1.5 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50">恢復預設</button>
           </div>
         </div>
         <div class="w-full bg-gray-100 rounded-full h-2 mt-3 overflow-hidden">
@@ -466,7 +468,7 @@
               <i data-lucide="banknote" class="w-5 h-5 text-[#245C4B]"></i>
               <h3 class="text-base font-bold text-gray-900">韓元現金與換匯建議</h3>
             </div>
-            <span class="text-xs font-semibold text-[#245C4B] bg-[#F1F8F5] px-2.5 py-1 rounded-full tabular-nums">預估 ₩323,000／人</span>
+            <span id="prep-budget-total" class="text-xs font-semibold text-[#245C4B] bg-[#F1F8F5] px-2.5 py-1 rounded-full tabular-nums">預估 —／人</span>
           </div>
           <p class="text-xs text-gray-600">不含大額購物之 6 天交通餐飲預估（95% 店家可刷卡，僅以下項目需備現鈔）：</p>
           <ul class="text-xs text-gray-700 space-y-1.5 list-disc pl-4 leading-relaxed">
@@ -869,7 +871,10 @@
   <div id="l2-auth-overlay" role="dialog" aria-modal="true" aria-labelledby="l2-auth-title" class="no-print fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <form id="l2-auth-form" class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-[#E2E8F0] space-y-4">
       <div class="space-y-1">
-        <h2 id="l2-auth-title" class="text-lg font-bold text-[#0F172A]">雙人共用儀表板 · 暗號登入</h2>
+        <div class="flex items-start justify-between gap-2">
+          <h2 id="l2-auth-title" class="text-lg font-bold text-[#0F172A]">雙人共用儀表板 · 暗號登入</h2>
+          <button id="l2-auth-close-btn" type="button" aria-label="關閉登入視窗" class="p-1.5 rounded-lg hover:bg-[#EEF1F4] text-[#475569] text-base leading-none">✕</button>
+        </div>
         <p class="text-xs text-[#475569]">輸入雙人約定暗號與您的稱呼即可進入。系統僅以 SHA-256 雜湊隔離雲端房間，不儲存手機或證件個資。</p>
       </div>
       <div class="space-y-3 text-sm">
@@ -884,6 +889,7 @@
       </div>
       <div id="l2-auth-error" class="text-xs text-[#B8332A] font-medium min-h-[1rem]"></div>
       <button type="submit" class="w-full py-2.5 rounded-xl bg-[#B8332A] hover:bg-[#9B2820] text-white text-sm font-semibold transition-colors">進入共用儀表板</button>
+      <button id="l2-guest-btn" type="button" class="w-full py-2.5 rounded-xl border border-[#CBD5E1] bg-white hover:bg-[#F5F6F8] text-[#334155] text-sm font-semibold transition-colors">訪客／離線預覽（不登入）</button>
     </form>
   </div>
 
@@ -947,7 +953,7 @@
         <!-- Food Specific -->
         <div id="l2-food-fields">
           <label class="inline-flex items-center gap-2 text-xs font-semibold text-[#245C4B] cursor-pointer">
-            <input id="l2-no-beef" type="checkbox" checked class="w-4 h-4 accent-[#245C4B] rounded" />
+            <input id="l2-no-beef" type="checkbox" class="w-4 h-4 accent-[#245C4B] rounded" />
             <span>已確認無牛／無牛骨高湯（소고기 제외）</span>
           </label>
         </div>
@@ -994,6 +1000,10 @@
           </div>
         </div>
 
+        <div id="l2-url-field">
+          <label for="l2-item-url" class="block text-xs font-semibold text-[#334155] mb-1">商品／參考網址（選填，長網址會自動清追蹤參數）</label>
+          <input id="l2-item-url" type="url" inputmode="url" placeholder="https://…" class="w-full px-3 py-1.5 rounded-xl border border-[#CBD5E1] text-xs" />
+        </div>
         <div>
           <label for="l2-item-note" class="block text-xs font-semibold text-[#334155] mb-1">備註／構圖或規格說明</label>
           <textarea id="l2-item-note" rows="2" placeholder="輸入補充備註..." class="w-full px-3 py-1.5 rounded-xl border border-[#CBD5E1] text-xs"></textarea>
@@ -1344,7 +1354,7 @@
         transit: "6 號線望遠 → 京義中央線二村 → 2 號線聖水 → 京義中央線漢南回孔德 (15分)",
         temp: "首爾 -5°C ~ 2°C",
         budgetKrw: 62000,
-        highlight: "週一室內外均衡動線！上午在「望遠市場」吃手工刀削麵、糖餅、草莓葡萄、血腸與年糕，下午進二村「國立中央博物館」室內避寒（週一正常開館），傍晚逛「聖水洞商圈」吃無牛冷麵（原首爾林 KWANGYA 已移除），晚間移師「漢南洞夜場」拍人生四格、DIY 做 key 圈，晚餐吃 24H 土豆里脊湯＋豆漿麵後搭京義中央線 15 分直達回孔德！",
+        highlight: "週一室內外均衡動線！上午在「望遠市場」吃手工刀削麵、糖餅、草莓葡萄、血腸與年糕，下午進二村「國立中央博物館」室內避寒（週一正常開館），傍晚逛「聖水洞商圈」吃無牛冷麵，晚間移師「漢南洞夜場」拍人生四格、DIY 做 key 圈，晚餐吃 24H 土豆里脊湯＋豆漿麵後搭京義中央線 15 分直達回孔德！",
         meals: {
           breakfast: "望遠市場早午餐（手工刀削麵、糖餅、草莓＆葡萄、血腸、傳統年糕＆辣炒年糕）",
           lunch: "望遠市場接續小吃（年糕醬汁與湯品務必確認無牛精粉 다시다）",
@@ -1386,11 +1396,11 @@
           },
           {
             id: "d4-3",
-            name: "傍晚潮流逛街：聖水洞商圈 & 聖水洞冷麵（原首爾林 KWANGYA 已移除）",
+            name: "傍晚潮流逛街：聖水洞商圈 & 聖水洞冷麵",
             koCopy: "성수역",
             address: "地鐵 2 號線聖水站 3、4 號出口周邊（演武場街）",
             transitNote: "二村站搭京義中央線至往十里站轉 2 號線 2 站至「聖水站」（約 25 分）；逛完搭 2 號線至往十里站轉京義中央線直達「漢南站」（約 20 分）",
-            transitBackup: "二村站亦可搭 4 號線至東大門歷史文化公園站轉 2 號線至聖水站；原首爾林 KWANGYA 已移除，專心逛聖水主街省體力。",
+            transitBackup: "二村站亦可搭 4 號線至東大門歷史文化公園站轉 2 號線至聖水站；專心逛聖水主街省體力。",
             tags: ["必停", "拍照機位", "無牛美食"],
             hours: "建議 15:45–18:30",
             cost: "冷麵約 ₩11,000–14,000；選物逛街依個人",
@@ -1461,7 +1471,7 @@
             transitNote: "奉恩寺站搭 9 號線至宣靖陵站轉水仁盆唐線至狎鷗亭羅德奧，或從 COEX 搭 143 / 362 公車／計程車約 15 分直達新沙洞 588-12",
             transitBackup: "江南區內兩人同行搭短程計程車／Uber 約 10–15 分鐘直達店門口，冬天最省腳力。",
             tags: ["伯賢打卡", "無牛美食", "Notion 願望"],
-            hours: "12:00 中餐（原圖元祖奶奶辣燉安康魚已刪除，改排此處）",
+            hours: "12:00 中餐",
             cost: "厚切濟州豬五花人均約 ₩20,000–28,000",
             desc: "必吃榜焦點！伯賢愛店「狎鷗亭濟州家（新沙洞 588-12）」主打濟州厚切純豬五花肉，完全無牛（點附餐湯品仍出示無牛卡確認無牛肉粉 다시다）。排 12:00 中餐吃最從容不趕場。",
             photoTip: "",
@@ -1519,7 +1529,7 @@
             tags: ["伯賢打卡", "拍照機位", "Notion 願望"],
             hours: "18:00–19:00（硬性停損：最晚 19:00 離開盤浦回孔德）",
             cost: "免費參觀",
-            desc: "⚠️ 僅在潛水橋「南端」伯賢打卡位拍照留念，**不走完整座 795m 潛水橋**以節省體力！（1 月冬季彩虹噴泉停噴；河邊風大請戴手套毛帽）。設定硬性停損點：最晚 19:00 離開盤浦搭車回孔德，約 19:30 抵飯店進行 B1 超市主力採買。",
+            desc: "⚠️ 僅在潛水橋「南端」伯賢打卡位拍照留念，不走完整座 795m 潛水橋以節省體力！（1 月冬季彩虹噴泉停噴；河邊風大請戴手套毛帽）。設定硬性停損點：最晚 19:00 離開盤浦搭車回孔德，約 19:30 抵飯店進行 B1 超市主力採買。",
             photoTip: "在盤浦南端拍潛水橋延伸光影、三島（Sebitseom）浮島夜景與遠方南山塔。",
             foodTip: "回孔德飯店周邊輕鬆晚餐：孔德純豬肉湯飯（確認無牛骨）、烤豬五花或超商熟食。"
           },
@@ -1679,9 +1689,10 @@
     };
 
     const DAY3_FACIAL_DATA = {
+      budgetNote: "未含做臉（做臉另計約 ₩80,000–150,000／人）",
       title: "富川伯賢母校三校＆富川中央公園 → 合井 Mecenatpolis 午餐 → 弘大做臉／皮膚管理",
       transit: "5/1/7 號線 → 2 號線合井 → 弘大做臉 → AREX 回孔德 (3分)",
-      highlight: "Day 3 做臉版（已同步移除望遠市場）：上午走富川三校＋富川中央公園＋11:25 合井豚壽百純豬肉湯飯（可併點血腸），下午 15:00 弘大做臉／皮膚管理（順喝 Mega / Compose Coffee），18:30 晚餐吃弘大花蟹世界醬蟹（確認醬汁無牛精粉）＋橋村／BHC 炸雞 3 分鐘回孔德！",
+      highlight: "Day 3 做臉版：上午走富川三校＋富川中央公園＋11:25 合井豚壽百純豬肉湯飯（可併點血腸），下午 15:00 弘大做臉／皮膚管理（順喝 Mega / Compose Coffee），18:30 晚餐吃弘大花蟹世界醬蟹（確認醬汁無牛精粉）＋橋村／BHC 炸雞 3 分鐘回孔德！",
       meals: {
         breakfast: "孔德站超商鮪魚飯捲（참치마요）／優格 ＋ Mega / Compose Coffee",
         lunch: "11:25 合井 Mecenatpolis：豚壽百純豬肉湯飯（돈수백，純豬肉白切肉片＋豚骨湯頭，可併點必吃榜血腸）",
@@ -1797,14 +1808,13 @@
       { day: "Day 01", name: "荒謬的生肉 明洞店", note: "純豬五花與梅花肉吃到飽；順喝 MEGA coffee 純飲品" },
       { day: "Day 02", name: "土俗村蔘雞湯／安國純豬辣雞食／鐘路三街布帳馬車", note: "純雞肉蔘雞湯、無牛下酒菜；順喝 Compose Coffee" },
       { day: "Day 03", name: "合井 豚壽百純豬肉湯飯（併點血腸）＆ 弘大 花蟹世界醬蟹＋橋村／BHC 炸雞", note: "11:25 純豬白切肉片豚骨湯飯（併點血腸）、15:00 Mega/Compose Coffee、18:30 醬蟹（無牛醬汁）＋無牛口味炸雞" },
-      { day: "Day 04", name: "望遠市場早午餐 & 聖水洞無牛冷麵", note: "手工刀削麵、糖餅、草莓葡萄、血腸、年糕（確認無牛精粉）＆聖水冷麵（純水梨蘿蔔湯底／拌冷麵）" },
-      { day: "Day 04", name: "漢南洞 24H 土豆里脊湯 & Hannam KongKong 豆漿麵", note: "豬脊骨馬鈴薯湯（確認無牛精粉）＋ 豆漿麵（視冬季供應）" },
-      { day: "Day 05", name: "12:00 伯賢五花肉（狎鷗亭濟州家）& Kamong Cafe", note: "新沙洞 588-12 濟州厚切純豬五花（原元祖奶奶已刪）＋ 午後華夫餅咖啡" },
+      { day: "Day 04", name: "望遠市場早午餐 & 聖水洞無牛冷麵 & 漢南洞晚餐", note: "手工刀削麵、糖餅、草莓葡萄、血腸、年糕（確認無牛精粉）＆聖水冷麵（純水梨蘿蔔湯底／拌冷麵）；晚餐漢南洞 24H 土豆里脊湯（確認無牛精粉）＋ Hannam KongKong 豆漿麵（視冬季供應）" },
+      { day: "Day 05", name: "12:00 伯賢五花肉（狎鷗亭濟州家）& Kamong Cafe", note: "新沙洞 588-12 濟州厚切純豬五花＋ 午後華夫餅咖啡" },
       { day: "Day 06", name: "孔德 豬肉湯飯 / 仁川 T2 鮑魚粥", note: "登機前暖胃收尾（湯飯確認無牛骨，可併點血腸）" }
     ];
 
     const MUST_EAT_LIST = [
-      { id: "eat-1", name: "醬蟹", note: "弘大花蟹世界（確認醬汁無牛；※原圖元祖奶奶辣燉安康魚已標註刪除，D5 改吃伯賢五花肉）", day: "D3" },
+      { id: "eat-1", name: "醬蟹", note: "弘大花蟹世界（確認醬汁無牛）", day: "D3" },
       { id: "eat-2", name: "五花肉", note: "明洞荒謬的生肉（D1）、狎鷗亭濟州家（D5 12:00 中餐）", day: "D1/D5" },
       { id: "eat-3", name: "炸雞", note: "橋村、BHC（弘大外帶宵夜）", day: "D3" },
       { id: "eat-4", name: "刀削麵", note: "望遠市場手工刀削麵", day: "D4" },
@@ -2086,6 +2096,18 @@
     const routeCache = {};
     let routeReqSeq = 0;
 
+    const POPUP_OPTS = { autoPan: true, autoPanPaddingTopLeft: [16, 180], autoPanPaddingBottomRight: [16, 16] };
+    if (window.L && L.Popup) { L.Popup.prototype.options.autoPan = true; L.Popup.prototype.options.autoPanPaddingTopLeft = [16, 180]; L.Popup.prototype.options.autoPanPaddingBottomRight = [16, 16]; }
+    function watchMapInvalidate(el, getMap) {
+      if (!el || el.dataset.invWatched || !window.IntersectionObserver) return;
+      el.dataset.invWatched = "1";
+      new IntersectionObserver(entries => {
+        if (entries.some(e => e.isIntersecting)) {
+          const m = getMap();
+          if (m) setTimeout(() => m.invalidateSize(), 60);
+        }
+      }, { threshold: 0.1 }).observe(el);
+    }
     function initMapIfNeeded() {
       if (mapInstance || !window.L) return;
       const el = document.getElementById("seoul-map");
@@ -2096,6 +2118,7 @@
         maxZoom: 19
       }).addTo(mapInstance);
       mapLayerGroup = L.layerGroup().addTo(mapInstance);
+      watchMapInvalidate(el, () => mapInstance);
     }
 
     function renderMap(currentDayObj) {
@@ -2230,7 +2253,7 @@
             drawRealRoute(routeCache[cacheKey]);
           } else {
             const coordParam = routeCoords.map(c => `${c[1]},${c[0]}`).join(";");
-            fetch(`https://router.project-osrm.org/route/v1/driving/${coordParam}?overview=full&geometries=geojson`)
+            (window.fetch ? fetch(`https://router.project-osrm.org/route/v1/driving/${coordParam}?overview=full&geometries=geojson`)
               .then(r => r.ok ? r.json() : null)
               .then(j => {
                 if (!j || j.code !== "Ok" || !j.routes || !j.routes[0]) return;
@@ -2239,7 +2262,7 @@
                 routeCache[cacheKey] = { latlngs, km };
                 drawRealRoute(routeCache[cacheKey]);
               })
-              .catch(() => {});
+              .catch(() => {}) : Promise.resolve());
           }
         }
       }
@@ -2275,9 +2298,12 @@
         btn.classList.toggle("text-[#475569]", !active);
         btn.classList.toggle("hover:bg-[#EEF1F4]", !active);
       });
-      if (tabId === "day-plan" && mapInstance) {
-        setTimeout(() => mapInstance.invalidateSize(), 80);
-      }
+      window.scrollTo(0, 0);
+      setTimeout(() => {
+        if (mapInstance) mapInstance.invalidateSize();
+        try { if (foodMapInstance) foodMapInstance.invalidateSize(); } catch (e) {}
+        if (typeof window.renderPhotoMap === "function" && tabId === "photo-spots") window.renderPhotoMap();
+      }, 80);
       if (tabId === "food-station") {
         setTimeout(() => renderFoodMap(), 80);
       }
@@ -2349,7 +2375,7 @@
           <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[#475569] shrink-0 tabular-nums">
             <span>${current.transit}</span>
             <span>${current.temp}</span>
-            <span class="font-semibold text-[#B8332A]">預估 ₩${current.budgetKrw.toLocaleString()} / 人</span>
+            <span class="font-semibold text-[#B8332A]">預估 ₩${current.budgetKrw.toLocaleString()} / 人${current.budgetNote ? `（${current.budgetNote}）` : ""}</span>
           </div>
         </div>
         <p class="text-sm text-[#334155] mt-2.5 leading-relaxed max-w-[65ch]">${current.highlight}</p>
@@ -2573,6 +2599,126 @@
         .replace(/"/g, "&quot;");
     }
 
+    // 商品網址：只接受 http/https，清除追蹤參數，顯示只給短按鈕
+    function cleanProductUrl(raw) {
+      const str = String(raw || "").trim();
+      if (!str) return "";
+      let u;
+      try { u = new URL(str); } catch (e) { return ""; }
+      if (u.protocol !== "http:" && u.protocol !== "https:") return "";
+      const drop = /^(utm_|fbclid$|gclid$|dclid$|msclkid$|mc_cid$|mc_eid$|igshid$|si$|ref$|ref_src$|spm$|_ga$)/i;
+      [...u.searchParams.keys()].forEach(k => { if (drop.test(k)) u.searchParams.delete(k); });
+      return u.toString();
+    }
+    function urlButtonHtml(raw, label) {
+      const url = cleanProductUrl(raw);
+      if (!url) return "";
+      let host = "";
+      try { host = new URL(url).hostname.replace(/^www\./, ""); } catch (e) {}
+      const text = label || ("商品連結 ↗" + (host ? " " + host : ""));
+      return ` <a href="${escHtml(url)}" target="_blank" rel="noopener noreferrer" title="${escHtml(host)}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-[#EBF3F0] text-[#245C4B] text-[11px] font-semibold align-middle whitespace-nowrap" onclick="event.stopPropagation()">${escHtml(text)}</a>`;
+    }
+    function truncateText(str, max) {
+      const t = String(str || "");
+      return t.length > max ? t.slice(0, max - 1) + "…" : t;
+    }
+
+    // 清單編輯層（本機）：內建項目刪除/覆寫 + 自訂新增，localStorage 保存不復活
+    const LIST_EDIT_KEY = "seoul_checklist_edits_v1";
+    let listEdits = { deleted: [], overrides: {}, added: { checklist: [], eat: [], buy: [] } };
+    try {
+      const savedEdits = JSON.parse(localStorage.getItem(LIST_EDIT_KEY) || "null");
+      if (savedEdits) listEdits = { ...listEdits, ...savedEdits, added: { ...listEdits.added, ...(savedEdits.added || {}) } };
+    } catch (e) {}
+    function saveListEdits() { try { localStorage.setItem(LIST_EDIT_KEY, JSON.stringify(listEdits)); } catch (e) {} }
+    function isListDeleted(id) { return listEdits.deleted.includes(id); }
+    function applyListOverride(it) {
+      const ov = listEdits.overrides[it.id];
+      return ov ? { ...it, ...ov } : it;
+    }
+    function effectiveChecklistGroups() {
+      return CHECKLIST_GROUPS.map((g, gi) => ({
+        title: g.title,
+        groupIndex: gi,
+        items: g.items.filter(it => !isListDeleted(it.id)).map(applyListOverride)
+          .concat(listEdits.added.checklist.filter(it => it.groupIndex === gi))
+      }));
+    }
+    function effectiveMustList(kind) {
+      const base = kind === "eat" ? MUST_EAT_LIST : getEffectiveMustBuyList();
+      return base.filter(it => !isListDeleted(it.id)).map(applyListOverride)
+        .concat(listEdits.added[kind]);
+    }
+    function findListItem(kind, id) {
+      if (kind === "checklist") {
+        for (const g of effectiveChecklistGroups()) { const f = g.items.find(x => x.id === id); if (f) return f; }
+        return null;
+      }
+      return effectiveMustList(kind).find(x => x.id === id) || null;
+    }
+    function deleteListItem(kind, id) {
+      const it = findListItem(kind, id);
+      const label = it ? (it.name || it.text || id) : id;
+      if (!window.confirm(`確定刪除「${truncateText(label, 40)}」？`)) return;
+      if (id.startsWith("custom-")) {
+        listEdits.added[kind] = listEdits.added[kind].filter(x => x.id !== id);
+      } else if (!isListDeleted(id)) {
+        listEdits.deleted.push(id);
+      }
+      saveListEdits(); renderChecklist(); showToast("已刪除");
+    }
+    function editListItem(kind, id) {
+      const it = findListItem(kind, id);
+      if (!it) return;
+      const isCheck = kind === "checklist";
+      const name = window.prompt(isCheck ? "清單內容：" : "名稱：", isCheck ? (it.text || "") : (it.name || ""));
+      if (name === null || !name.trim()) return;
+      const note = isCheck ? (it.note || "") : window.prompt("備註：", it.note || "");
+      if (note === null) return;
+      const day = isCheck ? (it.day || "") : window.prompt("天數標籤（如 D3）：", it.day || "");
+      if (day === null) return;
+      const urlRaw = window.prompt("商品／參考網址（選填，長網址會自動清追蹤參數）：", it.url || it.link || "");
+      if (urlRaw === null) return;
+      const url = cleanProductUrl(urlRaw);
+      if (urlRaw.trim() && !url) { showToast("網址格式不正確，只接受 http/https，未儲存網址"); }
+      const patch = isCheck
+        ? { text: name.trim(), url, link: url, linkText: url ? "商品連結 ↗" : "" }
+        : { name: name.trim(), note: note.trim(), day: day.trim(), url };
+      if (id.startsWith("custom-")) {
+        const arr = listEdits.added[kind];
+        const idx = arr.findIndex(x => x.id === id);
+        if (idx >= 0) arr[idx] = { ...arr[idx], ...patch };
+      } else {
+        listEdits.overrides[id] = { ...(listEdits.overrides[id] || {}), ...patch };
+      }
+      saveListEdits(); renderChecklist(); showToast("已儲存");
+    }
+    function addListItem(kind, groupIndex) {
+      const isCheck = kind === "checklist";
+      const name = window.prompt(isCheck ? "新增清單內容：" : "新增名稱：", "");
+      if (name === null || !name.trim()) return;
+      const note = isCheck ? "" : window.prompt("備註：", "");
+      if (note === null) return;
+      const day = isCheck ? "" : window.prompt("天數標籤（如 D3）：", "");
+      if (day === null) return;
+      const urlRaw = window.prompt("商品／參考網址（選填）：", "");
+      if (urlRaw === null) return;
+      const url = cleanProductUrl(urlRaw);
+      if (urlRaw.trim() && !url) showToast("網址格式不正確，只接受 http/https，未儲存網址");
+      const id = "custom-" + kind + "-" + Date.now().toString(36);
+      const item = isCheck
+        ? { id, text: name.trim(), groupIndex: groupIndex || 0, url, link: url, linkText: url ? "商品連結 ↗" : "" }
+        : { id, name: name.trim(), note: (note || "").trim(), day: (day || "").trim(), url };
+      listEdits.added[kind].push(item);
+      saveListEdits(); renderChecklist(); showToast("已新增");
+    }
+    function restoreListDefaults() {
+      if (!window.confirm("恢復全部清單預設？自訂新增與刪除、編輯都會清除（勾選狀態保留）。")) return;
+      listEdits = { deleted: [], overrides: {}, added: { checklist: [], eat: [], buy: [] } };
+      saveListEdits(); renderChecklist(); showToast("已恢復預設清單");
+    }
+    window.__listEdit = { addListItem, editListItem, deleteListItem, restoreListDefaults, cleanProductUrl };
+
     function isSharedChecked(id, localFallback) {
       if (window.SEOUL_COLLAB && window.SEOUL_COLLAB.isAuthenticated()) {
         const meta = window.SEOUL_COLLAB.getCheckMeta(id);
@@ -2661,7 +2807,7 @@
         b.addEventListener("click", () => window.openL2AddModal(null, b.dataset.cedit));
       });
       panel.querySelectorAll(".l2-del-btn").forEach(b => {
-        b.addEventListener("click", () => window.SEOUL_COLLAB.deleteCustomItem(b.dataset.cdel));
+        b.addEventListener("click", () => window.confirm("確定刪除此項目？") && window.SEOUL_COLLAB.deleteCustomItem(b.dataset.cdel));
       });
     }
 
@@ -2688,7 +2834,7 @@
                     <label class="flex items-start gap-2.5 cursor-pointer flex-1">
                       <input type="checkbox" data-sid="${escHtml(it.id)}" ${isDone ? "checked" : ""} class="l2-shop-chk mt-0.5 w-4 h-4 accent-[#245C4B] rounded shrink-0" />
                       <div class="text-xs sm:text-sm flex-1 ${isDone ? "line-through text-gray-400" : "text-gray-800"}">
-                        <span class="font-bold text-[#0F172A]">${escHtml(it.title)}</span>${badge}
+                        <span class="font-bold text-[#0F172A] break-words">${escHtml(truncateText(it.title, 60))}</span>${badge}${urlButtonHtml(it.url)}
                         <span class="ml-1 text-[11px] font-semibold px-1.5 py-0.5 rounded bg-[#EBF3F0] text-[#245C4B]">${escHtml(it.category || "其他")}</span>
                         <span class="ml-1 text-[11px] font-semibold px-1.5 py-0.5 rounded bg-[#F1F5F9] text-[#475569]">${escHtml(it.day)}</span>
                         ${it.quantity ? `<span class="ml-1 text-[11px] text-[#475569]">×${escHtml(it.quantity)}</span>` : ""}
@@ -2717,7 +2863,7 @@
         b.addEventListener("click", () => window.openL2AddModal(null, b.dataset.sedit));
       });
       panel.querySelectorAll(".l2-sdel-btn").forEach(b => {
-        b.addEventListener("click", () => window.SEOUL_COLLAB.deleteCustomItem(b.dataset.sdel));
+        b.addEventListener("click", () => window.confirm("確定刪除此購買項目？") && window.SEOUL_COLLAB.deleteCustomItem(b.dataset.sdel));
       });
     }
 
@@ -2738,31 +2884,97 @@
       const container = document.getElementById("checklist-groups");
       let total = 0;
       let checked = 0;
+      const countItem = (id) => {
+        total++;
+        if (isSharedChecked(id, state.checkedItems[id])) checked++;
+      };
 
-      container.innerHTML = CHECKLIST_GROUPS.map(g => {
+      container.innerHTML = effectiveChecklistGroups().map(g => {
         const itemsHtml = g.items.map(it => {
-          total++;
+          countItem(it.id);
           const isChecked = isSharedChecked(it.id, state.checkedItems[it.id]);
-          if (isChecked) checked++;
           const badge = isChecked ? formatCheckBadge(it.id) : "";
           return `
-            <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-[#F5F6F8] cursor-pointer transition-colors">
-              <input type="checkbox" data-cid="${it.id}" ${isChecked ? "checked" : ""} class="chk-input mt-0.5 w-4 h-4 accent-[#B8332A] rounded" />
-              <span class="text-sm flex-1 ${isChecked ? "line-through text-gray-400" : "text-gray-800"}">
-                ${it.text}${badge}
-                ${it.link ? ` <a href="${it.link}" target="_blank" rel="noopener noreferrer" class="text-[#B8332A] underline font-medium ml-1" onclick="event.stopPropagation()">${it.linkText} ↗</a>` : ""}
-              </span>
-            </label>
+            <div class="flex items-start gap-2 p-3 rounded-xl hover:bg-[#F5F6F8] transition-colors">
+              <label class="flex items-start gap-3 cursor-pointer flex-1 min-w-0">
+                <input type="checkbox" data-cid="${it.id}" ${isChecked ? "checked" : ""} class="chk-input mt-0.5 w-4 h-4 accent-[#B8332A] rounded shrink-0" />
+                <span class="text-sm flex-1 min-w-0 break-words ${isChecked ? "line-through text-gray-400" : "text-gray-800"}">
+                  ${escHtml(it.text)}${badge}${urlButtonHtml(it.url || it.link, it.linkText && it.linkText !== "商品連結 ↗" ? it.linkText + " ↗" : "")}
+                </span>
+              </label>
+              <button type="button" data-ledit="checklist:${it.id}" class="list-edit-btn shrink-0 px-2 py-1 rounded-lg border border-[#E2E8F0] bg-white text-xs text-[#475569]">編輯</button>
+              <button type="button" data-ldel="checklist:${it.id}" class="list-del-btn shrink-0 px-2 py-1 rounded-lg border border-[#FECACA] bg-white text-xs text-[#B8332A]">刪除</button>
+            </div>
           `;
         }).join("");
 
         return `
           <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4 sm:p-5 shadow-sm">
-            <h3 class="text-base font-bold text-gray-900 mb-2">${g.title}</h3>
-            <div class="divide-y divide-gray-100">${itemsHtml}</div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="text-base font-bold text-gray-900">${g.title}</h3>
+              <button type="button" data-ladd="checklist:${g.groupIndex}" class="list-add-btn shrink-0 px-2.5 py-1 rounded-lg bg-[#245C4B] text-white text-xs font-semibold">＋ 新增</button>
+            </div>
+            <div class="divide-y divide-gray-100">${itemsHtml || '<div class="text-xs text-gray-500 py-2">此階段尚無項目</div>'}</div>
           </div>
         `;
       }).join("");
+
+      const mustPanel = document.getElementById("must-lists-panel");
+      if (mustPanel) {
+        const renderMustCard = (kind, title, badgeColor, list) => `
+          <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4 sm:p-5 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="text-base font-bold text-gray-900">${title}</h3>
+              <span class="flex items-center gap-1.5">
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-full ${badgeColor}">${list.length} 項</span>
+                <button type="button" data-ladd="${kind}:" class="list-add-btn px-2.5 py-1 rounded-lg bg-[#245C4B] text-white text-xs font-semibold">＋ 新增</button>
+              </span>
+            </div>
+            <div class="divide-y divide-gray-100">
+              ${list.map((it, idx) => {
+                countItem(it.id);
+                const isDone = isSharedChecked(it.id, state.checkedItems[it.id]);
+                const badge = isDone ? formatCheckBadge(it.id) : "";
+                return `
+                  <div class="flex items-start justify-between gap-2 py-2 px-1.5 rounded-lg hover:bg-[#F5F6F8] transition-colors">
+                    <label class="flex items-start gap-2.5 cursor-pointer flex-1 min-w-0">
+                      <input type="checkbox" data-mid="${it.id}" ${isDone ? "checked" : ""} class="must-chk mt-0.5 w-4 h-4 accent-[#B8332A] rounded shrink-0" />
+                      <div class="text-xs sm:text-sm flex-1 min-w-0 leading-snug ${isDone ? "line-through text-gray-400" : "text-gray-800"}">
+                        <span class="font-bold text-[#0F172A] tabular-nums break-words">${idx + 1}. ${escHtml(truncateText(it.name, 60))}</span>${badge}
+                        ${it.day ? `<span class="ml-1 text-[11px] font-semibold px-1.5 py-0.5 rounded bg-[#F1F5F9] text-[#475569]">${escHtml(it.day)}</span>` : ""}
+                        ${urlButtonHtml(it.url)}
+                        <div class="text-xs text-gray-500 mt-0.5 break-words">${escHtml(it.note || "")}</div>
+                      </div>
+                    </label>
+                    <span class="flex gap-1 shrink-0">
+                      <button type="button" data-ledit="${kind}:${it.id}" class="list-edit-btn px-2 py-1 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#EEF1F4] text-xs text-[#475569]">編輯</button>
+                      <button type="button" data-ldel="${kind}:${it.id}" class="list-del-btn px-2 py-1 rounded-lg border border-[#FECACA] bg-white text-xs text-[#B8332A]">刪除</button>
+                    </span>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+        mustPanel.innerHTML =
+          renderMustCard("eat", "首爾必吃榜（嚴格無牛對照）", "bg-[#FDF2F2] text-[#B8332A]", effectiveMustList("eat")) +
+          renderMustCard("buy", "首爾必買榜（行前採買目標）", "bg-[#EBF3F0] text-[#245C4B]", effectiveMustList("buy"));
+
+        mustPanel.querySelectorAll(".must-chk").forEach(inp => {
+          inp.addEventListener("change", () => {
+            state.checkedItems[inp.dataset.mid] = inp.checked;
+            if (window.SEOUL_COLLAB && window.SEOUL_COLLAB.isAuthenticated()) {
+              window.SEOUL_COLLAB.setCheck(inp.dataset.mid, inp.checked);
+            }
+            saveState();
+            renderChecklist();
+          });
+        });
+      }
+
+      // 購買清單（共用動態）也計入進度
+      const shopItems = (window.SEOUL_COLLAB ? window.SEOUL_COLLAB.getCustomItems() : []).filter(it => it.type === "shop");
+      shopItems.forEach(it => countItem(it.id));
 
       const pct = total ? Math.round((checked / total) * 100) : 0;
       document.getElementById("checklist-progress-text").textContent = `${checked} / ${total} 完成 (${pct}%)`;
@@ -2778,61 +2990,22 @@
           renderChecklist();
         });
       });
-
-      const mustPanel = document.getElementById("must-lists-panel");
-      if (mustPanel) {
-        const renderMustCard = (title, badgeColor, list, editable) => `
-          <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4 sm:p-5 shadow-sm">
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <h3 class="text-base font-bold text-gray-900">${title}</h3>
-              <span class="text-xs font-semibold px-2 py-0.5 rounded-full ${badgeColor}">${list.length} 項</span>
-            </div>
-            <div class="divide-y divide-gray-100">
-              ${list.map((it, idx) => {
-                const isDone = isSharedChecked(it.id, state.checkedItems[it.id]);
-                const badge = isDone ? formatCheckBadge(it.id) : "";
-                return `
-                  <div class="flex items-start justify-between gap-2 py-2 px-1.5 rounded-lg hover:bg-[#F5F6F8] transition-colors">
-                    <label class="flex items-start gap-2.5 cursor-pointer flex-1">
-                      <input type="checkbox" data-mid="${it.id}" ${isDone ? "checked" : ""} class="must-chk mt-0.5 w-4 h-4 accent-[#B8332A] rounded shrink-0" />
-                      <div class="text-xs sm:text-sm flex-1 leading-snug ${isDone ? "line-through text-gray-400" : "text-gray-800"}">
-                        <span class="font-bold text-[#0F172A] tabular-nums">${idx + 1}. ${escHtml(it.name)}</span>${badge}
-                        <span class="ml-1 text-[11px] font-semibold px-1.5 py-0.5 rounded bg-[#F1F5F9] text-[#475569]">${escHtml(it.day)}</span>
-                        <div class="text-xs text-gray-500 mt-0.5">${escHtml(it.note)}</div>
-                      </div>
-                    </label>
-                    ${editable ? `<button type="button" data-medit="${escHtml(it.id)}" class="must-edit-btn shrink-0 px-2 py-1 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#EEF1F4] text-xs text-[#475569]">編輯</button>` : ""}
-                  </div>
-                `;
-              }).join("")}
-            </div>
-          </div>
-        `;
-        mustPanel.innerHTML =
-          renderMustCard("首爾必吃榜（嚴格無牛對照）", "bg-[#FDF2F2] text-[#B8332A]", MUST_EAT_LIST, false) +
-          renderMustCard("首爾必買榜（行前採買目標）", "bg-[#EBF3F0] text-[#245C4B]", getEffectiveMustBuyList(), true);
-
-        mustPanel.querySelectorAll(".must-chk").forEach(inp => {
-          inp.addEventListener("change", () => {
-            state.checkedItems[inp.dataset.mid] = inp.checked;
-            if (window.SEOUL_COLLAB && window.SEOUL_COLLAB.isAuthenticated()) {
-              window.SEOUL_COLLAB.setCheck(inp.dataset.mid, inp.checked);
-            }
-            saveState();
-            renderChecklist();
-          });
-        });
-        mustPanel.querySelectorAll(".must-edit-btn").forEach(btn => {
-          btn.addEventListener("click", () => {
-            if (typeof window.openL2MustBuyEditModal === "function") {
-              window.openL2MustBuyEditModal(btn.dataset.medit);
-            }
-          });
-        });
-      }
+      document.querySelectorAll(".list-add-btn").forEach(b => b.addEventListener("click", () => {
+        const [kind, gi] = b.dataset.ladd.split(":");
+        addListItem(kind, gi === "" ? 0 : Number(gi));
+      }));
+      document.querySelectorAll(".list-edit-btn").forEach(b => b.addEventListener("click", () => {
+        const [kind, id] = b.dataset.ledit.split(/:(.+)/);
+        editListItem(kind, id);
+      }));
+      document.querySelectorAll(".list-del-btn").forEach(b => b.addEventListener("click", () => {
+        const [kind, id] = b.dataset.ldel.split(/:(.+)/);
+        deleteListItem(kind, id);
+      }));
       renderCustomShopping();
     }
 
+    document.getElementById("restore-list-defaults-btn").addEventListener("click", restoreListDefaults);
     document.getElementById("reset-checklist-btn").addEventListener("click", () => {
       state.checkedItems = {};
       if (window.SEOUL_COLLAB && window.SEOUL_COLLAB.isAuthenticated()) {
@@ -2848,8 +3021,18 @@
       showToast("已重置行前檢查清單");
     });
 
+    function totalBudgetKrw() {
+      return DAYS_DATA.reduce((sum, base) => sum + getDayObj(base).budgetKrw, 0);
+    }
+    function renderBudgetTotals() {
+      const label = "₩" + totalBudgetKrw().toLocaleString();
+      const el = document.getElementById("prep-budget-total");
+      if (el) el.textContent = "預估 " + label + "／人";
+      document.querySelectorAll(".budget-total-label").forEach(x => { x.textContent = label; });
+    }
     // Render Budget Table
     function renderBudget() {
+      renderBudgetTotals();
       const fxInput = document.getElementById("fx-rate");
       fxInput.value = state.fxRate || 42;
       const rate = Math.max(1, Number(state.fxRate) || 42);
@@ -2977,6 +3160,7 @@
           maxZoom: 19
         }).addTo(foodMapInstance);
         foodMapLayer = L.layerGroup().addTo(foodMapInstance);
+        watchMapInvalidate(el, () => foodMapInstance);
       }
 
       foodMapLayer.clearLayers();
@@ -3117,6 +3301,7 @@
           b.classList.toggle("ring-[#B8332A]", active);
         });
         renderFoodStation();
+        renderFoodVenues();
       });
     });
 
@@ -3156,7 +3341,10 @@
         const okDay = venueDayFilter === "all" || v.days.includes(venueDayFilter);
         const okPlan = venuePlanFilter === "all" || v.plan === venuePlanFilter || v.plan === "both";
         const okType = venueTypeFilter === "all" || v.type === venueTypeFilter;
-        return okDay && okPlan && okType;
+        const okBeef = foodFilter === "all" || v.beefStatus === foodFilter;
+        const q = foodQuery.trim().toLowerCase();
+        const okQuery = !q || [v.name, v.koName, v.dishes, v.area, v.note].join(" ").toLowerCase().includes(q);
+        return okDay && okPlan && okType && okBeef && okQuery;
       });
       if (countEl) countEl.textContent = `顯示 ${filtered.length} / ${FOOD_VENUES.length} 間`;
       if (!filtered.length) {
@@ -3205,6 +3393,7 @@
     document.getElementById("food-search-input").addEventListener("input", (e) => {
       foodQuery = e.target.value;
       renderFoodStation();
+      renderFoodVenues();
     });
 
     function renderPrintDuplexSheet() {
@@ -3273,7 +3462,7 @@
         },
         {
           day: "D4 1/4(一)<br>-5~2°C",
-          core: "09:45 望遠市場(早午餐) → 12:45 二村國立中央博物館(室內避寒) → 15:45 聖水洞商圈(移除KWANGYA) → 19:00 漢南洞夜場(人生四格/DIY key圈/晚餐)",
+          core: "09:45 望遠市場(早午餐) → 12:45 二村國立中央博物館(室內避寒) → 15:45 聖水洞商圈 → 19:00 漢南洞夜場(人生四格/DIY key圈/晚餐)",
           meal: "早午：望遠刀削麵/糖餅/草莓葡萄/血腸/年糕(無牛粉)／點：聖水冷麵(無牛湯)／晚：24H漢南土豆里脊湯＋豆漿麵",
           transit: "孔德6號線望遠→京義中央線二村→2號線聖水→京義中央線漢南→15分直回孔德",
           alert: "博物館週一(09:30–17:30)開館；年糕與聖水冷麵確認無牛；豆漿麵至20:00"
@@ -3358,7 +3547,7 @@
             <div style="display:grid;grid-template-columns:1fr 1.15fr;gap:5px;margin-bottom:4px;">
               <!-- 韓元現金換匯速查 -->
               <div style="border:1px solid #CBD5E1;border-radius:5px;padding:4px 6px;">
-                <div style="font-weight:800;color:#245C4B;font-size:8.8px;margin-bottom:1.5px;">1. 韓元現金與換匯速查（預估 ₩323,000／人，不含大額購物）</div>
+                <div style="font-weight:800;color:#245C4B;font-size:8.8px;margin-bottom:1.5px;">1. 韓元現金與換匯速查（預估 <span class="budget-total-label">—</span>／人，不含大額購物）</div>
                 <div style="font-size:8px;line-height:1.25;">
                   <div>• <strong>換匯策略：</strong>台灣先換 ₩50,000–100,000／人；明洞首選 <strong>SKY 換錢所(南大門路52-13)</strong> 比價大使館／一品香（1/1 備案飯店 24H WOWPASS）。</div>
                   <div>• <strong>刷卡順序(選KRW)：</strong>先刷<strong>中信 uniopen</strong>(約 NT$6,250 吃滿 11%，先在 App 連結會員)→滿額改刷<strong>國泰 CUBE(趣旅行)</strong>。</div>
@@ -3606,6 +3795,7 @@
         document.getElementById("l2-food-fields").classList.toggle("hidden", activeAddType !== "food");
         document.getElementById("l2-photo-fields").classList.toggle("hidden", activeAddType !== "photo");
         document.getElementById("l2-shop-fields").classList.toggle("hidden", activeAddType !== "shop");
+        document.getElementById("l2-url-field").classList.toggle("hidden", activeAddType !== "shop" && activeAddType !== "must_buy");
       }
 
       window.openL2MustBuyEditModal = function (buyId) {
@@ -3625,6 +3815,7 @@
         }
         daySel.value = it.day || "ALL";
         document.getElementById("l2-item-note").value = it.note || "";
+        document.getElementById("l2-item-url").value = (listEdits.overrides[it.id] || {}).url || it.url || "";
         addModal.classList.remove("hidden");
         addModal.classList.add("flex");
       };
@@ -3632,7 +3823,7 @@
       window.openL2AddModal = function (presetType, editId) {
         addForm.reset();
         document.getElementById("l2-edit-id").value = "";
-        document.getElementById("l2-no-beef").checked = true;
+        document.getElementById("l2-no-beef").checked = false;
         document.getElementById("l2-shop-qty").value = "1";
         document.getElementById("l2-add-title").textContent = "＋ 新增共用自訂項目";
         if (editId) {
@@ -3659,6 +3850,7 @@
               document.getElementById("l2-shop-qty").value = item.quantity || "1";
               document.getElementById("l2-shop-price").value = item.priceEstimate || "";
               document.getElementById("l2-shop-loc").value = item.locationHint || "";
+              document.getElementById("l2-item-url").value = item.url || "";
             }
           }
         } else {
@@ -3710,7 +3902,18 @@
         const lngRaw = document.getElementById("l2-lng").value.trim();
         const lat = latRaw !== "" && !Number.isNaN(Number(latRaw)) ? Number(latRaw) : null;
         const lng = lngRaw !== "" && !Number.isNaN(Number(lngRaw)) ? Number(lngRaw) : null;
+        const rawUrl = document.getElementById("l2-item-url").value.trim();
+        const cleanUrl = cleanProductUrl(rawUrl);
+        if (rawUrl && !cleanUrl) { showToast("網址格式不正確，只接受 http/https"); return; }
+        if (activeAddType === "must_buy") {
+          const buyId = document.getElementById("l2-edit-id").value;
+          if (buyId) {
+            listEdits.overrides[buyId] = { ...(listEdits.overrides[buyId] || {}), url: cleanUrl };
+            saveListEdits();
+          }
+        }
         collab.upsertCustomItem({
+          url: cleanUrl,
           id: document.getElementById("l2-edit-id").value || undefined,
           type: activeAddType,
           title: document.getElementById("l2-item-title").value.trim(),
@@ -3731,10 +3934,24 @@
         showToast("已儲存並同步至共用清單");
       });
 
+      let guestMode = false;
+      try { guestMode = localStorage.getItem("seoul_guest_mode") === "1"; } catch (e) {}
+      function setGuestMode(on) {
+        guestMode = on;
+        try { localStorage.setItem("seoul_guest_mode", on ? "1" : "0"); } catch (e) {}
+        refreshSyncUI();
+      }
       function refreshSyncUI() {
         const authed = collab.isAuthenticated();
-        overlay.classList.toggle("hidden", authed);
-        overlay.classList.toggle("flex", !authed);
+        const showOverlay = !authed && !guestMode;
+        overlay.classList.toggle("hidden", !showOverlay);
+        overlay.classList.toggle("flex", showOverlay);
+        switchBtn.hidden = !authed;
+        logoutBtn.hidden = !authed;
+        if (openAddBtn) openAddBtn.hidden = !authed;
+        const loginBtn = document.getElementById("l2-login-btn");
+        if (loginBtn) loginBtn.hidden = authed;
+        if (showOverlay) setTimeout(() => passInput.focus(), 50);
         const mode = collab.getMode();
         const qLen = collab.getQueueLength();
         if (mode === "cloud") {
@@ -3747,14 +3964,29 @@
           syncBadge.textContent = "🟡 本機離線預覽模式";
           syncBadge.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-semibold bg-[#FEF9C3] text-[#854D0E] border border-[#FDE047]";
         }
-        userLabel.textContent = authed ? `身分：${collab.getDisplayName()}` : "身分：未登入";
+        userLabel.textContent = authed ? `身分：${collab.getDisplayName()}` : (guestMode ? "身分：訪客（離線預覽）" : "身分：未登入");
       }
 
+      document.getElementById("l2-guest-btn").addEventListener("click", () => setGuestMode(true));
+      document.getElementById("l2-auth-close-btn").addEventListener("click", () => setGuestMode(true));
+      const loginBtnEl = document.getElementById("l2-login-btn");
+      if (loginBtnEl) loginBtnEl.addEventListener("click", () => setGuestMode(false));
+      overlay.addEventListener("click", (e) => { if (e.target === overlay) setGuestMode(true); });
+      overlay.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { setGuestMode(true); return; }
+        if (e.key !== "Tab") return;
+        const focusables = [...overlay.querySelectorAll("button, input")].filter(el => !el.hidden && el.offsetParent !== null);
+        if (!focusables.length) return;
+        const first = focusables[0], last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      });
       authForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         authErr.textContent = "";
         try {
           await collab.login(passInput.value, nameInput.value);
+          guestMode = false; try { localStorage.setItem("seoul_guest_mode", "0"); } catch (e) {}
           passInput.value = "";
           refreshSyncUI();
           renderDayPlan();

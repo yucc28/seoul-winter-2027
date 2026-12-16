@@ -69,7 +69,7 @@
         ? '<img src="' + s.photo + '" alt="' + s.name + '實景照片" loading="lazy" class="w-full h-36 object-cover rounded-xl mb-2" onerror="this.style.display=\'none\'">' +
           (s.photoNote ? '<div class="text-[11px] text-gray-400 mb-1">' + s.photoNote + "</div>" : "")
         : '<div class="w-full h-16 rounded-xl bg-[#F5F6F8] text-[11px] text-gray-400 flex items-center justify-center mb-2">尚無實景照片・待補</div>';
-      return '\n          <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4 shadow-sm flex flex-col justify-between gap-3">\n            <div>\n              ' + photoHtml + '\n              <div class="flex items-center justify-between gap-2">\n                <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-gray-100 text-gray-600">' + s.area + "</span>\n                " + '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#EBF3F0] text-[#245C4B]">' + dayLabel + " · " + planLabel + "</span>\n              </div>\n              " + '<div class="text-base font-bold text-gray-900 mt-2">' + PHOTO_SPOTS.indexOf(s) + 1 + ". " + s.name + "</div>\n              " + '<div class="text-sm text-gray-700">' + s.koName + "</div>\n              " + '<div class="text-xs text-gray-500 mt-1">最佳時間：' + s.bestTime + "</div>\n              " + '<div class="text-xs text-gray-500 mt-1">光線：' + s.light + "</div>\n              " + '<div class="text-xs text-gray-600 mt-1.5">適合鏡頭：' + s.lenses + "</div>\n              " + '<div class="text-xs text-gray-600 mt-1">拍攝主題：' + s.subjects + "</div>\n              " + '<div class="text-xs text-gray-500 mt-1">' + s.address + "</div>\n              " + (s.note ? '<div class="text-xs text-gray-500 mt-1">※ ' + s.note + "</div>" : "") + '\n            </div>\n            <div class="flex items-center gap-1.5 pt-2 border-t border-gray-100">\n              <a href="' + naverUrl + '" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#03C75A] hover:bg-[#02B150] text-white text-xs font-medium">NAVER 搜尋</a>\n              <a href="' + googleUrl + '" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#245C4B] hover:bg-[#1B4A3C] text-white text-xs font-medium">Google 導航</a>\n            </div>\n          </div>';
+      return '\n          <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4 shadow-sm flex flex-col justify-between gap-3">\n            <div>\n              ' + photoHtml + '\n              <div class="flex items-center justify-between gap-2">\n                <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-gray-100 text-gray-600">' + s.area + "</span>\n                " + '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#EBF3F0] text-[#245C4B]">' + dayLabel + " · " + planLabel + "</span>\n              </div>\n              " + '<div class="text-base font-bold text-gray-900 mt-2">' + (PHOTO_SPOTS.indexOf(s) + 1) + ". " + s.name + "</div>\n              " + '<div class="text-sm text-gray-700">' + s.koName + "</div>\n              " + '<div class="text-xs text-gray-500 mt-1">最佳時間：' + s.bestTime + "</div>\n              " + '<div class="text-xs text-gray-500 mt-1">光線：' + s.light + "</div>\n              " + '<div class="text-xs text-gray-600 mt-1.5">適合鏡頭：' + s.lenses + "</div>\n              " + '<div class="text-xs text-gray-600 mt-1">拍攝主題：' + s.subjects + "</div>\n              " + '<div class="text-xs text-gray-500 mt-1">' + s.address + "</div>\n              " + (s.note ? '<div class="text-xs text-gray-500 mt-1">※ ' + s.note + "</div>" : "") + '\n            </div>\n            <div class="flex items-center gap-1.5 pt-2 border-t border-gray-100">\n              <a href="' + naverUrl + '" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#03C75A] hover:bg-[#02B150] text-white text-xs font-medium">NAVER 搜尋</a>\n              <a href="' + googleUrl + '" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#245C4B] hover:bg-[#1B4A3C] text-white text-xs font-medium">Google 導航</a>\n            </div>\n          </div>';
     }).join("");
     if (window.lucide) lucide.createIcons();
   }
@@ -97,9 +97,17 @@
       var naverUrl = "https://map.naver.com/p/search/" + encodeURIComponent(s.koName);
       var googleUrl = "https://www.google.com/maps/search/?api=1&query=" + s.lat + "," + s.lng;
       L.marker([s.lat, s.lng], { icon: icon })
-        .bindPopup("<strong>" + (PHOTO_SPOTS.indexOf(s) + 1) + ". " + s.name + "</strong><br><span style=\"font-size:12px;color:#555;\">" + s.koName + " · " + s.area + "<br>最佳時間：" + s.bestTime + "<br>適合鏡頭：" + s.lenses + "</span><br><a href=\"" + naverUrl + "\" target=\"_blank\" rel=\"noopener\">NAVER 搜尋</a> · <a href=\"" + googleUrl + "\" target=\"_blank\" rel=\"noopener\">Google 導航</a>")
+        .bindPopup("<strong>" + (PHOTO_SPOTS.indexOf(s) + 1) + ". " + s.name + "</strong><br><span style=\"font-size:12px;color:#555;\">" + s.koName + " · " + s.area + "<br>最佳時間：" + s.bestTime + "<br>適合鏡頭：" + s.lenses + "</span><br><a href=\"" + naverUrl + "\" target=\"_blank\" rel=\"noopener\">NAVER 搜尋</a> · <a href=\"" + googleUrl + "\" target=\"_blank\" rel=\"noopener\">Google 導航</a>", { autoPan: true, autoPanPaddingTopLeft: [16, 180] })
         .addTo(photoMapLayer);
     });
+    if (el && !el.dataset.invWatched && window.IntersectionObserver) {
+      el.dataset.invWatched = "1";
+      new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; }) && photoMapInstance) {
+          setTimeout(function () { photoMapInstance.invalidateSize(); }, 60);
+        }
+      }, { threshold: 0.1 }).observe(el);
+    }
     setTimeout(function () {
       if (!photoMapInstance) return;
       photoMapInstance.invalidateSize();
@@ -125,6 +133,7 @@
       btn.classList.toggle("text-[#475569]", !active);
       btn.classList.toggle("hover:bg-[#EEF1F4]", !active);
     });
+    window.scrollTo(0, 0);
     setTimeout(renderPhotoMap, 80);
   }
 

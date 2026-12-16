@@ -444,6 +444,7 @@
       clean.focalLength = String(item.focalLength || "").trim();
     } else if (clean.type === "shop") {
       clean.category = String(item.category || "其他").trim();
+      clean.url = String(item.url || "").trim();
       clean.priceEstimate = String(item.priceEstimate || "").trim();
       clean.locationHint = String(item.locationHint || "").trim();
       clean.quantity = String(item.quantity || "1").trim();
