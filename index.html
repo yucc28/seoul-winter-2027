@@ -154,6 +154,34 @@
         font-weight: 700;
         color: #0F172A !important;
       }
+      body.print-onepage-portrait #print-duplex-sheet {
+        display: none !important;
+      }
+      body.print-onepage-portrait main,
+      body.print-onepage-portrait #tab-a4-sheet {
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      body.print-onepage-portrait main > section:not(#tab-a4-sheet) {
+        display: none !important;
+      }
+      body.print-onepage-portrait #a4-printable-sheet {
+        max-width: none !important;
+        width: 100% !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        zoom: 0.84;
+      }
+      body.print-onepage-portrait #a4-days-body > div {
+        padding-top: 4px !important;
+        padding-bottom: 4px !important;
+      }
     }
   </style>
 </head>
@@ -761,6 +789,10 @@
             <button data-a4d2="relaxed" class="a4-d2-btn px-2.5 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 bg-[#B8332A] text-white">D2 雙宮從容</button>
             <button data-a4d2="palace" class="a4-d2-btn px-2.5 py-1 rounded-lg text-[13px] font-medium transition-colors duration-150 text-[#475569]">D2 三宮經典</button>
           </div>
+          <button id="print-a4-onepage-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#B8332A] hover:bg-[#96261E] text-white text-[13px] font-medium transition-colors duration-150">
+            <i data-lucide="file-down" class="w-4 h-4"></i>
+            <span>一頁直式高清 PDF</span>
+          </button>
           <button id="print-a4-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-[13px] font-medium transition-colors duration-150">
             <i data-lucide="printer" class="w-4 h-4"></i>
             <span>列印 A4 雙面版 (2 頁)</span>
@@ -768,23 +800,23 @@
         </div>
       </div>
 
-      <article id="a4-printable-sheet" class="max-w-[210mm] mx-auto bg-white rounded-2xl border border-[#E2E8F0] shadow-sm p-5 sm:p-7 text-[#0F172A]">
+      <article id="a4-printable-sheet" class="max-w-[210mm] mx-auto bg-white rounded-2xl border border-[#CBD5E1] shadow-sm p-5 sm:p-7 text-[#0F172A]">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2.5 border-b-2 border-[#0F172A]">
           <div>
             <h2 class="text-lg font-bold tracking-[-0.02em] text-[#0F172A]">首爾冬季 6 天 5 夜 · 隨行一頁總覽<span id="a4-plan-badge" class="text-sm font-semibold text-[#B8332A] ml-1.5">（原版）</span></h2>
-            <p class="text-[11px] text-[#475569] mt-0.5 tabular-nums">2027.01.01 (五) – 01.06 (三) · 麻浦樂天城市飯店（孔德站 2 號出口｜마포구 마포대로 109）</p>
+            <p class="text-xs text-[#334155] mt-0.5 tabular-nums font-medium">2027.01.01 (五) – 01.06 (三) · 麻浦樂天城市飯店（孔德站 2 號出口｜마포구 마포대로 109）</p>
           </div>
-          <div class="text-[11px] text-[#334155] sm:text-right tabular-nums leading-snug">
+          <div class="text-xs text-[#1E293B] sm:text-right tabular-nums leading-snug">
             <div>去程 <strong>KE2022</strong> 11:05 桃園 T1 → 14:40 仁川 T2</div>
             <div>回程 <strong>KE2029</strong> 16:20 仁川 T2 → 18:10 桃園 T1</div>
           </div>
         </div>
 
-        <div id="a4-days-body" class="divide-y divide-[#E2E8F0] mt-1"></div>
+        <div id="a4-days-body" class="divide-y divide-[#CBD5E1] mt-1"></div>
 
-        <div id="a4-must-lists" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2.5 pt-2 border-t border-[#CBD5E1] text-[10.5px] leading-snug"></div>
+        <div id="a4-must-lists" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2.5 pt-2 border-t border-[#94A3B8] text-[11px] leading-snug"></div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 pt-2.5 border-t-2 border-[#0F172A] text-[11px] leading-snug">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 pt-2.5 border-t-2 border-[#0F172A] text-xs leading-snug">
           <div class="border-l-2 border-[#B8332A] pl-2.5 space-y-1">
             <div class="font-bold text-[#B8332A]">嚴格無牛韓文隨身句（指給店員看）</div>
             <div class="font-semibold text-[#0F172A]">소고기, 소고기 육수, 소고기 다시다(조미료) 모두 못 먹어요.</div>
@@ -3857,16 +3889,16 @@
           : "";
 
         return `
-          <div class="py-2 grid grid-cols-1 sm:grid-cols-12 gap-x-3 gap-y-0.5 text-[11px] leading-snug">
+          <div class="py-2 grid grid-cols-1 sm:grid-cols-12 gap-x-3 gap-y-0.5 text-[11.5px] leading-snug">
             <div class="sm:col-span-3">
               <div class="font-bold text-[#0F172A] tabular-nums">Day 0${d.day} · ${d.date}</div>
               <div class="text-[#B8332A] font-semibold tabular-nums">預估 ₩${d.budgetKrw.toLocaleString()}/人 · ${d.temp.replace("首爾 ", "").replace("京畿道富川 ", "")}</div>
-              <div class="text-[#475569] mt-0.5">${d.transit}</div>
+              <div class="text-[#334155] mt-0.5">${d.transit}</div>
             </div>
             <div class="sm:col-span-9 space-y-0.5">
-              <div><strong class="text-[#0F172A]">路線：</strong><span class="text-[#1E293B]">${stops}</span></div>
-              <div><strong class="text-[#0F172A]">餐食：</strong><span class="text-[#475569]">${mealLine}</span></div>
-              <div><strong class="text-[#245C4B]">回飯店／收尾：</strong><span class="text-[#1E3A2F]">${returnText}</span></div>
+              <div><strong class="text-[#0F172A]">路線：</strong><span class="text-[#0F172A]">${stops}</span></div>
+              <div><strong class="text-[#0F172A]">餐食：</strong><span class="text-[#334155]">${mealLine}</span></div>
+              <div><strong class="text-[#1F5C4A]">回飯店／收尾：</strong><span class="text-[#111827]">${returnText}</span></div>
               ${backupLine}
             </div>
           </div>
@@ -3901,6 +3933,29 @@
         renderPrintDuplexSheet();
       });
     });
+
+    const printA4OnePageBtn = document.getElementById("print-a4-onepage-btn");
+    if (printA4OnePageBtn) {
+      printA4OnePageBtn.addEventListener("click", () => {
+        renderA4Sheet();
+        document.body.classList.add("print-onepage-portrait");
+        let st = document.getElementById("onepage-print-style");
+        if (!st) {
+          st = document.createElement("style");
+          st.id = "onepage-print-style";
+          st.textContent = "@media print { @page { size: A4 portrait; margin: 6mm 7mm; } }";
+          document.head.appendChild(st);
+        }
+        const cleanup = () => {
+          document.body.classList.remove("print-onepage-portrait");
+          if (st && st.parentNode) st.parentNode.removeChild(st);
+          window.removeEventListener("afterprint", cleanup);
+        };
+        window.addEventListener("afterprint", cleanup);
+        showToast("建議設定：A4 直式、另存為 PDF（純向量文字高清不模糊）");
+        setTimeout(() => window.print(), 120);
+      });
+    }
 
     const printA4Btn = document.getElementById("print-a4-btn");
     if (printA4Btn) {
