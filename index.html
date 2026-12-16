@@ -2419,9 +2419,9 @@
             </div>
           </div>
         ` : ""}
-        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
-          <h2 class="text-lg sm:text-xl font-bold tracking-[-0.02em] text-[#0F172A]">Day 0${current.day}（${current.date}）${current.title}</h2>
-          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[#475569] shrink-0 tabular-nums">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5">
+          <h2 class="text-lg sm:text-xl font-bold tracking-[-0.02em] text-[#0F172A] min-w-[240px] flex-1">Day 0${current.day}（${current.date}）${current.title}</h2>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[#475569] tabular-nums">
             <span>${current.transit}</span>
             <span>${current.temp}</span>
             <span class="font-semibold text-[#B8332A]">預估 ₩${current.budgetKrw.toLocaleString()} / 人${current.budgetNote ? `（${current.budgetNote}）` : ""}</span>
