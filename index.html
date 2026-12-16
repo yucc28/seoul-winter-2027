@@ -2649,6 +2649,88 @@
       return t.length > max ? t.slice(0, max - 1) + "…" : t;
     }
 
+    // 購買清單舊資料遷移：url 為空時，把備註／名稱中的第一個網址移到 url 欄位
+    function extractProductUrlFromText(raw) {
+      const str = String(raw || "");
+      const re = /https?:\/\/[^\s<>"'，。、）)]+/gi;
+      let m;
+      while ((m = re.exec(str)) !== null) {
+        const full = m[0];
+        const candidate = full.replace(/[.,;:!?]+$/, "");
+        const url = cleanProductUrl(candidate);
+        if (url) return { url, raw: full, index: m.index };
+      }
+      return null;
+    }
+    function removeExtractedUrl(raw, found) {
+      const str = String(raw || "");
+      if (!found) return str.trim();
+      return (str.slice(0, found.index) + " " + str.slice(found.index + found.raw.length))
+        .replace(/\s+/g, " ")
+        .replace(/^[\s:：,，;；|/\\-]+|[\s:：,，;；|/\\-]+$/g, "")
+        .trim();
+    }
+    function migrateShoppingItemUrl(item) {
+      if (!item || item.type !== "shop" || String(item.url || "").trim()) {
+        return { item, changed: false };
+      }
+      const fromNote = extractProductUrlFromText(item.note);
+      const fromTitle = fromNote ? null : extractProductUrlFromText(item.title);
+      const found = fromNote || fromTitle;
+      if (!found) return { item, changed: false };
+
+      const next = { ...item, url: found.url };
+      if (fromNote) {
+        next.note = removeExtractedUrl(item.note, fromNote);
+      } else {
+        next.title = removeExtractedUrl(item.title, fromTitle);
+        if (!next.title) {
+          try { next.title = new URL(found.url).hostname.replace(/^www\./, ""); }
+          catch (e) { next.title = "商品"; }
+        }
+      }
+      return { item: next, changed: true, source: fromNote ? "note" : "title" };
+    }
+    const shoppingUrlMigrationAttempts = new Set();
+    function isShoppingUrlMigrationWritebackReady(collab) {
+      const cfg = window.FIREBASE_CONFIG;
+      const cloudConfigured = Boolean(
+        window.ENABLE_CLOUD_CONFIG && cfg && cfg.apiKey && cfg.projectId &&
+        !String(cfg.apiKey).startsWith("YOUR_") &&
+        !String(cfg.projectId).startsWith("YOUR_")
+      );
+      // 雲端已設定時，等連線／離線佇列就緒再寫回，避免舊快照覆蓋後無法重試
+      return !cloudConfigured || ["cloud", "offline-queued"].includes(collab.getMode());
+    }
+    function migrateShoppingItemsForDisplay(items) {
+      return (Array.isArray(items) ? items : []).map(it => {
+        const result = migrateShoppingItemUrl(it);
+        const collab = window.SEOUL_COLLAB;
+        if (
+          result.changed && it.id && collab && collab.isAuthenticated() &&
+          isShoppingUrlMigrationWritebackReady(collab)
+        ) {
+          const attemptKey = `${it.id}\n${result.item.url}`;
+          if (!shoppingUrlMigrationAttempts.has(attemptKey)) {
+            shoppingUrlMigrationAttempts.add(attemptKey);
+            // 延後寫回，避免在渲染中觸發同步訂閱造成巢狀渲染；url 非空後也不會再遷移
+            setTimeout(() => {
+              const currentCollab = window.SEOUL_COLLAB;
+              if (
+                currentCollab && currentCollab.isAuthenticated() &&
+                isShoppingUrlMigrationWritebackReady(currentCollab)
+              ) {
+                currentCollab.upsertCustomItem(result.item);
+              } else {
+                shoppingUrlMigrationAttempts.delete(attemptKey);
+              }
+            }, 0);
+          }
+        }
+        return result.item;
+      });
+    }
+
     // 清單編輯層（本機）：內建項目刪除/覆寫 + 自訂新增，localStorage 保存不復活
     const LIST_EDIT_KEY = "seoul_checklist_edits_v1";
     let listEdits = { deleted: [], overrides: {}, added: { checklist: [], eat: [], buy: [] } };
@@ -2743,7 +2825,7 @@
       listEdits = { deleted: [], overrides: {}, added: { checklist: [], eat: [], buy: [] } };
       saveListEdits(); renderChecklist(); showToast("已恢復預設清單");
     }
-    window.__listEdit = { addListItem, editListItem, deleteListItem, restoreListDefaults, cleanProductUrl };
+    window.__listEdit = { addListItem, editListItem, deleteListItem, restoreListDefaults, cleanProductUrl, migrateShoppingItemUrl };
 
     function isSharedChecked(id, localFallback) {
       if (window.SEOUL_COLLAB && window.SEOUL_COLLAB.isAuthenticated()) {
@@ -2840,7 +2922,9 @@
     function renderCustomShopping() {
       const panel = document.getElementById("custom-shopping-panel");
       if (!panel || !window.SEOUL_COLLAB) return;
-      const items = window.SEOUL_COLLAB.getCustomItems().filter(it => it.type === "shop");
+      const items = migrateShoppingItemsForDisplay(
+        window.SEOUL_COLLAB.getCustomItems().filter(it => it.type === "shop")
+      );
       panel.innerHTML = `
         <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4 sm:p-5 shadow-sm space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -3853,7 +3937,8 @@
         document.getElementById("l2-shop-qty").value = "1";
         document.getElementById("l2-add-title").textContent = "＋ 新增共用自訂項目";
         if (editId) {
-          const item = collab.getCustomItems().find(x => x.id === editId);
+          const rawItem = collab.getCustomItems().find(x => x.id === editId);
+          const item = rawItem && rawItem.type === "shop" ? migrateShoppingItemUrl(rawItem).item : rawItem;
           if (item) {
             document.getElementById("l2-edit-id").value = item.id;
             document.getElementById("l2-add-title").textContent = "編輯共用自訂項目";
@@ -3938,7 +4023,7 @@
             saveListEdits();
           }
         }
-        collab.upsertCustomItem({
+        const itemPayload = {
           url: cleanUrl,
           id: document.getElementById("l2-edit-id").value || undefined,
           type: activeAddType,
@@ -3955,7 +4040,10 @@
           quantity: document.getElementById("l2-shop-qty").value.trim() || "1",
           priceEstimate: document.getElementById("l2-shop-price").value.trim(),
           locationHint: document.getElementById("l2-shop-loc").value.trim()
-        });
+        };
+        collab.upsertCustomItem(
+          activeAddType === "shop" ? migrateShoppingItemUrl(itemPayload).item : itemPayload
+        );
         closeAddModal();
         showToast("已儲存並同步至共用清單");
       });
