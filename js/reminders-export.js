@@ -277,6 +277,59 @@
     };
   }
 
+  function isSeongsuPopupChecked(ctx, id) {
+    if (typeof ctx.isPopupChecked === "function") {
+      return Boolean(ctx.isPopupChecked(id));
+    }
+    if (window.SEOUL_COLLAB && window.SEOUL_COLLAB.isAuthenticated()) {
+      const meta = window.SEOUL_COLLAB.getCheckMeta(`seongsu-popup:${id}`);
+      if (meta && typeof meta.checked === "boolean") return meta.checked;
+    }
+    try {
+      const raw = localStorage.getItem("seoul_winter_2027_mapo_v5");
+      if (raw) {
+        const st = JSON.parse(raw);
+        if (st && st.donePopups && typeof st.donePopups[id] === "boolean") {
+          return st.donePopups[id];
+        }
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  function buildSeongsuPopupsSection(ctx) {
+    const data = window.SEONGSU_POPUPS_DATA;
+    const all = data && Array.isArray(data.items) ? data.items : [];
+    const selected = all.filter((it) => isSeongsuPopupChecked(ctx, it.id));
+    if (!selected.length) return { group: "聖水快閃清單", items: [] };
+
+    const items = selected.map((it) => {
+      const notes = [
+        `分區：${it.zoneLabel}`,
+        `檔期：${it.dates}（${it.hours}）`,
+        it.bookingType === "reserve"
+          ? "⚠️ 需提前確認預約方式與韓國門號／CatchTable 限制"
+          : `入場：${it.bookingStatus}`,
+        it.hasExactAddress && it.koAddress
+          ? `地址：${it.koAddress}（${it.zhAddress}）`
+          : `⚠️ 待補門牌（現場搜尋 성수동 ${it.name}）`,
+        it.note
+      ]
+        .filter(Boolean)
+        .join("｜");
+
+      return {
+        title: `🎪 ${it.name}（${it.dates}）`,
+        notes
+      };
+    });
+
+    return {
+      group: `聖水快閃清單（已勾選 ${items.length} 間）`,
+      items
+    };
+  }
+
   function buildPayload(opts) {
     const ctx = getCtx();
     const alt = isAltPlan(ctx);
@@ -295,6 +348,10 @@
     if (opts.includeShopping) {
       const shopSec = buildShoppingSection(ctx);
       if (shopSec.items.length) sections.push(shopSec);
+    }
+    if (opts.includeSeongsu !== false) {
+      const seongsuSec = buildSeongsuPopupsSection(ctx);
+      if (seongsuSec.items.length) sections.push(seongsuSec);
     }
 
     return {
@@ -349,11 +406,13 @@
     const incCheck = document.getElementById("rem-opt-checklist");
     const incEat = document.getElementById("rem-opt-must-eat");
     const incShop = document.getElementById("rem-opt-shopping");
+    const incSeongsu = document.getElementById("rem-opt-seongsu");
     return {
       includeDays: incDays ? incDays.checked : true,
       includeChecklist: incCheck ? incCheck.checked : true,
       includeMustEat: incEat ? incEat.checked : true,
-      includeShopping: incShop ? incShop.checked : true
+      includeShopping: incShop ? incShop.checked : true,
+      includeSeongsu: incSeongsu ? incSeongsu.checked : true
     };
   }
 
@@ -430,7 +489,7 @@
       }
     });
 
-    ["rem-opt-days", "rem-opt-checklist", "rem-opt-must-eat", "rem-opt-shopping"].forEach((id) => {
+    ["rem-opt-days", "rem-opt-checklist", "rem-opt-must-eat", "rem-opt-shopping", "rem-opt-seongsu"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.addEventListener("change", renderPreview);
     });
