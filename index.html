@@ -4327,12 +4327,12 @@
                     </div>
                     <h3 class="text-base font-bold text-[#111827] leading-snug pt-0.5">${escHtml(item.name)}${checkBadge}</h3>
                   </div>
-                  <label class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border cursor-pointer text-xs font-bold transition-colors ${
+                  <label class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border cursor-pointer text-xs font-bold transition-colors focus-within:ring-2 focus-within:ring-[#B8332A] focus-within:ring-offset-1 ${
                     checked
                       ? "bg-[#245C4B] text-white border-[#245C4B]"
                       : "bg-[#F8FAFC] text-[#334155] border-[#CBD5E1] hover:bg-[#EFEDE7]"
                   }">
-                    <input type="checkbox" class="ss-check-input sr-only" data-ss-id="${escHtml(item.id)}" ${checked ? "checked" : ""} />
+                    <input type="checkbox" aria-label="標記想去 ${escHtml(item.name)}" class="ss-check-input sr-only" data-ss-id="${escHtml(item.id)}" ${checked ? "checked" : ""} />
                     <i data-lucide="${checked ? "check-square" : "square"}" class="w-3.5 h-3.5"></i>
                     <span>${checked ? "已排入" : "想去"}</span>
                   </label>

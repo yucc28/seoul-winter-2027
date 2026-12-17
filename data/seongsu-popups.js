@@ -171,7 +171,7 @@ window.SEONGSU_POPUPS_DATA = {
       zhAddress: "聖水二路 71",
       lat: 37.54163,
       lng: 127.05580,
-      coordSource: "聖東區空間資料庫（성수이로 71 實址）",
+      coordSource: "城東區空間資料庫（성수이로 71 實址）",
       coordNote: "",
       mapQuery: "서울 성동구 성수이로 71",
       note: "時尚品牌節日快閃，聖水站 3 號出口步行約 300 公尺。"
