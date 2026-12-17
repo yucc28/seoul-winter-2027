@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>首爾冬季 6 天 5 夜 · 隨行執行儀表板 (2027.01.01–01.06)</title>
   <script>
-    window.ASSET_VERSION = "20261217-1";
+    window.ASSET_VERSION = "20261217-2";
     // 部署至雲端同步時，請複製 js/firebase-config.example.js 為 js/firebase-config.js 並改為 true
     window.ENABLE_CLOUD_CONFIG = true;
   </script>
@@ -234,6 +234,9 @@
             <i data-lucide="utensils" class="w-4 h-4"></i>
             <span>美食站</span>
           </button>
+          <button data-tab="seongsu-popups" class="tab-btn flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-[13px] sm:text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EFEDE7]">
+            <span>🎪 聖水快閃</span>
+          </button>
           <button data-tab="checklist" class="tab-btn flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-[13px] sm:text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EFEDE7]">
             <i data-lucide="check-square" class="w-4 h-4"></i>
             <span>行前與指南</span>
@@ -245,9 +248,6 @@
           <button data-tab="a4-sheet" class="tab-btn flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-[13px] sm:text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EFEDE7]">
             <i data-lucide="file-text" class="w-4 h-4"></i>
             <span>A4 一頁總覽</span>
-          </button>
-          <button data-tab="seongsu-popups" class="tab-btn flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-[13px] sm:text-sm font-medium whitespace-nowrap transition-colors duration-150 text-[#475569] hover:bg-[#EFEDE7]">
-            <span>🎪 聖水快閃</span>
           </button>
         </nav>
         <div aria-hidden="true" class="pointer-events-none md:hidden absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-white to-transparent"></div>
@@ -318,7 +318,7 @@
       </div>
 
       <!-- Day Selector Pills -->
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="day-selector"></div>
+      <div class="flex items-stretch gap-2 overflow-x-auto no-scrollbar pb-1 lg:grid lg:grid-cols-6 lg:overflow-visible" id="day-selector"></div>
 
       <!-- Day Summary Card -->
       <div id="day-summary-card" class="bg-white rounded-2xl border border-[#E5E2DA] border-t-2 border-t-[#B8332A] p-4 sm:p-6 shadow-[0_1px_3px_rgba(17,24,39,0.04)]"></div>
@@ -2531,7 +2531,7 @@
         const doneCount = itemsForCount.filter(i => isSharedChecked(i.id, state.doneSpots[i.id])).length;
         const pct = itemsForCount.length ? Math.round((doneCount / itemsForCount.length) * 100) : 0;
         return `
-          <button data-day="${d.day}" class="day-pill shrink-0 min-w-[124px] px-3.5 py-2.5 rounded-xl border text-left transition-colors duration-150 tabular-nums ${
+          <button data-day="${d.day}" class="day-pill shrink-0 min-w-[128px] lg:min-w-0 lg:w-full px-3.5 py-2.5 rounded-xl border text-left transition-colors duration-150 tabular-nums ${
             active
               ? "bg-[#111827] text-white border-[#111827] shadow-sm"
               : "bg-white text-[#111827] border-[#E5E2DA] hover:bg-[#EFEDE7]"
