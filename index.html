@@ -140,7 +140,8 @@
       body.print-portrait .tab-panel { display: none !important; }
       body.print-portrait #tab-a4-sheet { display: block !important; }
       body.print-portrait #a4-toolbar { display: none !important; }
-      body.print-portrait #a4-printable-sheet { max-width: none !important; border: none !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; font-size: 10px !important; }
+      body.print-portrait #a4-printable-sheet { max-width: none !important; border: none !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; zoom: 0.72; }
+      body.print-portrait #a4-printable-sheet * { line-height: 1.25 !important; }
       .print-table th, .print-table td {
         border: 1px solid #CBD5E1;
         padding: 3.5px 5px;
@@ -3924,7 +3925,7 @@
         document.body.classList.add("print-portrait");
         const style = document.createElement("style");
         style.id = "portrait-page-style";
-        style.textContent = "@page { size: A4 portrait; margin: 8mm; }";
+        style.textContent = "@page { size: A4 portrait; margin: 6mm; }";
         document.head.appendChild(style);
         showToast("列印建議：A4 直向、一張、勾選背景圖形");
         setTimeout(() => window.print(), 120);
