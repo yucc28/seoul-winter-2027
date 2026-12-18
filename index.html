@@ -134,6 +134,13 @@
         break-after: auto;
         page-break-after: auto;
       }
+      body.print-portrait #print-duplex-sheet { display: none !important; }
+      body.print-portrait header, body.print-portrait footer, body.print-portrait #toast { display: none !important; }
+      body.print-portrait main { display: block !important; padding: 0 !important; max-width: none !important; }
+      body.print-portrait .tab-panel { display: none !important; }
+      body.print-portrait #tab-a4-sheet { display: block !important; }
+      body.print-portrait #a4-toolbar { display: none !important; }
+      body.print-portrait #a4-printable-sheet { max-width: none !important; border: none !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; font-size: 10px !important; }
       .print-table th, .print-table td {
         border: 1px solid #CBD5E1;
         padding: 3.5px 5px;
@@ -746,6 +753,10 @@
           <button id="print-a4-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-[13px] font-medium transition-colors duration-150">
             <i data-lucide="printer" class="w-4 h-4"></i>
             <span>列印 A4 雙面版 (2 頁)</span>
+          </button>
+          <button id="print-a4-portrait-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#B8332A] hover:bg-[#9B2820] text-white text-[13px] font-medium transition-colors duration-150">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+            <span>列印直式一張</span>
           </button>
         </div>
       </div>
@@ -3906,6 +3917,20 @@
       });
     });
 
+    const printPortraitBtn = document.getElementById("print-a4-portrait-btn");
+    if (printPortraitBtn) {
+      printPortraitBtn.addEventListener("click", () => {
+        renderA4Sheet();
+        document.body.classList.add("print-portrait");
+        const style = document.createElement("style");
+        style.id = "portrait-page-style";
+        style.textContent = "@page { size: A4 portrait; margin: 8mm; }";
+        document.head.appendChild(style);
+        showToast("列印建議：A4 直向、一張、勾選背景圖形");
+        setTimeout(() => window.print(), 120);
+        setTimeout(() => { document.body.classList.remove("print-portrait"); style.remove(); }, 1000);
+      });
+    }
     const printA4Btn = document.getElementById("print-a4-btn");
     if (printA4Btn) {
       printA4Btn.addEventListener("click", () => {
