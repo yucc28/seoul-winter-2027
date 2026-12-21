@@ -421,7 +421,7 @@
     const existing = state.customItems.find((x) => x.id === id);
     const clean = {
       id,
-      type: ["photo", "shop", "must_buy"].includes(item.type) ? item.type : "food",
+      type: ["food", "photo", "shop", "must_buy", "personal_a", "personal_b", "must_shoot", "list_meta"].includes(item.type) ? item.type : "food",
       title: String(item.title).trim(),
       day: item.day || "ALL",
       note: String(item.note || "").trim(),
@@ -436,7 +436,7 @@
       clean.lng = typeof item.lng === "number" && !Number.isNaN(item.lng) ? item.lng : null;
       clean.mapUrl = String(item.mapUrl || "").trim();
       clean.noBeefConfirmed = Boolean(item.noBeefConfirmed);
-    } else if (clean.type === "photo") {
+    } else if (clean.type === "photo" || clean.type === "must_shoot") {
       clean.lat = typeof item.lat === "number" && !Number.isNaN(item.lat) ? item.lat : null;
       clean.lng = typeof item.lng === "number" && !Number.isNaN(item.lng) ? item.lng : null;
       clean.mapUrl = String(item.mapUrl || "").trim();
@@ -448,6 +448,8 @@
       clean.priceEstimate = String(item.priceEstimate || "").trim();
       clean.locationHint = String(item.locationHint || "").trim();
       clean.quantity = String(item.quantity || "1").trim();
+    } else if (clean.type === "personal_a" || clean.type === "personal_b") {
+      clean.url = String(item.url || "").trim();
     }
 
     const idx = state.customItems.findIndex((x) => x.id === id);

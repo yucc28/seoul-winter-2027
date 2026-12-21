@@ -40,7 +40,8 @@ window.FOOD_VENUES = [
     s.onerror = function () { /* 拍照機位分頁載入失敗時不影響其他分頁 */ };
     document.head.appendChild(s);
   }
-  loadScript("./data/photo-spots.js?v=20261211-1", function () {
-    loadScript("./js/photo-spots.js?v=20261211-1");
+  var assetV = encodeURIComponent(window.ASSET_VERSION || "20261221-1");
+  loadScript("./data/photo-spots.js?v=" + assetV, function () {
+    loadScript("./js/photo-spots.js?v=" + assetV);
   });
 })();
