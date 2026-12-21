@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>首爾冬季 6 天 5 夜 · 隨行執行儀表板 (2027.01.01–01.06)</title>
   <script>
-    window.ASSET_VERSION = "20261220-1";
+    window.ASSET_VERSION = "20261221-1";
     // 部署至雲端同步時，請複製 js/firebase-config.example.js 為 js/firebase-config.js 並改為 true
     window.ENABLE_CLOUD_CONFIG = true;
   </script>
@@ -442,7 +442,26 @@
 
     <!-- TAB 4: PRE-TRIP, PACKING & SURVIVAL GUIDE -->
     <section id="tab-checklist" class="tab-panel hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm">
+      <!-- 10 Independent Checklist Sub-tabs (Non-sticky card) -->
+      <div class="bg-white rounded-2xl border border-[#E5E2DA] p-3 sm:p-3.5 shadow-[0_1px_3px_rgba(17,24,39,0.04)]">
+        <div class="relative">
+          <div id="checklist-subtab-bar" role="tablist" aria-label="行前與指南子分頁" class="flex items-center gap-1.5 overflow-x-auto md:overflow-visible md:flex-wrap no-scrollbar pb-0.5 pr-6 md:pr-0">
+            <button type="button" role="tab" aria-selected="true" data-csubtab="stage-1" class="chk-subtab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-[13px] font-semibold border whitespace-nowrap transition-colors duration-150 bg-[#B8332A] text-white border-[#B8332A]">階段 1</button>
+            <button type="button" role="tab" aria-selected="false" data-csubtab="stage-2" class="chk-subtab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-[13px] font-semibold border whitespace-nowrap transition-colors duration-150 bg-white text-[#475569] border-[#E5E2DA] hover:bg-[#EFEDE7]">階段 2</button>
+            <button type="button" role="tab" aria-selected="false" data-csubtab="stage-3" class="chk-subtab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-[13px] font-semibold border whitespace-nowrap transition-colors duration-150 bg-white text-[#475569] border-[#E5E2DA] hover:bg-[#EFEDE7]">階段 3</button>
+            <button type="button" role="tab" aria-selected="false" data-csubtab="must-eat" class="chk-subtab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-[13px] font-semibold border whitespace-nowrap transition-colors duration-150 bg-white text-[#475569] border-[#E5E2DA] hover:bg-[#EFEDE7]">首爾必吃</button>
+            <button type="button" role="tab" aria-selected="false" data-csubtab="must-buy" class="chk-subtab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-[13px] font-semibold border whitespace-nowrap transition-colors duration-150 bg-white text-[#475569] border-[#E5E2DA] hover:bg-[#EFEDE7]">首爾必買</button>
+            <button type="button" role="tab" aria-selected="false" data-csubtab="custom-shop" class="chk-subtab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-[13px] font-semibold border whitespace-nowrap transition-colors duration-150 bg-white text-[#475569] border-[#E5E2DA] hover:bg-[#EFEDE7]">動態購買</button>
+            <button type="button" role="tab" aria-selected="false" data-csubtab="personal-a" class="chk-subtab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-[13px] font-semibold border whitespace-nowrap transition-colors duration-150 bg-white text-[#475569] border-[#E5E2DA] hover:bg-[#EFEDE7] max-w-[140px] truncate" title="行前確認 A">行前確認 A</button>
+            <button type="button" role="tab" aria-selected="false" data-csubtab="personal-b" class="chk-subtab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-[13px] font-semibold border whitespace-nowrap transition-colors duration-150 bg-white text-[#475569] border-[#E5E2DA] hover:bg-[#EFEDE7] max-w-[140px] truncate" title="行前確認 B">行前確認 B</button>
+            <button type="button" role="tab" aria-selected="false" data-csubtab="guide" class="chk-subtab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-[13px] font-semibold border whitespace-nowrap transition-colors duration-150 bg-white text-[#475569] border-[#E5E2DA] hover:bg-[#EFEDE7]">現場指南</button>
+            <button type="button" role="tab" aria-selected="false" data-csubtab="prep-info" class="chk-subtab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-[13px] font-semibold border whitespace-nowrap transition-colors duration-150 bg-white text-[#475569] border-[#E5E2DA] hover:bg-[#EFEDE7]">換匯・行李・退稅</button>
+          </div>
+          <div aria-hidden="true" class="pointer-events-none md:hidden absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-white to-transparent"></div>
+        </div>
+      </div>
+
+      <div id="checklist-progress-card" class="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
             <h2 class="text-lg font-bold text-gray-900">行前準備與冬季打包清單（2027/1/1 出發）</h2>
@@ -462,11 +481,17 @@
       <div id="checklist-groups" class="space-y-4"></div>
 
       <!-- 首爾必吃榜 (14) & 必買榜 (9) -->
-      <div id="must-lists-panel" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      <div id="must-lists-panel" class="grid grid-cols-1 gap-4 hidden"></div>
 
       <!-- 共用動態購買清單 (L2) -->
-      <div id="custom-shopping-panel"></div>
+      <div id="custom-shopping-panel" class="hidden"></div>
 
+      <!-- 個人獨立行前確認清單 A / B (L2) -->
+      <div id="personal-list-a-panel" class="hidden"></div>
+      <div id="personal-list-b-panel" class="hidden"></div>
+
+      <!-- 現場指南（生存指南＋6 大盲點） -->
+      <div id="checklist-guide-panel" class="hidden space-y-5">
       <!-- Seoul Field Survival Guide -->
       <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm">
         <div class="flex items-center gap-2">
@@ -526,7 +551,44 @@
         </div>
       </div>
 
-      <!-- Prep Additions: Cash & Exchange, Korean Air Baggage, Power Bank & 6 Blindspots -->
+      <!-- 6 大冬季首爾實戰盲點 -->
+      <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm space-y-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="alert-triangle" class="w-5 h-5 text-[#B8332A]"></i>
+          <h3 class="text-base font-bold text-gray-900">6 大冬季首爾實戰盲點與對策</h3>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs text-gray-700 leading-relaxed">
+          <div class="p-3.5 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0]">
+            <div class="font-bold text-gray-900 mb-1">1. 換匯優先順序與元旦備案</div>
+            <p>明洞首選 <strong>SKY 換錢所（南大門路 52-13）</strong>，現場比價大使館／一品香；1/1 元旦營業未確認，保留麻浦樂天大廳 24H WOWPASS 機台作保底備案。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0]">
+            <div class="font-bold text-gray-900 mb-1">2. 刷卡順序與台灣預先驗證</div>
+            <p>結帳一律選<strong>韓元（KRW）</strong>：先刷<strong>中信 uniopen</strong>（約 NT$6,250 吃滿 11%，出發前須先在中信 App 完成會員連結）→ 滿額改刷<strong>國泰 CUBE（趣旅行）</strong>。落地切純上網 SKT eSIM 後無法收台灣簡訊 OTP，所有驗證務必在台完成。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0]">
+            <div class="font-bold text-gray-900 mb-1">3. 叫車 App 組合與通訊票券</div>
+            <p>叫車主力 <strong>k.ride</strong> ＋ 第一備援 <strong>TABA</strong>（首爾官方照錶計費無加價）＋ 最後備案 Kakao T（現場付款），出發前在台完成註冊、OTP 與綁卡；導航備 NAVER Map、Papago、CatchTable Global。<strong>出發前手動查核</strong>宮殿通票 2027 續辦、uniopen／CUBE 權益與 SKT eSIM 價格。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0]">
+            <div class="font-bold text-gray-900 mb-1">4. 電器規格、貴賓室與穿搭</div>
+            <p>轉接頭選韓國 4.8mm 粗圓腳（Type F）；洋蔥穿搭應對室內外約 28°C 溫差、防滑鞋與護唇膏；桃園機場貴賓室有信用卡免費額度才進。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0]">
+            <div class="font-bold text-gray-900 mb-1">5. 主力採買前移與行李秤重</div>
+            <p>Day 5 最晚 <strong>19:00</strong> 離盤浦回孔德，<strong>19:45–22:00</strong> 飯店 B1 樂天超市主力採買並回房裝箱秤重（23 kg 上限）；Day 6 改為 <strong>10:00–10:40</strong> 零星補買（超市 10:00 開門）、<strong>10:40–11:00</strong> 最後打包退房。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0]">
+            <div class="font-bold text-gray-900 mb-1">6. 退稅判讀與採購無牛紅線</div>
+            <p>收據 <code>즉시환급</code>＝即時退稅（機場免辦）、<code>사후환급</code>／<code>Tax Free</code>＝事後退稅（留單未開封）；嚴禁肉類加工品回台、泡麵挑粉狀調味包、成分表逐一檢查避開 <code>소고기</code>（牛肉）。</p>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <!-- 換匯・行李・退稅 -->
+      <div id="checklist-prep-info-panel" class="hidden space-y-5">
+      <!-- Prep Additions: Cash & Exchange, Korean Air Baggage, Power Bank & SeS/Tax Refund -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <!-- 韓元現金與換匯建議 -->
         <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm space-y-2.5">
@@ -615,40 +677,6 @@
         </div>
       </div>
 
-      <!-- 6 大冬季首爾實戰盲點 -->
-      <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm space-y-3">
-        <div class="flex items-center gap-2">
-          <i data-lucide="alert-triangle" class="w-5 h-5 text-[#B8332A]"></i>
-          <h3 class="text-base font-bold text-gray-900">6 大冬季首爾實戰盲點與對策</h3>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs text-gray-700 leading-relaxed">
-          <div class="p-3.5 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0]">
-            <div class="font-bold text-gray-900 mb-1">1. 換匯優先順序與元旦備案</div>
-            <p>明洞首選 <strong>SKY 換錢所（南大門路 52-13）</strong>，現場比價大使館／一品香；1/1 元旦營業未確認，保留麻浦樂天大廳 24H WOWPASS 機台作保底備案。</p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0]">
-            <div class="font-bold text-gray-900 mb-1">2. 刷卡順序與台灣預先驗證</div>
-            <p>結帳一律選<strong>韓元（KRW）</strong>：先刷<strong>中信 uniopen</strong>（約 NT$6,250 吃滿 11%，出發前須先在中信 App 完成會員連結）→ 滿額改刷<strong>國泰 CUBE（趣旅行）</strong>。落地切純上網 SKT eSIM 後無法收台灣簡訊 OTP，所有驗證務必在台完成。</p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0]">
-            <div class="font-bold text-gray-900 mb-1">3. 叫車 App 組合與通訊票券</div>
-            <p>叫車主力 <strong>k.ride</strong> ＋ 第一備援 <strong>TABA</strong>（首爾官方照錶計費無加價）＋ 最後備案 Kakao T（現場付款），出發前在台完成註冊、OTP 與綁卡；導航備 NAVER Map、Papago、CatchTable Global。<strong>出發前手動查核</strong>宮殿通票 2027 續辦、uniopen／CUBE 權益與 SKT eSIM 價格。</p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0]">
-            <div class="font-bold text-gray-900 mb-1">4. 電器規格、貴賓室與穿搭</div>
-            <p>轉接頭選韓國 4.8mm 粗圓腳（Type F）；洋蔥穿搭應對室內外約 28°C 溫差、防滑鞋與護唇膏；桃園機場貴賓室有信用卡免費額度才進。</p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0]">
-            <div class="font-bold text-gray-900 mb-1">5. 主力採買前移與行李秤重</div>
-            <p>Day 5 最晚 <strong>19:00</strong> 離盤浦回孔德，<strong>19:45–22:00</strong> 飯店 B1 樂天超市主力採買並回房裝箱秤重（23 kg 上限）；Day 6 改為 <strong>10:00–10:40</strong> 零星補買（超市 10:00 開門）、<strong>10:40–11:00</strong> 最後打包退房。</p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-[#F5F6F8] border border-[#E2E8F0]">
-            <div class="font-bold text-gray-900 mb-1">6. 退稅判讀與採購無牛紅線</div>
-            <p>收據 <code>즉시환급</code>＝即時退稅（機場免辦）、<code>사후환급</code>／<code>Tax Free</code>＝事後退稅（留單未開封）；嚴禁肉類加工品回台、泡麵挑粉狀調味包、成分表逐一檢查避開 <code>소고기</code>（牛肉）。</p>
-          </div>
-        </div>
-      </div>
-
       <!-- SeS 快速通關 & 三段式退稅完整流程 -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm space-y-2.5">
@@ -677,6 +705,7 @@
             <li><strong>Kiosk 掃描＆領款：</strong>於 3F 出境大廳退稅 KIOSK 掃描護照與退稅單後，過安檢進管制區 <strong>3F 250 / 253 登機門旁</strong>領取韓元現金或信用卡退刷。</li>
           </ol>
         </div>
+      </div>
       </div>
     </section>
 
@@ -3205,8 +3234,314 @@
       });
     }
 
+    // Checklist Sub-tabs & Personal Independent Prep Lists (L2)
+    const CHECKLIST_SUBTAB_KEY = "seoul_checklist_subtab_v1";
+    const VALID_CHECKLIST_SUBTABS = ["stage-1", "stage-2", "stage-3", "must-eat", "must-buy", "custom-shop", "personal-a", "personal-b", "guide", "prep-info"];
+    let activeChecklistSubtab = "stage-1";
+    try {
+      const savedSub = localStorage.getItem(CHECKLIST_SUBTAB_KEY);
+      if (savedSub && VALID_CHECKLIST_SUBTABS.includes(savedSub)) activeChecklistSubtab = savedSub;
+    } catch (e) {}
+
+    const personalDrafts = {
+      personal_a: { title: "", note: "", url: "" },
+      personal_b: { title: "", note: "", url: "" }
+    };
+    let editingPersonalId = null;
+
+    function getPersonalListTitle(listType) {
+      const metaId = listType === "personal_a" ? "meta_list_title_personal_a" : "meta_list_title_personal_b";
+      const fallback = listType === "personal_a" ? "行前確認 A" : "行前確認 B";
+      const items = window.SEOUL_COLLAB ? window.SEOUL_COLLAB.getCustomItems() : [];
+      const found = items.find(x => x.id === metaId && x.type === "list_meta");
+      const raw = found && found.title ? String(found.title).trim() : "";
+      return raw || fallback;
+    }
+
+    function syncChecklistSubtabUI() {
+      const titleA = getPersonalListTitle("personal_a");
+      const titleB = getPersonalListTitle("personal_b");
+      document.querySelectorAll(".chk-subtab-btn").forEach(btn => {
+        const sub = btn.dataset.csubtab;
+        if (sub === "personal-a") { btn.textContent = titleA; btn.title = titleA; }
+        if (sub === "personal-b") { btn.textContent = titleB; btn.title = titleB; }
+        const active = sub === activeChecklistSubtab;
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+        btn.classList.toggle("bg-[#B8332A]", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("border-[#B8332A]", active);
+        btn.classList.toggle("bg-white", !active);
+        btn.classList.toggle("text-[#475569]", !active);
+        btn.classList.toggle("border-[#E5E2DA]", !active);
+        btn.classList.toggle("hover:bg-[#EFEDE7]", !active);
+      });
+
+      const showProgress = ["stage-1", "stage-2", "stage-3", "must-eat", "must-buy", "custom-shop"].includes(activeChecklistSubtab);
+      const toggleEl = (id, show) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("hidden", !show);
+      };
+      toggleEl("checklist-progress-card", showProgress);
+      toggleEl("checklist-groups", ["stage-1", "stage-2", "stage-3"].includes(activeChecklistSubtab));
+      toggleEl("must-lists-panel", ["must-eat", "must-buy"].includes(activeChecklistSubtab));
+      toggleEl("custom-shopping-panel", activeChecklistSubtab === "custom-shop");
+      toggleEl("personal-list-a-panel", activeChecklistSubtab === "personal-a");
+      toggleEl("personal-list-b-panel", activeChecklistSubtab === "personal-b");
+      toggleEl("checklist-guide-panel", activeChecklistSubtab === "guide");
+      toggleEl("checklist-prep-info-panel", activeChecklistSubtab === "prep-info");
+    }
+
+    function setChecklistSubtab(subtab) {
+      if (!VALID_CHECKLIST_SUBTABS.includes(subtab)) subtab = "stage-1";
+      activeChecklistSubtab = subtab;
+      try { localStorage.setItem(CHECKLIST_SUBTAB_KEY, subtab); } catch (e) {}
+      syncChecklistSubtabUI();
+      renderChecklist();
+    }
+
+    document.querySelectorAll(".chk-subtab-btn").forEach(btn => {
+      btn.addEventListener("click", () => setChecklistSubtab(btn.dataset.csubtab));
+    });
+
+    function requirePersonalAuth(actionText) {
+      if (window.SEOUL_COLLAB && window.SEOUL_COLLAB.isAuthenticated()) return true;
+      showToast(`請先登入共用房間再${actionText || "操作個人清單"}`);
+      if (typeof window.openL2LoginOverlay === "function") window.openL2LoginOverlay();
+      return false;
+    }
+
+    function renderPersonalList(listType) {
+      const panelId = listType === "personal_a" ? "personal-list-a-panel" : "personal-list-b-panel";
+      const panel = document.getElementById(panelId);
+      if (!panel) return;
+
+      const collab = window.SEOUL_COLLAB;
+      const authed = Boolean(collab && collab.isAuthenticated());
+      const title = getPersonalListTitle(listType);
+      const allItems = (collab ? collab.getCustomItems() : []).filter(it => it.type === listType);
+
+      // Sort: unchecked on top, checked sink to bottom (keep currently-editing item stable in unchecked group)
+      const uncheckedItems = [];
+      const checkedItems = [];
+      allItems.forEach(it => {
+        const isDone = isSharedChecked(it.id, it.checked);
+        if (isDone && editingPersonalId !== it.id) checkedItems.push(it);
+        else uncheckedItems.push(it);
+      });
+      const orderedItems = [...uncheckedItems, ...checkedItems];
+      const total = allItems.length;
+      const done = allItems.filter(it => isSharedChecked(it.id, it.checked)).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      const draft = personalDrafts[listType] || { title: "", note: "", url: "" };
+
+      panel.innerHTML = `
+        <div class="bg-white rounded-2xl border border-[#E5E2DA] p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-base sm:text-lg font-bold text-[#111827] break-words">${escHtml(title)}</h3>
+                <button type="button" data-prename="${listType}" class="personal-rename-btn px-2.5 py-1 rounded-lg border border-[#E5E2DA] bg-[#FAF9F6] hover:bg-[#EFEDE7] text-xs font-semibold text-[#334155]">✎ 改名</button>
+              </div>
+              <p class="text-xs text-[#475569] mt-1">個人獨立自建清單（與另一份及全域重置完全隔離；打勾後自動沉底集中未完成項目）。</p>
+            </div>
+            <div class="shrink-0 text-right">
+              <span class="text-xs sm:text-sm font-bold text-[#245C4B] tabular-nums">已完成 ${done} / ${total} 項</span>
+            </div>
+          </div>
+
+          <div class="w-full bg-[#ECEAE4] rounded-full h-1.5 overflow-hidden">
+            <div class="bg-[#245C4B] h-1.5 rounded-full transition-[width] duration-300" style="width:${pct}%"></div>
+          </div>
+
+          ${!authed ? `
+            <div class="rounded-xl border border-[#FDE047] bg-[#FEF9C3] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#854D0E]">
+              <span class="font-medium">目前為訪客預覽模式，登入共用房間後即可新增、改名、編輯並即時同步。</span>
+              <button type="button" class="personal-login-btn shrink-0 px-3 py-1 rounded-lg bg-[#B8332A] hover:bg-[#96261E] text-white font-semibold">登入共用房間</button>
+            </div>
+          ` : ""}
+
+          <form data-pform="${listType}" class="personal-add-form rounded-xl border border-[#E5E2DA] bg-[#FAF9F6] p-3 space-y-2">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+              <input type="text" data-pfield="title" placeholder="項目標題 *（例：帶轉接頭、確認保單）" value="${escHtml(draft.title)}" class="sm:col-span-5 px-3 py-2 rounded-xl border border-[#CBD5E1] bg-white text-xs sm:text-sm text-[#0F172A]" />
+              <input type="text" data-pfield="note" placeholder="選填備註" value="${escHtml(draft.note)}" class="sm:col-span-3 px-3 py-2 rounded-xl border border-[#CBD5E1] bg-white text-xs sm:text-sm text-[#0F172A]" />
+              <input type="text" data-pfield="url" placeholder="選填參考網址 (https://...)" value="${escHtml(draft.url)}" class="sm:col-span-3 px-3 py-2 rounded-xl border border-[#CBD5E1] bg-white text-xs sm:text-sm text-[#0F172A]" />
+              <button type="submit" class="sm:col-span-1 px-3 py-2 rounded-xl bg-[#245C4B] hover:bg-[#1B4739] text-white text-xs sm:text-sm font-semibold whitespace-nowrap">＋ 新增</button>
+            </div>
+          </form>
+
+          ${orderedItems.length ? `
+            <div class="divide-y divide-gray-100">
+              ${orderedItems.map(it => {
+                const isDone = isSharedChecked(it.id, it.checked);
+                const badge = isDone ? formatCheckBadge(it.id) : "";
+                if (editingPersonalId === it.id) {
+                  return `
+                    <form data-peditform="${escHtml(it.id)}" class="personal-edit-form py-3 px-2 rounded-xl bg-[#FAF9F6] border border-[#E5E2DA] my-1.5 space-y-2">
+                      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <input type="text" name="title" required value="${escHtml(it.title)}" placeholder="項目標題 *" class="px-2.5 py-1.5 rounded-lg border border-[#CBD5E1] bg-white text-xs sm:text-sm text-[#0F172A]" />
+                        <input type="text" name="note" value="${escHtml(it.note || "")}" placeholder="選填備註" class="px-2.5 py-1.5 rounded-lg border border-[#CBD5E1] bg-white text-xs sm:text-sm text-[#0F172A]" />
+                        <input type="text" name="url" value="${escHtml(it.url || "")}" placeholder="選填參考網址 (https://...)" class="px-2.5 py-1.5 rounded-lg border border-[#CBD5E1] bg-white text-xs sm:text-sm text-[#0F172A]" />
+                      </div>
+                      <div class="flex items-center justify-end gap-2">
+                        <button type="button" class="personal-edit-cancel px-3 py-1 rounded-lg border border-[#CBD5E1] bg-white hover:bg-[#EFEDE7] text-xs font-semibold text-[#475569]">取消</button>
+                        <button type="submit" class="px-3 py-1 rounded-lg bg-[#245C4B] hover:bg-[#1B4739] text-white text-xs font-semibold">儲存</button>
+                      </div>
+                    </form>
+                  `;
+                }
+                return `
+                  <div class="flex items-start justify-between gap-2 py-2.5 px-1.5 rounded-lg hover:bg-[#F6F5F2] transition-colors">
+                    <label class="flex items-start gap-2.5 cursor-pointer flex-1 min-w-0">
+                      <input type="checkbox" data-pchk="${escHtml(it.id)}" ${isDone ? "checked" : ""} class="personal-chk mt-0.5 w-4 h-4 accent-[#245C4B] rounded shrink-0" />
+                      <div class="text-xs sm:text-sm flex-1 min-w-0 leading-snug ${isDone ? "line-through text-gray-400" : "text-gray-800"}">
+                        <span class="font-bold text-[#0F172A] break-words">${linkifyTextHtml(it.title)}</span>${badge}${urlButtonHtml(it.url)}
+                        ${it.note ? `<div class="text-xs text-gray-500 mt-0.5 break-words">${linkifyTextHtml(it.note)}</div>` : ""}
+                      </div>
+                    </label>
+                    <span class="flex gap-1 shrink-0">
+                      <button type="button" data-pedit="${escHtml(it.id)}" class="personal-edit-btn px-2 py-1 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#EFEDE7] text-xs text-[#475569]">編輯</button>
+                      <button type="button" data-pdel="${escHtml(it.id)}" class="personal-del-btn px-2 py-1 rounded-lg border border-[#FECACA] bg-white hover:bg-[#FDF2F2] text-xs text-[#B8332A]">刪除</button>
+                    </span>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          ` : `
+            <p class="text-xs text-[#475569] py-4 text-center">尚無自建項目，可在上方輸入標題並點「＋ 新增」開始建立個人行前清單。</p>
+          `}
+        </div>
+      `;
+
+      const loginBtn = panel.querySelector(".personal-login-btn");
+      if (loginBtn) {
+        loginBtn.addEventListener("click", () => {
+          if (typeof window.openL2LoginOverlay === "function") window.openL2LoginOverlay();
+        });
+      }
+
+      const renameBtn = panel.querySelector(".personal-rename-btn");
+      if (renameBtn) {
+        renameBtn.addEventListener("click", () => {
+          if (!requirePersonalAuth("修改清單名稱")) return;
+          const next = window.prompt("請輸入清單名稱（1–16 字）：", title);
+          if (next === null) return;
+          const trimmed = next.trim();
+          if (!trimmed || trimmed.length > 16) {
+            showToast("名稱長度須為 1–16 字");
+            return;
+          }
+          const metaId = listType === "personal_a" ? "meta_list_title_personal_a" : "meta_list_title_personal_b";
+          window.SEOUL_COLLAB.upsertCustomItem({ id: metaId, type: "list_meta", title: trimmed });
+          showToast(`已改名為「${trimmed}」`);
+        });
+      }
+
+      const addFormEl = panel.querySelector(".personal-add-form");
+      if (addFormEl) {
+        addFormEl.querySelectorAll("[data-pfield]").forEach(inp => {
+          inp.addEventListener("input", () => {
+            personalDrafts[listType][inp.dataset.pfield] = inp.value;
+          });
+        });
+        addFormEl.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const tVal = (personalDrafts[listType].title || "").trim();
+          const nVal = (personalDrafts[listType].note || "").trim();
+          const uRaw = (personalDrafts[listType].url || "").trim();
+          if (!requirePersonalAuth("新增個人清單項目")) return;
+          if (!tVal) {
+            showToast("請輸入項目標題");
+            return;
+          }
+          const cleanedUrl = cleanProductUrl(uRaw);
+          if (uRaw && !cleanedUrl) {
+            showToast("網址格式不正確，只接受 http/https");
+            return;
+          }
+          window.SEOUL_COLLAB.upsertCustomItem({
+            type: listType,
+            title: tVal,
+            note: nVal,
+            url: cleanedUrl
+          });
+          personalDrafts[listType] = { title: "", note: "", url: "" };
+          showToast("已新增至個人行前清單");
+        });
+      }
+
+      panel.querySelectorAll(".personal-chk").forEach(inp => {
+        inp.addEventListener("change", () => {
+          if (!requirePersonalAuth("勾選個人清單")) {
+            inp.checked = !inp.checked;
+            return;
+          }
+          const id = inp.dataset.pchk;
+          if (editingPersonalId === id) editingPersonalId = null;
+          window.SEOUL_COLLAB.toggleCustomItemCheck(id, inp.checked);
+        });
+      });
+
+      panel.querySelectorAll(".personal-edit-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (!requirePersonalAuth("編輯個人清單項目")) return;
+          editingPersonalId = btn.dataset.pedit;
+          renderPersonalList(listType);
+        });
+      });
+
+      const editCancel = panel.querySelector(".personal-edit-cancel");
+      if (editCancel) {
+        editCancel.addEventListener("click", () => {
+          editingPersonalId = null;
+          renderPersonalList(listType);
+        });
+      }
+
+      const editFormEl = panel.querySelector(".personal-edit-form");
+      if (editFormEl) {
+        editFormEl.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!requirePersonalAuth("儲存個人清單編輯")) return;
+          const id = editFormEl.dataset.peditform;
+          const tVal = editFormEl.elements.title.value.trim();
+          const nVal = editFormEl.elements.note.value.trim();
+          const uRaw = editFormEl.elements.url.value.trim();
+          if (!tVal) {
+            showToast("項目標題不可為空");
+            return;
+          }
+          const cleanedUrl = cleanProductUrl(uRaw);
+          if (uRaw && !cleanedUrl) {
+            showToast("網址格式不正確，只接受 http/https");
+            return;
+          }
+          editingPersonalId = null;
+          window.SEOUL_COLLAB.upsertCustomItem({
+            id,
+            type: listType,
+            title: tVal,
+            note: nVal,
+            url: cleanedUrl
+          });
+          showToast("已儲存變更");
+        });
+      }
+
+      panel.querySelectorAll(".personal-del-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (!requirePersonalAuth("刪除個人清單項目")) return;
+          if (window.confirm("確定刪除此個人行前項目？")) {
+            if (editingPersonalId === btn.dataset.pdel) editingPersonalId = null;
+            window.SEOUL_COLLAB.deleteCustomItem(btn.dataset.pdel);
+            showToast("已刪除個人項目");
+          }
+        });
+      });
+    }
+
     // Render Checklist
     function renderChecklist() {
+      syncChecklistSubtabUI();
       const container = document.getElementById("checklist-groups");
       let total = 0;
       let checked = 0;
@@ -3215,9 +3550,14 @@
         if (isSharedChecked(id, state.checkedItems[id])) checked++;
       };
 
-      container.innerHTML = effectiveChecklistGroups().map(g => {
+      const allGroups = effectiveChecklistGroups();
+      allGroups.forEach(g => g.items.forEach(it => countItem(it.id)));
+
+      const stageIdx = activeChecklistSubtab === "stage-1" ? 0 : activeChecklistSubtab === "stage-2" ? 1 : activeChecklistSubtab === "stage-3" ? 2 : -1;
+      const visibleGroups = stageIdx >= 0 ? allGroups.filter(g => g.groupIndex === stageIdx) : [];
+
+      container.innerHTML = visibleGroups.map(g => {
         const itemsHtml = g.items.map(it => {
-          countItem(it.id);
           const isChecked = isSharedChecked(it.id, state.checkedItems[it.id]);
           const badge = isChecked ? formatCheckBadge(it.id) : "";
           return `
@@ -3245,6 +3585,11 @@
         `;
       }).join("");
 
+      const eatList = effectiveMustList("eat");
+      const buyList = effectiveMustList("buy");
+      eatList.forEach(it => countItem(it.id));
+      buyList.forEach(it => countItem(it.id));
+
       const mustPanel = document.getElementById("must-lists-panel");
       if (mustPanel) {
         const renderMustCard = (kind, title, badgeColor, list) => `
@@ -3258,7 +3603,6 @@
             </div>
             <div class="divide-y divide-gray-100">
               ${list.map((it, idx) => {
-                countItem(it.id);
                 const isDone = isSharedChecked(it.id, state.checkedItems[it.id]);
                 const badge = isDone ? formatCheckBadge(it.id) : "";
                 return `
@@ -3282,9 +3626,13 @@
             </div>
           </div>
         `;
-        mustPanel.innerHTML =
-          renderMustCard("eat", "首爾必吃榜（嚴格無牛對照）", "bg-[#FDF2F2] text-[#B8332A]", effectiveMustList("eat")) +
-          renderMustCard("buy", "首爾必買榜（行前採買目標）", "bg-[#EBF3F0] text-[#245C4B]", effectiveMustList("buy"));
+        if (activeChecklistSubtab === "must-eat") {
+          mustPanel.innerHTML = renderMustCard("eat", "首爾必吃榜（嚴格無牛對照）", "bg-[#FDF2F2] text-[#B8332A]", eatList);
+        } else if (activeChecklistSubtab === "must-buy") {
+          mustPanel.innerHTML = renderMustCard("buy", "首爾必買榜（行前採買目標）", "bg-[#EBF3F0] text-[#245C4B]", buyList);
+        } else {
+          mustPanel.innerHTML = "";
+        }
 
         mustPanel.querySelectorAll(".must-chk").forEach(inp => {
           inp.addEventListener("change", () => {
@@ -3329,6 +3677,8 @@
         deleteListItem(kind, id);
       }));
       renderCustomShopping();
+      renderPersonalList("personal_a");
+      renderPersonalList("personal_b");
     }
 
     document.getElementById("restore-list-defaults-btn").addEventListener("click", restoreListDefaults);
@@ -4454,17 +4804,18 @@
       let activeAddType = "food";
 
       function setAddType(t) {
-        activeAddType = ["photo", "shop", "must_buy"].includes(t) ? t : "food";
+        activeAddType = ["photo", "shop", "must_buy", "must_shoot"].includes(t) ? t : "food";
+        const hideTypeTabs = activeAddType === "must_buy" || activeAddType === "must_shoot";
         document.querySelectorAll(".l2-type-btn").forEach(b => {
           const on = b.dataset.addtype === activeAddType;
           b.classList.toggle("bg-[#B8332A]", on);
           b.classList.toggle("text-white", on);
           b.classList.toggle("text-[#475569]", !on);
-          b.parentElement.classList.toggle("hidden", activeAddType === "must_buy");
+          b.parentElement.classList.toggle("hidden", hideTypeTabs);
         });
         document.getElementById("l2-geo-fields").classList.toggle("hidden", activeAddType === "shop" || activeAddType === "must_buy");
         document.getElementById("l2-food-fields").classList.toggle("hidden", activeAddType !== "food");
-        document.getElementById("l2-photo-fields").classList.toggle("hidden", activeAddType !== "photo");
+        document.getElementById("l2-photo-fields").classList.toggle("hidden", activeAddType !== "photo" && activeAddType !== "must_shoot");
         document.getElementById("l2-shop-fields").classList.toggle("hidden", activeAddType !== "shop");
         document.getElementById("l2-url-field").classList.toggle("hidden", activeAddType !== "shop" && activeAddType !== "must_buy");
       }
@@ -4496,25 +4847,25 @@
         document.getElementById("l2-edit-id").value = "";
         document.getElementById("l2-no-beef").checked = false;
         document.getElementById("l2-shop-qty").value = "1";
-        document.getElementById("l2-add-title").textContent = "＋ 新增共用自訂項目";
+        document.getElementById("l2-add-title").textContent = presetType === "must_shoot" ? "＋ 新增首爾必拍機位" : "＋ 新增共用自訂項目";
         if (editId) {
           const rawItem = collab.getCustomItems().find(x => x.id === editId);
           const item = rawItem && rawItem.type === "shop" ? migrateShoppingItemUrl(rawItem).item : rawItem;
           if (item) {
             document.getElementById("l2-edit-id").value = item.id;
-            document.getElementById("l2-add-title").textContent = "編輯共用自訂項目";
+            document.getElementById("l2-add-title").textContent = item.type === "must_shoot" ? "編輯首爾必拍機位" : "編輯共用自訂項目";
             setAddType(item.type);
             document.getElementById("l2-item-title").value = item.title || "";
             document.getElementById("l2-item-day").value = item.day || "ALL";
             document.getElementById("l2-item-note").value = item.note || "";
-            if (item.type === "food" || item.type === "photo") {
+            if (item.type === "food" || item.type === "photo" || item.type === "must_shoot") {
               document.getElementById("l2-map-url").value = item.mapUrl || "";
               document.getElementById("l2-lat").value = typeof item.lat === "number" ? item.lat : "";
               document.getElementById("l2-lng").value = typeof item.lng === "number" ? item.lng : "";
             }
             if (item.type === "food") {
               document.getElementById("l2-no-beef").checked = Boolean(item.noBeefConfirmed);
-            } else if (item.type === "photo") {
+            } else if (item.type === "photo" || item.type === "must_shoot") {
               document.getElementById("l2-best-time").value = item.bestTime || "";
               document.getElementById("l2-focal").value = item.focalLength || "";
             } else if (item.type === "shop") {
@@ -4606,6 +4957,7 @@
           activeAddType === "shop" ? migrateShoppingItemUrl(itemPayload).item : itemPayload
         );
         closeAddModal();
+        if (typeof window.refreshPhotoSpotsCollab === "function") window.refreshPhotoSpotsCollab();
         showToast("已儲存並同步至共用清單");
       });
 
@@ -4616,6 +4968,14 @@
         try { localStorage.setItem("seoul_guest_mode", on ? "1" : "0"); } catch (e) {}
         refreshSyncUI();
       }
+      window.openL2LoginOverlay = () => setGuestMode(false);
+      window.__seoulPhotoHelpers = {
+        escHtml,
+        linkifyTextHtml,
+        cleanProductUrl,
+        showToast,
+        openL2LoginOverlay: window.openL2LoginOverlay
+      };
       function refreshSyncUI() {
         const authed = collab.isAuthenticated();
         const showOverlay = !authed && !guestMode;
@@ -4667,6 +5027,7 @@
           renderDayPlan();
           renderChecklist();
           renderSeongsuPopups();
+          if (typeof window.refreshPhotoSpotsCollab === "function") window.refreshPhotoSpotsCollab();
         } catch (err) {
           authErr.textContent = err.message || "登入失敗";
         }
@@ -4683,6 +5044,8 @@
       logoutBtn.addEventListener("click", () => {
         collab.logout();
         refreshSyncUI();
+        renderChecklist();
+        if (typeof window.refreshPhotoSpotsCollab === "function") window.refreshPhotoSpotsCollab();
       });
 
       collab.subscribe(() => {
@@ -4690,12 +5053,14 @@
         renderDayPlan();
         renderChecklist();
         renderSeongsuPopups();
+        if (typeof window.refreshPhotoSpotsCollab === "function") window.refreshPhotoSpotsCollab();
       });
 
       refreshSyncUI();
       renderDayPlan();
       renderChecklist();
       renderSeongsuPopups();
+      if (typeof window.refreshPhotoSpotsCollab === "function") window.refreshPhotoSpotsCollab();
     }
 
     window.initL2CollabUI = initL2CollabUI;
