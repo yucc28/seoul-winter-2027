@@ -33,10 +33,10 @@ BEGIN:VEVENT
 UID:seoul2027-day1@yucc28.github.io
 DTSTAMP:20261130T080000Z
 DTSTART;TZID=Asia/Seoul:20270101T144000
-DTEND;TZID=Asia/Seoul:20270101T220000
-LOCATION:LOTTE CITY HOTEL MAPO, 서울 마포구 마포대로 109
-SUMMARY:Day 1 仁川 T2 (14:40 辦 SeS) → 麻浦樂天放行李 → 明洞先換錢（Hello Kitty/荒謬的生肉/NYU NYU）
-DESCRIPTION:14:40 抵仁川 T2 → 入境前先至 SeS 登記專用櫃檯辦快速通關＋同步入境 → AREX 普通車直達孔德站（麻浦樂天放行李）→ 立即去明洞優先換錢（首選 SKY 換錢所 南大門路 52-13，比價大使館／一品香，元旦備案飯店 24H WOWPASS）、Hello Kitty Apple Cafe、荒謬的生肉明洞店（純豬無牛）、對面 NYU NYU、南山戶外夜景（展望台 1/1-3/31 閉館）。
+DTEND;TZID=Asia/Seoul:20270101T223000
+LOCATION:LOTTE CITY HOTEL MAPO / INB100 (논현로 557) / 명동
+SUMMARY:Day 1 仁川 T2 (14:40 辦 SeS) → 麻浦樂天放行李 → INB100 → 明洞（換錢/Hello Kitty/荒謬的生肉/NYU NYU）
+DESCRIPTION:14:40 抵仁川 T2 → 入境前先至 SeS 登記專用櫃檯辦快速通關＋同步入境 → AREX 普通車直達孔德站（麻浦樂天放行李）→ 17:35 先衝驛三洞 INB100 外觀打卡 → 18:30 明洞換錢（首選 SKY 換錢所 南大門路 52-13，元旦晚間若打烊備案用飯店 24H WOWPASS）、Hello Kitty Apple Cafe、荒謬的生肉明洞店（純豬無牛）、對面 NYU NYU、南山戶外夜景（展望台 1/1-3/31 閉館）。
 END:VEVENT
 BEGIN:VEVENT
 UID:seoul2027-day2@yucc28.github.io
@@ -50,29 +50,29 @@ END:VEVENT
 BEGIN:VEVENT
 UID:seoul2027-day3@yucc28.github.io
 DTSTAMP:20261209T151500Z
-DTSTART;TZID=Asia/Seoul:20270103T084000
+DTSTART;TZID=Asia/Seoul:20270103T094500
 DTEND;TZID=Asia/Seoul:20270103T213000
-LOCATION:부천 중원고등학교 / 부천중앙공원 / 합정 메세나폴리스 / 연남동 / 홍대
-SUMMARY:Day 3 富川伯賢母校三校＆富川中央公園 → 合井 Mecenatpolis 午餐 → 延南洞 & 弘大
-DESCRIPTION:全程集中首爾西邊（望遠市場已改排 D4 上午）。09:20 富川拍中興小學(계남로 214)、中興中學(신흥로 245)、中原高中(도약로 111)校門外觀 → 10:15 富川中央公園(소향로 162) → 11:25 合井站 Mecenatpolis 午餐（豚壽百純豬肉湯飯，純豬肉白切肉片＋豚骨湯頭，可併點必吃榜血腸）→ 15:00 延南洞＆弘大逛街下午茶（Mega Coffee 或 Compose Coffee）→ 18:30 弘大晚餐：必吃榜弘大花蟹世界（醬蟹，出示無牛卡確認醬汁無牛精粉）＋必吃榜橋村（Kyochon）或 BHC 炸雞（無牛口味，可內用或外帶回飯店宵夜），搭 AREX 1 站 3 分鐘回麻浦樂天。
+LOCATION:망원시장 / 국립중앙박물관 / 성수동 / 한남동
+SUMMARY:Day 3 望遠市場（早午餐）→ 二村國立中央博物館 → 聖水洞商圈 → 漢南洞夜場
+DESCRIPTION:與原 D4 互換。上午早午餐：望遠市場（手工刀削麵、糖餅、草莓＆葡萄、血腸、傳統年糕＆辣炒年糕，確認無牛精粉）→ 下午室內避寒：二村國立中央博物館（週日正常開館，09:30–17:30，17:00 止入）→ 傍晚：聖水洞商圈＆聖水洞冷麵（務必出示無牛卡確認純水梨蘿蔔湯底或拌冷麵）→ 晚間漢南洞夜場（拍人生四格、DIY 做 key 圈、晚餐 24H 漢南洞土豆里脊湯＋Hannam KongKong 豆漿麵［週日營業請先複查］）→ 搭京義中央線 15 分直達回孔德飯店。
 END:VEVENT
 BEGIN:VEVENT
 UID:seoul2027-day4@yucc28.github.io
-DTSTAMP:20261209T140000Z
-DTSTART;TZID=Asia/Seoul:20270104T094500
+DTSTAMP:20261226T001500Z
+DTSTART;TZID=Asia/Seoul:20270104T084000
 DTEND;TZID=Asia/Seoul:20270104T213000
-LOCATION:망원시장 / 국립중앙박물관 / 성수동 / 한남동
-SUMMARY:Day 4 望遠市場（早午餐）→ 二村國立中央博物館 → 聖水洞商圈 → 漢南洞夜場
-DESCRIPTION:上午早午餐：望遠市場（手工刀削麵、糖餅、草莓＆葡萄、血腸、傳統年糕＆辣炒年糕，確認無牛精粉）→ 下午室內避寒：二村國立中央博物館（週一正常開館，09:30–17:30，17:00 止入）→ 傍晚：聖水洞商圈＆聖水洞冷麵（務必出示無牛卡確認純水梨蘿蔔湯底或拌冷麵；已移除首爾林 KWANGYA）→ 晚間漢南洞夜場（拍人生四格、DIY 做 key 圈、晚餐 24H 漢南洞土豆里脊湯＋Hannam KongKong 豆漿麵［營業至 20:00，若 20:00 後抵達或冬季無供應直接改吃 24H 漢南洞土豆湯］）→ 搭京義中央線 15 分直達回孔德飯店。
+LOCATION:부천 중원고등학교 / 부천중앙공원 / 합정 메세나폴리스 / 연세대학교 / 연남동 / 홍대
+SUMMARY:Day 4 富川伯賢母校三校＆富川中央公園 → 合井午餐 → 延世大學散步 → 延南洞 & 弘大
+DESCRIPTION:與原 D3 互換，全程集中首爾西邊（望遠市場已改排 D3 上午）。09:20 富川拍中興小學(계남로 214)、中興中學(신흥로 245)、中原高中(도약로 111)校門外觀（週一上課勿入內）→ 10:15 富川中央公園(소향로 162) → 11:25 合井站 Mecenatpolis 午餐（豚壽百純豬肉湯飯，可併點必吃榜血腸）→ 13:40 延世大學戶外散步 → 15:30 延南洞＆弘大逛街下午茶（Mega Coffee 或 Compose Coffee）→ 18:30 弘大晚餐：弘大花蟹世界（醬蟹，無牛醬汁）＋橋村／BHC 炸雞，搭 AREX 1 站 3 分鐘回麻浦樂天。
 END:VEVENT
 BEGIN:VEVENT
 UID:seoul2027-day5@yucc28.github.io
-DTSTAMP:20261214T125000Z
+DTSTAMP:20261226T001500Z
 DTSTART;TZID=Asia/Seoul:20270105T093000
 DTEND;TZID=Asia/Seoul:20270105T223000
-LOCATION:봉은사 / 코엑스 / 압구정 제주집 / INB100 / 카몽 / 고투몰 / 반포 잠수교 남단 / 롯데슈퍼 공덕점
-SUMMARY:Day 5 奉恩寺＆COEX → 伯賢五花肉 → INB100 → Kamong → GoTo Mall → 盤浦南端(19:00離) → B1 樂天超市主力採買
-DESCRIPTION:09:30 三成洞奉恩寺＆COEX 星空圖書館 → 12:00 午餐：伯賢五花肉（狎鷗亭濟州家，新沙洞 588-12，純豬無牛）→ 14:00 INB100 驛三洞外觀打卡 → 15:00 Kamong Cafe 下午茶休息 → 16:30 GoTo Mall 高速巴士地下街避寒逛街 → 18:00 盤浦漢江公園＆潛水橋南端伯賢打卡位（僅南端拍照，不走完 795m；硬性停損：最晚 19:00 離開盤浦回孔德，約 19:30 抵飯店）→ 19:30–22:00 飯店 B1 樂天超市孔德店（Lotte Super，10:00–23:00）主力採買（帶護照辦退稅、逐一核對成分表避開 소고기）並當晚回房裝箱秤重（23 kg 上限）。
+LOCATION:봉은사 / 코엑스 / 압구정 제주집 / 카몽 / 고투몰 / 반포 잠수교 남단 / 롯데슈퍼 공덕점
+SUMMARY:Day 5 奉恩寺＆COEX → 伯賢五花肉 → Kamong → GoTo Mall → 盤浦南端(19:00離) → B1 樂天超市主力採買
+DESCRIPTION:INB100 已移至 D1。09:30 三成洞奉恩寺＆COEX 星空圖書館 → 12:00 午餐：伯賢五花肉（狎鷗亭濟州家，新沙洞 588-12，純豬無牛）→ 14:30 Kamong Cafe 下午茶休息 → 16:30 GoTo Mall 高速巴士地下街避寒逛街 → 18:00 盤浦漢江公園＆潛水橋南端伯賢打卡位（僅南端拍照，不走完 795m；硬性停損：最晚 19:00 離開盤浦回孔德，約 19:45 抵飯店）→ 19:45–22:00 飯店 B1 樂天超市孔德店（Lotte Super，10:00–23:00）主力採買（帶護照辦退稅、逐一核對成分表避開 소고기）並當晚回房裝箱秤重（23 kg 上限）。
 END:VEVENT
 BEGIN:VEVENT
 UID:seoul2027-day6-prep@yucc28.github.io
