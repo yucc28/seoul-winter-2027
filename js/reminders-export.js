@@ -6,6 +6,7 @@
     "Olive Young",
     "NYU NYU",
     "뉴뉴",
+    "ARTBOX",
     "樂天超市",
     "ZETTAPLEX",
     "Lotte Super",
