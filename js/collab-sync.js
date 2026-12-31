@@ -421,7 +421,7 @@
     const existing = state.customItems.find((x) => x.id === id);
     const clean = {
       id,
-      type: ["food", "photo", "shop", "must_buy", "personal_a", "personal_b", "must_shoot", "list_meta"].includes(item.type) ? item.type : "food",
+      type: ["food", "photo", "shop", "must_buy", "personal_a", "personal_b", "must_shoot", "list_meta", "budget_carry", "expense", "seongsu_popup"].includes(item.type) ? item.type : "food",
       title: String(item.title).trim(),
       day: item.day || "ALL",
       note: String(item.note || "").trim(),
@@ -450,6 +450,29 @@
       clean.quantity = String(item.quantity || "1").trim();
     } else if (clean.type === "personal_a" || clean.type === "personal_b") {
       clean.url = String(item.url || "").trim();
+    } else if (clean.type === "budget_carry") {
+      clean.carryTwd = String(item.carryTwd ?? "").trim();
+      clean.carryKrw = String(item.carryKrw ?? "").trim();
+      clean.fxRate = String(item.fxRate ?? "").trim();
+    } else if (clean.type === "expense") {
+      clean.method = String(item.method || "cash_krw").trim();
+      clean.currency = item.currency === "TWD" ? "TWD" : "KRW";
+      clean.amount = Number(item.amount) || 0;
+      clean.createdAt = Number(item.createdAt) || now;
+    } else if (clean.type === "seongsu_popup") {
+      clean.zone = String(item.zone || "custom").trim();
+      clean.zoneLabel = String(item.zoneLabel || "自訂聖水點").trim();
+      clean.bookingType = String(item.bookingType || "free").trim();
+      clean.bookingStatus = String(item.bookingStatus || "免費／免預約").trim();
+      clean.badges = Array.isArray(item.badges) ? item.badges.map(String) : ["自訂"];
+      clean.dates = String(item.dates || "2027/01/01–01/06").trim();
+      clean.hours = String(item.hours || "待確認").trim();
+      clean.hasExactAddress = Boolean(item.hasExactAddress);
+      clean.koAddress = String(item.koAddress || "").trim();
+      clean.zhAddress = String(item.zhAddress || "").trim();
+      clean.mapQuery = String(item.mapQuery || "").trim();
+      clean.lat = typeof item.lat === "number" && !Number.isNaN(item.lat) ? item.lat : null;
+      clean.lng = typeof item.lng === "number" && !Number.isNaN(item.lng) ? item.lng : null;
     }
 
     const idx = state.customItems.findIndex((x) => x.id === id);

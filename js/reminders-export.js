@@ -300,7 +300,11 @@
 
   function buildSeongsuPopupsSection(ctx) {
     const data = window.SEONGSU_POPUPS_DATA;
-    const all = data && Array.isArray(data.items) ? data.items : [];
+    const base = data && Array.isArray(data.items) ? data.items : [];
+    const custom = ctx && typeof ctx.getCustomSeongsuPopups === "function"
+      ? ctx.getCustomSeongsuPopups()
+      : (ctx && ctx.state && Array.isArray(ctx.state.customSeongsuPopups) ? ctx.state.customSeongsuPopups : []);
+    const all = [...custom, ...base];
     const selected = all.filter((it) => isSeongsuPopupChecked(ctx, it.id));
     if (!selected.length) return { group: "聖水快閃清單", items: [] };
 

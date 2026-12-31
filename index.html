@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>首爾冬季 6 天 5 夜 · 隨行執行儀表板 (2027.01.01–01.06)</title>
   <script>
-    window.ASSET_VERSION = "20261226-2";
+    window.ASSET_VERSION = "20261231-1";
     // 部署至雲端同步時，請複製 js/firebase-config.example.js 為 js/firebase-config.js 並改為 true
     window.ENABLE_CLOUD_CONFIG = true;
   </script>
@@ -34,6 +34,7 @@
       color: var(--text-ink);
       font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
     button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
       outline: 2px solid var(--accent);
@@ -48,7 +49,10 @@
     html, body { overflow-x: clip; max-width: 100%; }
     *, *::before, *::after { box-sizing: border-box; }
     main, section, article, .tab-panel, .leaflet-container { max-width: 100%; min-width: 0; }
-    p, span, div, li, td, th, label, h1, h2, h3, h4 { overflow-wrap: anywhere; word-break: break-word; }
+    p, li, label, h1, h2, h3, h4 { overflow-wrap: break-word; }
+    h1, h2, h3 { text-wrap: balance; }
+    p { text-wrap: pretty; }
+    td, th { overflow-wrap: break-word; }
     img, table { max-width: 100%; }
     table { table-layout: auto; }
 
@@ -711,49 +715,109 @@
 
     <!-- TAB 5: BUDGET & SOS -->
     <section id="tab-budget-sos" class="tab-panel hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-[#E2E8F0] p-5 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+      <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h2 class="text-lg font-bold text-gray-900">6 天費用記帳表（每人韓元預算 vs. 實際）</h2>
-            <p class="text-xs text-gray-500 mt-0.5">不含已訂妥機票與麻浦樂天 5 晚住宿；輸入每日實際韓元即可即時換算台幣與剩餘預算。</p>
+            <h2 class="text-lg font-bold text-gray-900 leading-snug">6 天費用記帳表</h2>
+            <p class="text-[13px] text-gray-500 mt-0.5 leading-relaxed">先記錄攜帶台幣與韓元，再逐筆寫下付款方式、金額與花費事由，系統即時換算台幣並統計剩餘現金。</p>
           </div>
-          <div class="flex items-center gap-2 bg-[#F5F6F8] px-3 py-1.5 rounded-lg border border-[#E2E8F0]">
+          <div class="flex items-center gap-2 bg-[#F5F6F8] px-3 py-1.5 rounded-lg border border-[#E2E8F0] self-start sm:self-auto shrink-0">
             <label for="fx-rate" class="text-xs text-gray-600 whitespace-nowrap">參考匯率 1 TWD =</label>
-            <input id="fx-rate" type="number" step="0.5" min="1" value="42" class="w-16 text-xs font-semibold text-right bg-white border border-gray-300 rounded px-1.5 py-1" />
-            <span class="text-xs text-gray-600">KRW</span>
+            <input id="fx-rate" type="number" step="0.5" min="1" value="42" class="w-16 text-base sm:text-xs font-semibold text-right tabular-nums bg-white border border-gray-300 rounded px-1.5 py-1" />
+            <span class="text-xs text-gray-600 whitespace-nowrap">KRW</span>
+          </div>
+        </div>
+
+        <!-- Carry Cash Row: 攜帶台幣 / 攜帶韓元 -->
+        <div class="rounded-xl border border-[#E5E2DA] bg-[#FAF9F6] p-3.5 sm:p-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 mb-2.5">
+            <span class="text-[13px] font-bold text-gray-900 whitespace-nowrap">攜帶現金（台幣 ／ 韓元）</span>
+            <span id="carry-total-summary" class="text-xs text-[#245C4B] font-semibold tabular-nums">折合總計 ₩0（約 NT$ 0）</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="block">
+              <span class="block text-xs font-medium text-gray-600 mb-1">攜帶台幣 (TWD)</span>
+              <div class="relative">
+                <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-500">NT$</span>
+                <input id="carry-twd" type="number" min="0" step="100" inputmode="numeric" placeholder="0"
+                  class="w-full pl-11 pr-3 py-2 text-base sm:text-sm font-semibold text-right tabular-nums bg-white border border-gray-300 rounded-xl focus:outline-none focus:border-[#B8332A]" />
+              </div>
+            </label>
+            <label class="block">
+              <span class="block text-xs font-medium text-gray-600 mb-1">攜帶韓元 (KRW)</span>
+              <div class="relative">
+                <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-500">₩</span>
+                <input id="carry-krw" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"
+                  class="w-full pl-8 pr-3 py-2 text-base sm:text-sm font-semibold text-right tabular-nums bg-white border border-gray-300 rounded-xl focus:outline-none focus:border-[#B8332A]" />
+              </div>
+            </label>
           </div>
         </div>
 
         <!-- Summary KPIs -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="bg-[#F5F6F8] rounded-xl p-3.5 border border-[#E2E8F0]">
-            <div class="text-xs text-gray-500">6 天預估總額（每人）</div>
-            <div id="budget-total-est" class="text-lg font-bold text-gray-900 mt-0.5">₩320,000</div>
-            <div id="budget-total-est-twd" class="text-xs text-gray-500">約 NT$ 7,619</div>
+            <div class="text-xs text-gray-500">已記錄總花費</div>
+            <div id="budget-total-act" class="text-lg font-bold text-[#B8332A] mt-0.5 tabular-nums whitespace-nowrap">₩0</div>
+            <div id="budget-total-act-twd" class="text-xs text-gray-500 tabular-nums">約 NT$ 0</div>
+            <div id="budget-method-split" class="text-[11px] text-gray-500 mt-1 tabular-nums">現金 ₩0 · 刷卡/其他 ₩0</div>
           </div>
           <div class="bg-[#F5F6F8] rounded-xl p-3.5 border border-[#E2E8F0]">
-            <div class="text-xs text-gray-500">實際已輸入總額（每人）</div>
-            <div id="budget-total-act" class="text-lg font-bold text-[#B8332A] mt-0.5">₩0</div>
-            <div id="budget-total-act-twd" class="text-xs text-gray-500">約 NT$ 0</div>
+            <div class="text-xs text-gray-500">剩餘韓元現金（攜帶 − 韓元現金支出）</div>
+            <div id="budget-cash-rem" class="text-lg font-bold text-[#245C4B] mt-0.5 tabular-nums whitespace-nowrap">₩0</div>
+            <div id="budget-cash-rem-twd" class="text-xs text-gray-500 tabular-nums">約 NT$ 0</div>
           </div>
           <div class="bg-[#F5F6F8] rounded-xl p-3.5 border border-[#E2E8F0]">
-            <div class="text-xs text-gray-500">剩餘預算（預估 − 實際）</div>
-            <div id="budget-total-diff" class="text-lg font-bold text-[#245C4B] mt-0.5">₩320,000</div>
-            <div id="budget-total-diff-twd" class="text-xs text-gray-500">尚餘約 NT$ 7,619</div>
+            <div class="text-xs text-gray-500">6 天行程預估參考（每人）</div>
+            <div id="budget-total-est" class="text-lg font-bold text-gray-900 mt-0.5 tabular-nums whitespace-nowrap">₩320,000</div>
+            <div id="budget-total-est-twd" class="text-xs text-gray-500 tabular-nums">約 NT$ 7,619</div>
           </div>
         </div>
 
-        <div class="overflow-x-auto">
-          <table class="w-full text-sm text-left border-collapse">
-            <thead>
-              <tr class="border-b border-[#E2E8F0] text-xs text-gray-500">
-                <th class="py-2.5 pr-3">天數與區域</th>
-                <th class="py-2.5 px-3 text-right">預估 (KRW/人)</th>
-                <th class="py-2.5 pl-3 text-right">實際花費 (KRW/人)</th>
-              </tr>
-            </thead>
-            <tbody id="budget-table-body" class="divide-y divide-gray-100"></tbody>
-          </table>
+        <!-- Add Expense Form: 怎麼付錢 / 付了多少 / 是為什麼花費 -->
+        <form id="expense-add-form" class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 sm:p-4 space-y-3">
+          <div class="text-[13px] font-bold text-gray-900">新增一筆花費</div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <label class="sm:col-span-3 block">
+              <span class="block text-xs font-medium text-gray-600 mb-1">怎麼付錢</span>
+              <select id="exp-method" class="w-full py-2 px-2.5 text-base sm:text-sm bg-white border border-gray-300 rounded-xl focus:outline-none focus:border-[#B8332A]">
+                <option value="cash_krw">韓元現金</option>
+                <option value="cash_twd">台幣現金</option>
+                <option value="card_uniopen">uniopen 卡</option>
+                <option value="card_cube">CUBE 卡</option>
+                <option value="card_other">其他信用卡</option>
+                <option value="tmoney">T-money / 交通卡</option>
+              </select>
+            </label>
+            <div class="sm:col-span-4">
+              <span class="block text-xs font-medium text-gray-600 mb-1">付了多少</span>
+              <div class="flex gap-1.5">
+                <select id="exp-currency" aria-label="幣別" class="w-24 shrink-0 py-2 px-2 text-base sm:text-sm font-semibold bg-white border border-gray-300 rounded-xl focus:outline-none focus:border-[#B8332A]">
+                  <option value="KRW">KRW ₩</option>
+                  <option value="TWD">TWD NT$</option>
+                </select>
+                <input id="exp-amount" type="number" min="1" step="any" inputmode="decimal" required placeholder="金額"
+                  class="w-full min-w-0 py-2 px-3 text-base sm:text-sm text-right tabular-nums bg-white border border-gray-300 rounded-xl focus:outline-none focus:border-[#B8332A]" />
+              </div>
+            </div>
+            <label class="sm:col-span-5 block">
+              <span class="block text-xs font-medium text-gray-600 mb-1">是為什麼花費</span>
+              <div class="flex gap-2">
+                <input id="exp-note" type="text" required maxlength="80" placeholder="例：荒謬的生肉、地鐵儲值、伴手禮"
+                  class="w-full min-w-0 py-2 px-3 text-base sm:text-sm bg-white border border-gray-300 rounded-xl focus:outline-none focus:border-[#B8332A]" />
+                <button type="submit" class="shrink-0 px-4 py-2 rounded-xl bg-[#B8332A] hover:bg-[#96261E] text-white text-sm font-semibold whitespace-nowrap transition-colors">記一筆</button>
+              </div>
+            </label>
+          </div>
+        </form>
+
+        <!-- Expense Records List -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-gray-900">花費明細</h3>
+            <span id="expense-count-badge" class="text-xs text-gray-500 tabular-nums whitespace-nowrap">共 0 筆</span>
+          </div>
+          <div id="expense-list-container" class="divide-y divide-gray-100 rounded-xl border border-[#E2E8F0] bg-white overflow-hidden"></div>
         </div>
       </div>
 
@@ -895,6 +959,70 @@
           <ul id="seongsu-reminders-list" class="mt-2.5 pt-2.5 border-t border-[#FDE68A] space-y-1.5 leading-relaxed"></ul>
         </details>
       </div>
+
+      <!-- Custom Seongsu Popup Creator -->
+      <details id="seongsu-custom-details" class="bg-white rounded-2xl border border-[#E5E2DA] p-3.5 sm:p-4 shadow-sm">
+        <summary class="cursor-pointer select-none flex items-center justify-between gap-2 text-sm font-bold text-[#111827]">
+          <span class="flex items-center gap-2">
+            <i data-lucide="plus-circle" class="w-4 h-4 text-[#B8332A] shrink-0"></i>
+            <span>新增自訂聖水快閃選項</span>
+          </span>
+          <span class="text-xs font-medium text-[#475569] whitespace-nowrap">點擊展開／收合</span>
+        </summary>
+        <form id="seongsu-custom-form" class="mt-3 pt-3 border-t border-[#E5E2DA] space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="block">
+              <span class="block text-xs font-medium text-[#475569] mb-1">快閃名稱 *</span>
+              <input id="ss-custom-name" type="text" required maxlength="60" placeholder="例：Tamburins 聖水新展"
+                class="w-full px-3 py-2 text-base sm:text-sm bg-white border border-gray-300 rounded-xl focus:outline-none focus:border-[#B8332A]" />
+            </label>
+            <label class="block">
+              <span class="block text-xs font-medium text-[#475569] mb-1">分區</span>
+              <select id="ss-custom-zone" class="w-full px-2.5 py-2 text-base sm:text-sm bg-white border border-gray-300 rounded-xl focus:outline-none focus:border-[#B8332A]">
+                <option value="custom">自訂聖水點</option>
+                <option value="yeonmujang">練武場街主力區</option>
+                <option value="s-factory">S Factory D 棟</option>
+                <option value="core-takeout">聖水核心與外帶</option>
+                <option value="seoul-forest">首爾林街區</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="block text-xs font-medium text-[#475569] mb-1">預約與入場方式</span>
+              <select id="ss-custom-booking" class="w-full px-2.5 py-2 text-base sm:text-sm bg-white border border-gray-300 rounded-xl focus:outline-none focus:border-[#B8332A]">
+                <option value="free">免費／免預約</option>
+                <option value="walkin">現場候位</option>
+                <option value="reserve">需預約</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="block text-xs font-medium text-[#475569] mb-1">地址或地圖搜尋關鍵字（選填）</span>
+              <input id="ss-custom-addr" type="text" maxlength="100" placeholder="例：서울 성동구 연무장5길 8 或品牌韓文名"
+                class="w-full px-3 py-2 text-base sm:text-sm bg-white border border-gray-300 rounded-xl focus:outline-none focus:border-[#B8332A]" />
+            </label>
+            <label class="block">
+              <span class="block text-xs font-medium text-[#475569] mb-1">檔期（選填）</span>
+              <input id="ss-custom-dates" type="text" maxlength="40" value="2027/01/01–01/06"
+                class="w-full px-3 py-2 text-base sm:text-sm tabular-nums bg-white border border-gray-300 rounded-xl focus:outline-none focus:border-[#B8332A]" />
+            </label>
+            <label class="block">
+              <span class="block text-xs font-medium text-[#475569] mb-1">營業時間（選填）</span>
+              <input id="ss-custom-hours" type="text" maxlength="40" placeholder="例：11:00–20:00"
+                class="w-full px-3 py-2 text-base sm:text-sm tabular-nums bg-white border border-gray-300 rounded-xl focus:outline-none focus:border-[#B8332A]" />
+            </label>
+          </div>
+          <label class="block">
+            <span class="block text-xs font-medium text-[#475569] mb-1">備註（選填）</span>
+            <input id="ss-custom-note" type="text" maxlength="160" placeholder="例：想買限定護手霜、確認週一有無公休"
+              class="w-full px-3 py-2 text-base sm:text-sm bg-white border border-gray-300 rounded-xl focus:outline-none focus:border-[#B8332A]" />
+          </label>
+          <div class="flex justify-end">
+            <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#B8332A] hover:bg-[#96261E] text-white text-sm font-semibold whitespace-nowrap transition-colors">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>加入聖水快閃清單</span>
+            </button>
+          </div>
+        </form>
+      </details>
 
       <!-- Filter Bar -->
       <div class="bg-white rounded-2xl border border-[#E5E2DA] p-3.5 sm:p-4 shadow-sm space-y-2.5">
@@ -2120,12 +2248,18 @@
       donePopups: {},
       checkedItems: {},
       actualSpend: {},
+      carryTwd: "",
+      carryKrw: "",
+      expenseItems: [],
+      customSeongsuPopups: [],
       fxRate: 42
     };
 
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) state = { ...state, ...JSON.parse(saved) };
+      if (!Array.isArray(state.expenseItems)) state.expenseItems = [];
+      if (!Array.isArray(state.customSeongsuPopups)) state.customSeongsuPopups = [];
     } catch (e) {}
 
     function saveState() {
@@ -3709,67 +3843,277 @@
       if (el) el.textContent = "預估 " + label + "／人";
       document.querySelectorAll(".budget-total-label").forEach(x => { x.textContent = label; });
     }
-    // Render Budget Table
-    function renderBudget() {
-      renderBudgetTotals();
-      const fxInput = document.getElementById("fx-rate");
-      fxInput.value = state.fxRate || 42;
-      const rate = Math.max(1, Number(state.fxRate) || 42);
+    const PAYMENT_METHODS = {
+      cash_krw: { label: "韓元現金", badgeClass: "bg-[#EBF3F0] text-[#245C4B] border-[#B7DACD]" },
+      cash_twd: { label: "台幣現金", badgeClass: "bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]" },
+      card_uniopen: { label: "uniopen 卡", badgeClass: "bg-[#EEF2FF] text-[#3730A3] border-[#C7D2FE]" },
+      card_cube: { label: "CUBE 卡", badgeClass: "bg-[#F0FDF4] text-[#166534] border-[#BBF7D0]" },
+      card_other: { label: "其他信用卡", badgeClass: "bg-[#F1F5F9] text-[#334155] border-[#CBD5E1]" },
+      tmoney: { label: "T-money / 交通卡", badgeClass: "bg-[#FDF2F8] text-[#9D174D] border-[#FBCFE8]" }
+    };
 
-      const tbody = document.getElementById("budget-table-body");
-      let totalEst = 0;
-      let totalAct = 0;
+    let budgetCarrySyncTimer = null;
 
-      tbody.innerHTML = DAYS_DATA.map(base => {
-        const d = getDayObj(base);
-        totalEst += d.budgetKrw;
-        const actVal = state.actualSpend[d.day] !== undefined && state.actualSpend[d.day] !== "" ? Number(state.actualSpend[d.day]) : 0;
-        totalAct += actVal;
-        return `
-          <tr>
-            <td class="py-2.5 pr-3">
-              <div class="font-medium text-gray-900">Day 0${d.day} (${d.date})</div>
-              <div class="text-xs text-gray-500">${d.title}</div>
-            </td>
-            <td class="py-2.5 px-3 text-right tabular-nums text-gray-700">₩${d.budgetKrw.toLocaleString()}</td>
-            <td class="py-2.5 pl-3 text-right">
-              <input type="number" min="0" step="1000" data-bday="${d.day}" value="${state.actualSpend[d.day] || ""}" placeholder="0"
-                class="budget-input w-28 text-right tabular-nums text-sm border border-gray-300 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-[#B8332A]" />
-            </td>
-          </tr>
-        `;
-      }).join("");
+    function getEffectiveBudgetMeta() {
+      const collab = window.SEOUL_COLLAB;
+      if (collab && collab.isAuthenticated()) {
+        const doc = collab.getCustomItems().find(x => x.type === "budget_carry" && x.id === "budget_carry_main");
+        if (doc) {
+          return {
+            carryTwd: doc.carryTwd ?? "",
+            carryKrw: doc.carryKrw ?? "",
+            fxRate: doc.fxRate || state.fxRate || 42
+          };
+        }
+      }
+      return {
+        carryTwd: state.carryTwd ?? "",
+        carryKrw: state.carryKrw ?? "",
+        fxRate: state.fxRate || 42
+      };
+    }
 
-      const diff = totalEst - totalAct;
-      document.getElementById("budget-total-est").textContent = `₩${totalEst.toLocaleString()}`;
-      document.getElementById("budget-total-est-twd").textContent = `約 NT$ ${Math.round(totalEst / rate).toLocaleString()}`;
-      document.getElementById("budget-total-act").textContent = `₩${totalAct.toLocaleString()}`;
-      document.getElementById("budget-total-act-twd").textContent = `約 NT$ ${Math.round(totalAct / rate).toLocaleString()}`;
-      document.getElementById("budget-total-diff").textContent = `₩${diff.toLocaleString()}`;
-      document.getElementById("budget-total-diff").className = `text-lg font-bold mt-0.5 ${diff >= 0 ? "text-[#245C4B]" : "text-red-600"}`;
-      document.getElementById("budget-total-diff-twd").textContent = `${diff >= 0 ? "尚餘" : "超出"}約 NT$ ${Math.abs(Math.round(diff / rate)).toLocaleString()}`;
-
-      tbody.querySelectorAll(".budget-input").forEach(inp => {
-        inp.addEventListener("input", () => {
-          state.actualSpend[inp.dataset.bday] = inp.value;
-          saveState();
-          let actSum = 0;
-          DAYS_DATA.forEach(d => { actSum += Number(state.actualSpend[d.day] || 0); });
-          const curDiff = totalEst - actSum;
-          document.getElementById("budget-total-act").textContent = `₩${actSum.toLocaleString()}`;
-          document.getElementById("budget-total-act-twd").textContent = `約 NT$ ${Math.round(actSum / rate).toLocaleString()}`;
-          document.getElementById("budget-total-diff").textContent = `₩${curDiff.toLocaleString()}`;
-          document.getElementById("budget-total-diff").className = `text-lg font-bold mt-0.5 ${curDiff >= 0 ? "text-[#245C4B]" : "text-red-600"}`;
-          document.getElementById("budget-total-diff-twd").textContent = `${curDiff >= 0 ? "尚餘" : "超出"}約 NT$ ${Math.abs(Math.round(curDiff / rate)).toLocaleString()}`;
-        });
+    function syncBudgetCarryNow() {
+      if (budgetCarrySyncTimer) {
+        clearTimeout(budgetCarrySyncTimer);
+        budgetCarrySyncTimer = null;
+      }
+      const collab = window.SEOUL_COLLAB;
+      if (!collab || !collab.isAuthenticated()) return;
+      const fxEl = document.getElementById("fx-rate");
+      const twdEl = document.getElementById("carry-twd");
+      const krwEl = document.getElementById("carry-krw");
+      const prev = getEffectiveBudgetMeta();
+      collab.upsertCustomItem({
+        id: "budget_carry_main",
+        type: "budget_carry",
+        title: "攜帶現金與匯率",
+        carryTwd: twdEl ? twdEl.value : prev.carryTwd,
+        carryKrw: krwEl ? krwEl.value : prev.carryKrw,
+        fxRate: fxEl ? fxEl.value : prev.fxRate
       });
     }
 
-    document.getElementById("fx-rate").addEventListener("input", (e) => {
+    function scheduleBudgetCarrySync() {
+      if (budgetCarrySyncTimer) clearTimeout(budgetCarrySyncTimer);
+      budgetCarrySyncTimer = setTimeout(syncBudgetCarryNow, 400);
+    }
+
+    function getEffectiveExpenseItems() {
+      const collab = window.SEOUL_COLLAB;
+      if (collab && collab.isAuthenticated()) {
+        return collab.getCustomItems()
+          .filter(x => x.type === "expense")
+          .map(x => ({
+            id: x.id,
+            method: x.method || "cash_krw",
+            currency: x.currency === "TWD" ? "TWD" : "KRW",
+            amount: Number(x.amount) || 0,
+            note: x.note || x.title || "",
+            createdAt: Number(x.createdAt) || Number(x.updatedAt) || 0,
+            createdBy: x.createdBy || ""
+          }))
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      }
+      return Array.isArray(state.expenseItems) ? state.expenseItems : [];
+    }
+
+    function updateBudgetSummary(rate, metaOverride) {
+      const totalEst = totalBudgetKrw();
+      const meta = metaOverride || getEffectiveBudgetMeta();
+      const carryTwd = Math.max(0, Number(meta.carryTwd) || 0);
+      const carryKrw = Math.max(0, Number(meta.carryKrw) || 0);
+      const carryTotalKrw = Math.round(carryKrw + carryTwd * rate);
+      const carryTotalTwd = Math.round(carryTwd + carryKrw / rate);
+
+      const carrySummaryEl = document.getElementById("carry-total-summary");
+      if (carrySummaryEl) {
+        carrySummaryEl.textContent = `折合總計 ₩${carryTotalKrw.toLocaleString()}（約 NT$ ${carryTotalTwd.toLocaleString()}）`;
+      }
+
+      let totalActKrw = 0;
+      let cashKrwSpent = 0;
+      let otherKrwSpent = 0;
+      getEffectiveExpenseItems().forEach(it => {
+        const amt = Number(it.amount) || 0;
+        const krwVal = it.currency === "TWD" ? Math.round(amt * rate) : Math.round(amt);
+        totalActKrw += krwVal;
+        if (it.method === "cash_krw") {
+          cashKrwSpent += krwVal;
+        } else {
+          otherKrwSpent += krwVal;
+        }
+      });
+
+      const remCashKrw = carryKrw - cashKrwSpent;
+      document.getElementById("budget-total-est").textContent = `₩${totalEst.toLocaleString()}`;
+      document.getElementById("budget-total-est-twd").textContent = `約 NT$ ${Math.round(totalEst / rate).toLocaleString()}`;
+      document.getElementById("budget-total-act").textContent = `₩${totalActKrw.toLocaleString()}`;
+      document.getElementById("budget-total-act-twd").textContent = `約 NT$ ${Math.round(totalActKrw / rate).toLocaleString()}`;
+      const splitEl = document.getElementById("budget-method-split");
+      if (splitEl) {
+        splitEl.textContent = `韓元現金 ₩${cashKrwSpent.toLocaleString()} · 刷卡/其他 ₩${otherKrwSpent.toLocaleString()}`;
+      }
+      const cashRemEl = document.getElementById("budget-cash-rem");
+      const cashRemTwdEl = document.getElementById("budget-cash-rem-twd");
+      if (cashRemEl) {
+        cashRemEl.textContent = `${remCashKrw < 0 ? "−" : ""}₩${Math.abs(remCashKrw).toLocaleString()}`;
+        cashRemEl.className = `text-lg font-bold mt-0.5 tabular-nums whitespace-nowrap ${remCashKrw >= 0 ? "text-[#245C4B]" : "text-red-600"}`;
+      }
+      if (cashRemTwdEl) {
+        cashRemTwdEl.textContent = `${remCashKrw >= 0 ? "約剩" : "超出攜帶韓元約"} NT$ ${Math.abs(Math.round(remCashKrw / rate)).toLocaleString()}`;
+      }
+    }
+
+    // Render Budget Ledger
+    function renderBudget() {
+      renderBudgetTotals();
+      const meta = getEffectiveBudgetMeta();
+      const fxInput = document.getElementById("fx-rate");
+      if (fxInput && document.activeElement !== fxInput) fxInput.value = meta.fxRate || 42;
+      const rate = Math.max(1, Number(meta.fxRate) || 42);
+
+      const carryTwdEl = document.getElementById("carry-twd");
+      const carryKrwEl = document.getElementById("carry-krw");
+      if (carryTwdEl && document.activeElement !== carryTwdEl) carryTwdEl.value = meta.carryTwd ?? "";
+      if (carryKrwEl && document.activeElement !== carryKrwEl) carryKrwEl.value = meta.carryKrw ?? "";
+
+      updateBudgetSummary(rate);
+
+      const listEl = document.getElementById("expense-list-container");
+      const countEl = document.getElementById("expense-count-badge");
+      const items = getEffectiveExpenseItems();
+      if (countEl) countEl.textContent = `共 ${items.length} 筆`;
+      if (!listEl) return;
+
+      if (!items.length) {
+        listEl.innerHTML = `<div class="p-6 text-center text-sm text-gray-500">尚未記錄花費。上方選擇付款方式、輸入金額與花費事由即可新增。</div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map(it => {
+        const pm = PAYMENT_METHODS[it.method] || { label: it.method, badgeClass: "bg-gray-100 text-gray-700 border-gray-200" };
+        const amt = Number(it.amount) || 0;
+        const primaryAmt = it.currency === "TWD" ? `NT$ ${amt.toLocaleString()}` : `₩${amt.toLocaleString()}`;
+        const secondaryAmt = it.currency === "TWD"
+          ? `約 ₩${Math.round(amt * rate).toLocaleString()}`
+          : `約 NT$ ${Math.round(amt / rate).toLocaleString()}`;
+        const authorBadge = it.createdBy ? `<span class="text-[11px] text-gray-400 whitespace-nowrap">· ${escHtml(it.createdBy)}</span>` : "";
+        return `
+          <div class="p-3 sm:px-4 sm:py-3 flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md border text-xs font-semibold whitespace-nowrap ${pm.badgeClass}">${escHtml(pm.label)}</span>
+                <span class="text-sm font-medium text-gray-900 leading-snug">${escHtml(it.note)}</span>
+                ${authorBadge}
+              </div>
+            </div>
+            <div class="shrink-0 flex items-center gap-2.5">
+              <div class="text-right tabular-nums whitespace-nowrap">
+                <div class="text-sm font-bold text-gray-900">${primaryAmt}</div>
+                <div class="text-xs text-gray-500">${secondaryAmt}</div>
+              </div>
+              <button type="button" data-exp-del="${escHtml(it.id)}" aria-label="刪除此筆花費"
+                class="exp-del-btn p-1.5 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".exp-del-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const delId = btn.dataset.expDel;
+          if (window.SEOUL_COLLAB && window.SEOUL_COLLAB.isAuthenticated()) {
+            window.SEOUL_COLLAB.deleteCustomItem(delId);
+          }
+          state.expenseItems = (state.expenseItems || []).filter(x => x.id !== delId);
+          saveState();
+          renderBudget();
+          showToast("已刪除花費紀錄");
+        });
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    const fxRateInput = document.getElementById("fx-rate");
+    const carryTwdInput = document.getElementById("carry-twd");
+    const carryKrwInput = document.getElementById("carry-krw");
+    function getLiveBudgetMeta() {
+      const prev = getEffectiveBudgetMeta();
+      return {
+        carryTwd: carryTwdInput ? carryTwdInput.value : prev.carryTwd,
+        carryKrw: carryKrwInput ? carryKrwInput.value : prev.carryKrw,
+        fxRate: fxRateInput ? fxRateInput.value : prev.fxRate
+      };
+    }
+    fxRateInput.addEventListener("input", (e) => {
       state.fxRate = e.target.value;
       saveState();
-      renderBudget();
+      const live = getLiveBudgetMeta();
+      updateBudgetSummary(Math.max(1, Number(live.fxRate) || 42), live);
+      scheduleBudgetCarrySync();
     });
+    fxRateInput.addEventListener("change", syncBudgetCarryNow);
+
+    if (carryTwdInput) {
+      carryTwdInput.addEventListener("input", (e) => {
+        state.carryTwd = e.target.value;
+        saveState();
+        const live = getLiveBudgetMeta();
+        updateBudgetSummary(Math.max(1, Number(live.fxRate) || 42), live);
+        scheduleBudgetCarrySync();
+      });
+      carryTwdInput.addEventListener("change", syncBudgetCarryNow);
+    }
+    if (carryKrwInput) {
+      carryKrwInput.addEventListener("input", (e) => {
+        state.carryKrw = e.target.value;
+        saveState();
+        const live = getLiveBudgetMeta();
+        updateBudgetSummary(Math.max(1, Number(live.fxRate) || 42), live);
+        scheduleBudgetCarrySync();
+      });
+      carryKrwInput.addEventListener("change", syncBudgetCarryNow);
+    }
+    const expMethodSel = document.getElementById("exp-method");
+    const expCurrencySel = document.getElementById("exp-currency");
+    if (expMethodSel && expCurrencySel) {
+      expMethodSel.addEventListener("change", () => {
+        expCurrencySel.value = expMethodSel.value === "cash_twd" ? "TWD" : "KRW";
+      });
+    }
+    const expenseAddForm = document.getElementById("expense-add-form");
+    if (expenseAddForm) {
+      expenseAddForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const amtEl = document.getElementById("exp-amount");
+        const noteEl = document.getElementById("exp-note");
+        const amt = Number(amtEl.value);
+        const note = noteEl.value.trim();
+        if (!(amt > 0) || !note) return;
+        const newExp = {
+          id: "exp-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+          method: expMethodSel ? expMethodSel.value : "cash_krw",
+          currency: expCurrencySel ? expCurrencySel.value : "KRW",
+          amount: amt,
+          note,
+          createdAt: Date.now()
+        };
+        if (window.SEOUL_COLLAB && window.SEOUL_COLLAB.isAuthenticated()) {
+          window.SEOUL_COLLAB.upsertCustomItem({ ...newExp, type: "expense", title: note });
+        } else {
+          if (!Array.isArray(state.expenseItems)) state.expenseItems = [];
+          state.expenseItems.unshift(newExp);
+          saveState();
+        }
+        amtEl.value = "";
+        noteEl.value = "";
+        renderBudget();
+        showToast("已新增一筆花費");
+      });
+    }
 
     document.getElementById("map-route-mode").addEventListener("click", () => {
       state.routeMode = state.routeMode === "straight" ? "road" : "straight";
@@ -4473,8 +4817,31 @@
       };
     }
 
+    function getEffectiveCustomSeongsuPopups() {
+      const collab = window.SEOUL_COLLAB;
+      if (collab && collab.isAuthenticated()) {
+        return collab.getCustomItems()
+          .filter(x => x.type === "seongsu_popup")
+          .map(x => ({
+            ...x,
+            isCustom: true,
+            name: x.title || x.name || ""
+          }));
+      }
+      return Array.isArray(state.customSeongsuPopups) ? state.customSeongsuPopups : [];
+    }
+
+    function getAllSeongsuItems() {
+      const base = (window.SEONGSU_POPUPS_DATA && Array.isArray(window.SEONGSU_POPUPS_DATA.items))
+        ? window.SEONGSU_POPUPS_DATA.items
+        : [];
+      const custom = getEffectiveCustomSeongsuPopups();
+      return [...custom, ...base];
+    }
+
     function filterSeongsuItems(items) {
       if (seongsuFilter === "all") return items;
+      if (seongsuFilter === "custom") return items.filter(it => it.isCustom);
       if (seongsuFilter === "checked") return items.filter(it => isPopupChecked(it.id));
       if (seongsuFilter === "free") return items.filter(it => it.bookingType === "free");
       if (seongsuFilter === "reserve") return items.filter(it => it.bookingType === "reserve");
@@ -4580,8 +4947,11 @@
         `).join("");
       }
 
-      const items = data.items || [];
-      const zoneMap = {};
+      const items = getAllSeongsuItems();
+      const customCount = getEffectiveCustomSeongsuPopups().length;
+      const zoneMap = {
+        custom: { id: "custom", label: "自訂聖水點", color: "#6D28D9", bg: "#F5F3FF", border: "#DDD6FE" }
+      };
       (data.zones || []).forEach(z => { zoneMap[z.id] = z; });
 
       const checkedTotal = items.filter(it => isPopupChecked(it.id)).length;
@@ -4590,6 +4960,7 @@
 
       const filters = [
         { id: "all", label: `全部 (${items.length})` },
+        { id: "custom", label: `自訂 (${customCount})` },
         { id: "s-factory", label: "S Factory D 棟" },
         { id: "yeonmujang", label: "練武場街主力區" },
         { id: "core-takeout", label: "聖水核心與外帶" },
@@ -4628,7 +4999,7 @@
         `).join("");
       }
 
-      const pendingItems = items.filter(it => !it.hasExactAddress || it.lat === null || it.lng === null);
+      const pendingItems = (data.items || []).filter(it => !it.hasExactAddress || it.lat === null || it.lng === null);
       const pendingEl = document.getElementById("seongsu-pending-banner");
       if (pendingEl) {
         pendingEl.innerHTML = `
@@ -4737,6 +5108,12 @@
                 <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
                 <span>Naver Map</span>
               </a>
+              ${item.isCustom ? `
+                <button type="button" data-ss-del="${escHtml(item.id)}" class="ss-del-custom-btn ml-auto inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-red-200 bg-white hover:bg-red-50 text-xs font-semibold text-red-600 transition-colors">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  <span>刪除自訂</span>
+                </button>
+              ` : ""}
             </div>
           </article>
         `;
@@ -4751,11 +5128,95 @@
       gridEl.querySelectorAll(".ss-locate-btn").forEach(btn => {
         btn.addEventListener("click", () => focusSeongsuMapPin(btn.dataset.ssLocate));
       });
+      gridEl.querySelectorAll(".ss-del-custom-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const delId = btn.dataset.ssDel;
+          if (window.SEOUL_COLLAB && window.SEOUL_COLLAB.isAuthenticated()) {
+            window.SEOUL_COLLAB.deleteCustomItem(delId);
+          }
+          state.customSeongsuPopups = (state.customSeongsuPopups || []).filter(x => x.id !== delId);
+          if (state.donePopups) delete state.donePopups[delId];
+          saveState();
+          renderSeongsuPopups();
+          showToast("已刪除自訂聖水快閃");
+        });
+      });
 
       if (state.activeTab === "seongsu-popups" && seongsuMapInstance) {
         renderSeongsuMap();
       }
       if (window.lucide) lucide.createIcons();
+    }
+
+    const seongsuCustomForm = document.getElementById("seongsu-custom-form");
+    if (seongsuCustomForm) {
+      seongsuCustomForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameEl = document.getElementById("ss-custom-name");
+        const zoneEl = document.getElementById("ss-custom-zone");
+        const bookEl = document.getElementById("ss-custom-booking");
+        const addrEl = document.getElementById("ss-custom-addr");
+        const datesEl = document.getElementById("ss-custom-dates");
+        const hoursEl = document.getElementById("ss-custom-hours");
+        const noteEl = document.getElementById("ss-custom-note");
+
+        const name = nameEl.value.trim();
+        if (!name) return;
+
+        const zoneLabels = {
+          custom: "自訂聖水點",
+          yeonmujang: "練武場街主力區",
+          "s-factory": "S Factory D 棟",
+          "core-takeout": "聖水核心與外帶",
+          "seoul-forest": "首爾林街區"
+        };
+        const bookingLabels = {
+          free: "免費／免預約",
+          walkin: "現場候位",
+          reserve: "需預約"
+        };
+        const zone = zoneEl ? zoneEl.value : "custom";
+        const bookingType = bookEl ? bookEl.value : "free";
+        const addr = addrEl ? addrEl.value.trim() : "";
+        const id = "custom-ss-" + Date.now();
+
+        const newItem = {
+          id,
+          isCustom: true,
+          name,
+          zone,
+          zoneLabel: zoneLabels[zone] || "自訂聖水點",
+          bookingType,
+          bookingStatus: bookingLabels[bookingType] || "免費／免預約",
+          badges: ["自訂", bookingType === "reserve" ? "需預約" : (bookingType === "free" ? "免預約" : "現場候位")],
+          dates: (datesEl && datesEl.value.trim()) || "2027/01/01–01/06",
+          hours: (hoursEl && hoursEl.value.trim()) || "待確認",
+          hasExactAddress: Boolean(addr),
+          koAddress: addr,
+          zhAddress: addr ? "自訂輸入地址／關鍵字" : "",
+          mapQuery: addr || `성수동 ${name}`,
+          lat: null,
+          lng: null,
+          note: (noteEl && noteEl.value.trim()) || "自訂新增聖水快閃行程"
+        };
+
+        if (window.SEOUL_COLLAB && window.SEOUL_COLLAB.isAuthenticated()) {
+          window.SEOUL_COLLAB.upsertCustomItem({ ...newItem, type: "seongsu_popup", title: name });
+          window.SEOUL_COLLAB.setCheck(getSeongsuCheckId(id), true);
+        } else {
+          if (!Array.isArray(state.customSeongsuPopups)) state.customSeongsuPopups = [];
+          state.customSeongsuPopups.unshift(newItem);
+          if (!state.donePopups) state.donePopups = {};
+          state.donePopups[id] = true;
+          saveState();
+        }
+        seongsuCustomForm.reset();
+        if (datesEl) datesEl.value = "2027/01/01–01/06";
+        const det = document.getElementById("seongsu-custom-details");
+        if (det) det.open = false;
+        renderSeongsuPopups();
+        showToast(`已新增自訂快閃「${name}」並勾選想去`);
+      });
     }
 
     // Init
@@ -4775,11 +5236,13 @@
     renderA4Sheet();
     renderSeongsuPopups();
     window.SEOUL_EXPORT_CTX = {
+      state,
       DAYS_DATA,
       CHECKLIST_GROUPS,
       MUST_EAT_LIST,
       MUST_BUY_LIST,
       getMustBuyList: getEffectiveMustBuyList,
+      getCustomSeongsuPopups: getEffectiveCustomSeongsuPopups,
       isPopupChecked,
       getDayObj,
       getDayPlanSource,
@@ -5029,6 +5492,7 @@
           refreshSyncUI();
           renderDayPlan();
           renderChecklist();
+          renderBudget();
           renderSeongsuPopups();
           if (typeof window.refreshPhotoSpotsCollab === "function") window.refreshPhotoSpotsCollab();
         } catch (err) {
@@ -5048,6 +5512,8 @@
         collab.logout();
         refreshSyncUI();
         renderChecklist();
+        renderBudget();
+        renderSeongsuPopups();
         if (typeof window.refreshPhotoSpotsCollab === "function") window.refreshPhotoSpotsCollab();
       });
 
@@ -5055,6 +5521,7 @@
         refreshSyncUI();
         renderDayPlan();
         renderChecklist();
+        renderBudget();
         renderSeongsuPopups();
         if (typeof window.refreshPhotoSpotsCollab === "function") window.refreshPhotoSpotsCollab();
       });
@@ -5062,6 +5529,7 @@
       refreshSyncUI();
       renderDayPlan();
       renderChecklist();
+      renderBudget();
       renderSeongsuPopups();
       if (typeof window.refreshPhotoSpotsCollab === "function") window.refreshPhotoSpotsCollab();
     }
