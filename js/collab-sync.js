@@ -421,7 +421,7 @@
     const existing = state.customItems.find((x) => x.id === id);
     const clean = {
       id,
-      type: ["food", "photo", "shop", "must_buy", "personal_a", "personal_b", "must_shoot", "list_meta", "budget_carry", "expense", "seongsu_popup"].includes(item.type) ? item.type : "food",
+      type: ["food", "photo", "shop", "must_buy", "personal_a", "personal_b", "must_shoot", "list_meta", "seongsu_popup"].includes(item.type) ? item.type : "food",
       title: String(item.title).trim(),
       day: item.day || "ALL",
       note: String(item.note || "").trim(),
@@ -450,15 +450,6 @@
       clean.quantity = String(item.quantity || "1").trim();
     } else if (clean.type === "personal_a" || clean.type === "personal_b") {
       clean.url = String(item.url || "").trim();
-    } else if (clean.type === "budget_carry") {
-      clean.carryTwd = String(item.carryTwd ?? "").trim();
-      clean.carryKrw = String(item.carryKrw ?? "").trim();
-      clean.fxRate = String(item.fxRate ?? "").trim();
-    } else if (clean.type === "expense") {
-      clean.method = String(item.method || "cash_krw").trim();
-      clean.currency = item.currency === "TWD" ? "TWD" : "KRW";
-      clean.amount = Number(item.amount) || 0;
-      clean.createdAt = Number(item.createdAt) || now;
     } else if (clean.type === "seongsu_popup") {
       clean.zone = String(item.zone || "custom").trim();
       clean.zoneLabel = String(item.zoneLabel || "自訂聖水點").trim();
